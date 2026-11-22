@@ -7,34 +7,50 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
     UV_LINK_MODE=copy \
     VIRTUAL_ENV=/opt/pni-venv \
+    PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright \
     PYTHONPATH="/workspace:/workspace/src" \
     PATH="/opt/pni-venv/bin:$PATH"
 
-RUN if [ -n "${EXTRA_APT_PACKAGES}" ]; then \
-      apt-get update \
-      && apt-get install -y --no-install-recommends ${EXTRA_APT_PACKAGES} \
-      && rm -rf /var/lib/apt/lists/*; \
-    fi \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       libatomic1 \
+       libgl1 \
+       libglx-mesa0 \
+       libglib2.0-0 \
+       ${EXTRA_APT_PACKAGES} \
+    && rm -rf /var/lib/apt/lists/* \
     && useradd --uid 10001 --create-home --shell /bin/bash pni \
-    && mkdir -p /workspace /out /opt/pni-venv \
-    && chown -R pni:pni /workspace /out /opt/pni-venv \
+    && mkdir -p /workspace /out /opt/pni-venv /opt/ms-playwright \
+    && chown -R pni:pni /workspace /out /opt/pni-venv /opt/ms-playwright \
     && chmod 0777 /out
 
 WORKDIR /workspace
-COPY --chown=pni:pni . /workspace
+COPY --chown=pni:pni pyproject.toml ./
+COPY --chown=pni:pni docs_src/README_PYPI.md ./docs_src/README_PYPI.md
+COPY --chown=pni:pni docs_src/api/ ./docs_src/api/
+COPY --chown=pni:pni src/ ./src/
 
+# Install drawlib in editable mode with baseline rendering versions matching test answer PNGs
 RUN uv venv /opt/pni-venv \
-    && if [ -f pyproject.toml ]; then \
-         uv pip install --python /opt/pni-venv/bin/python -e . \
-         || uv pip install --python /opt/pni-venv/bin/python .; \
-       fi \
-    && python3 -c 'import pathlib, subprocess, tomllib; p = pathlib.Path("pyproject.toml"); d = tomllib.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}; groups = [x for v in d.get("dependency-groups", {}).values() if isinstance(v, list) for x in v if isinstance(x, str)]; opt = [x for v in d.get("project", {}).get("optional-dependencies", {}).values() if isinstance(v, list) for x in v if isinstance(x, str)]; deps = groups + opt; subprocess.run(["uv", "pip", "install", "--python", "/opt/pni-venv/bin/python", *deps], check=False) if deps else None' \
-    && for req in requirements.txt requirements-dev.txt dev-requirements.txt; do \
-         if [ -f "$req" ]; then uv pip install --python /opt/pni-venv/bin/python -r "$req"; fi; \
-       done \
-    && uv pip install --python /opt/pni-venv/bin/python pytest pytest-cov httpx uvicorn \
-    && chown -R pni:pni /workspace /opt/pni-venv \
-    && chmod -R a+rwX /workspace /opt/pni-venv
+    && uv pip install --python /opt/pni-venv/bin/python -e . \
+    && uv pip install --python /opt/pni-venv/bin/python \
+       pytest \
+       pytest-cov \
+       pytest-xdist \
+       tomlkit \
+       matplotlib==3.10.9 \
+       "pillow>=13.0.0"
+
+# Pre-install headless Chromium OS libs & shell plus drawlib font/icon caches for --network=none tests
+RUN playwright install-deps chromium \
+    && rm -rf /var/lib/apt/lists/* \
+    && playwright install --only-shell chromium \
+    && drawlib cache download --all
+
+COPY --chown=pni:pni tests/ ./tests/
+RUN mkdir -p /workspace/output_tests \
+    && chown -R pni:pni /workspace /opt/pni-venv /opt/ms-playwright \
+    && chmod -R a+rwX /workspace /opt/pni-venv /opt/ms-playwright
 
 USER pni
 CMD ["pytest"]

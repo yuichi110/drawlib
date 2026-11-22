@@ -1,0 +1,2082 @@
+<!--
+ Copyright (c) 2026 Yuichi Ito (yuichi@yuichi.com)
+
+ This software is licensed under the Apache License, Version 2.0.
+ For more information, please visit: https://github.com/yuichi110/drawlib
+
+ This software is provided "as is", without warranty of any kind,
+ express or implied, including but not limited to the warranties of
+ merchantability, fitness for a particular purpose and noninfringement.
+-->
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNI ソフトウェア健全性診断レポート</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9N5BZ1VRC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-S9N5BZ1VRC');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    
+    <link rel="alternate" hreflang="en" href="https://www.drawlib.com/reports/pni-full-audit/en/">
+    
+    <link rel="alternate" hreflang="ja" href="https://www.drawlib.com/reports/pni-full-audit/ja/">
+    
+    <link rel="alternate" hreflang="x-default" href="https://www.drawlib.com/reports/pni-full-audit/">
+    
+    
+    
+    <meta name="description" content="PNI501 v0.2.0 による Drawlib v0.3.15 の静的 AST・アーキテクチャ境界・オフラインコンテナ実行テスト・Trivy サプライチェーンセキュリティ総合診断レポート（総合スコア 86/100・Grade A）。">
+    <link rel="canonical" href="https://www.drawlib.com/reports/pni-full-audit/ja/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Drawlib v0.3.15 — PNI501 Engineering &amp; Architecture Audit Report">
+    <meta property="og:title" content="PNI ソフトウェア健全性診断レポート — Drawlib v0.3.15 — PNI501 Engineering &amp; Architecture Audit Report">
+    <meta property="og:description" content="PNI501 v0.2.0 による Drawlib v0.3.15 の静的 AST・アーキテクチャ境界・オフラインコンテナ実行テスト・Trivy サプライチェーンセキュリティ総合診断レポート（総合スコア 86/100・Grade A）。">
+    <meta property="og:url" content="https://www.drawlib.com/reports/pni-full-audit/ja/">
+    <meta property="og:image" content="https://www.drawlib.com/reports/pni-full-audit/_assets/ogp.png">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PNI ソフトウェア健全性診断レポート — Drawlib v0.3.15 — PNI501 Engineering &amp; Architecture Audit Report">
+    <meta name="twitter:description" content="PNI501 v0.2.0 による Drawlib v0.3.15 の静的 AST・アーキテクチャ境界・オフラインコンテナ実行テスト・Trivy サプライチェーンセキュリティ総合診断レポート（総合スコア 86/100・Grade A）。">
+    <meta name="twitter:image" content="https://www.drawlib.com/reports/pni-full-audit/_assets/ogp.png">
+    
+    
+    <link rel="icon" type="image/png" href="../_assets/favicon.png">
+    
+    
+    <link rel="stylesheet" href="style.css">
+    
+    
+</head>
+<body class="doc-body">
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                PNI501 と Drawlib で生成されたソフトウェア健全性診断レポート（<code>type = "doc"</code>）
+            </span>
+            <span class="demo-banner-links">
+                <a href="../../../ja/index.html">User Guide</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../../api/ja/index.html">API Reference</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../../quickstart/ja/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../../about-drawlib/ja/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../../jupyter/ja/index.html">Jupyter / Colab</a>
+                <span class="demo-banner-sep">·</span>
+                <strong>PNI501 Audit</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../../reports/pni-full-audit/full_audit_ja.pdf">PDF</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
+    <main class="main-container">
+        
+        <div class="doc-topbar">
+            <div class="lang-switcher">
+                <details class="lang-dropdown">
+                    <summary class="lang-dropdown-btn" aria-label="Select language">
+                        <svg class="lang-globe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        <span class="lang-current-label">日本語</span>
+                        <svg class="lang-caret-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </summary>
+                    <div class="lang-dropdown-menu" role="menu">
+                        
+                        <a href="../en/index.html" class="lang-option" lang="en" hreflang="en" >
+                            <span>English</span>
+                            
+                        </a>
+                        
+                        <a href="index.html" class="lang-option active" lang="ja" hreflang="ja" aria-current="page">
+                            <span>日本語</span>
+                            
+                            <svg class="lang-check-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            
+                        </a>
+                        
+                    </div>
+                </details>
+            </div>
+        </div>
+        
+        <section id="chapter-1-00_cover" class="doc-chapter pdf-chapter">
+<div class="pni-cover-brand">
+  <img src="../_assets/logo.png" alt="PNI 501" class="pni-cover-logo">
+</div>
+<h1>PNI ソフトウェア健全性診断レポート</h1>
+<p><strong>対象システム: <code>drawlib</code>（<code>v0.3.15</code>）— 静的 AST・アーキテクチャ境界・オフラインコンテナ実行・サプライチェーンセキュリティ総合監査</strong></p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/00_cover/ch00_cover_scorecard_ja.png" alt="00_cover_1" />
+  <figcaption class="drawlib-caption">Drawlib v0.3.15 — PNI501 v0.2.0 フル監査エグゼクティブ・スコアカード（実行 ID: wf-0c8d30b2）</figcaption>
+</figure>
+<h3>診断スコープと監査メタデータ</h3>
+<p><strong><code>pni501</code> <code>v0.2.0</code>（<code>full_audit</code>）</strong> による <strong><code>drawlib</code>（<code>v0.3.15</code>）</strong> のエンドツーエンド技術診断です。決定論的 Python AST 解析、階層アーキテクチャ境界検証、<code>--network=none</code> 隔離 Docker コンテナ実行テスト、Trivy <code>0.69.3</code> ファイルシステム／イメージ脆弱性スキャン、および <code>.pni/pni.toml</code> ポリシー検証を統合しています。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">項目</th>
+<th style="text-align:left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>対象システム・種別</strong></td>
+<td style="text-align:left"><code>drawlib</code>（<code>v0.3.15</code>, Python <code>&gt;=3.11</code> [<code>3.11–3.14</code>], PEP 621 <code>uv</code> / <code>uv_build</code>, <code>py.typed</code>）— <code>library</code>（公開ファサード 38 ファイル / トップレベル遅延エクスポート 20 モジュール）+ <code>cli</code>（9 コマンド群・39+ コマンド）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ワークフロー・ポリシー</strong></td>
+<td style="text-align:left"><code>full_audit</code>（<code>wf-0c8d30b2</code>, PNI501 <code>v0.2.0</code>, 全 <code>18</code> ステップ / 論理 DAG <code>12</code> ステージ, <code>.pni/pni.toml</code> 有効アーキテクチャ免除 <code>5</code> 件）— Git <code>main@28aff03e</code>・評価日 <code>2026-11-22</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>コードベース規模</strong></td>
+<td style="text-align:left">ソース <code>434</code> ファイル（<code>91,212</code> LOC・<code>317</code> クラス・<code>2,089</code> 関数）およびテスト <code>155</code> ファイル（pytest 収集 <code>1,485</code> 件 / トップレベル AST テスト <code>1,341</code> 件）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>総合健全性スコア</strong></td>
+<td style="text-align:left"><strong>86 / 100（<code>Grade A</code>）</strong>（決定論的ベースライン <code>82</code> -&gt; AI 補正 <code>+4</code>、各軸 <code>±10 pt</code> 上限）— ドキュメント <code>98</code>・テスト <code>96</code>・依存関係 <code>96</code>・セキュリティ <code>94</code>・型安全性 <code>90</code>・アーキテクチャ <code>80</code>・コード品質 <code>50</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ルール適合・検出件数</strong></td>
+<td style="text-align:left">適用ルール <code>12 / 16</code> 件 <code>PASS</code>（<code>4 WARN</code>・<code>0 FAIL</code>・<code>1 N/A</code>、全体 <code>12 / 17</code>）— <code>0</code> CRIT・<code>0</code> HIGH・<code>446</code> MED・<code>14</code> LOW・<code>2</code> INFO（計 <code>462</code> 件。Drawlib 依存 CVE <code>0</code>・秘密情報 <code>0</code>・IaC 不備 <code>0</code>・免除 <code>5</code> 件が <code>454</code> 箇所に適合）</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+
+<nav class="doc-toc pdf-toc">
+  <h2>目次</h2>
+  <ul>
+    <li><a href="#chapter-2-01_executive_summary">1. エグゼクティブサマリー</a></li>
+    <li><a href="#chapter-3-02_architecture_and_structure">2. アーキテクチャとソースコード構造</a></li>
+    <li><a href="#chapter-4-03_remediation_roadmap">3. 推奨改善ロードマップ</a></li>
+    <li><a href="#chapter-5-04_standards_and_findings">4. 監査パイプライン（DAG）・標準適合・検出事項</a></li>
+    <li><a href="#chapter-6-05_code_and_runtime_analysis">5. 詳細分析：コード品質・テスト・コンテナ実行検証</a></li>
+    <li><a href="#chapter-7-06_security_and_supply_chain">6. 詳細分析：セキュリティ・サプライチェーン・API 攻撃面</a></li>
+  </ul>
+</nav>
+
+<section id="chapter-2-01_executive_summary" class="doc-chapter pdf-chapter">
+<h1>1. エグゼクティブサマリー</h1>
+<p>Drawlib <code>v0.3.15</code> は、PNI501 <code>v0.2.0</code> のアンカー型フル監査メソドロジー（各評価軸 <code>±10 pt</code> 上限）のもと、<strong>434 個の Python ソースモジュール（<code>91,212</code> LOC・<code>317</code> クラス・<code>2,089</code> 関数）</strong> および <strong>155 個のテストファイル（pytest 収集 <code>1,485</code> 件 / トップレベル AST テスト <code>1,341</code> 件）</strong> 全体で、総合健全性スコア <strong>86 / 100（Grade A）</strong>（決定論的ベースライン <code>82</code> から AI 補正 <code>+4</code>）を達成しました。静的 AST 検証では <strong>関数型カバレッジ 100.0%</strong>、<strong>Docstring・インポート衛生 99.3%</strong>、L1–L7 層間の <strong>境界違反 0 件</strong>、および <strong>バグリスク構文 0 件</strong> を確認。さらに <code>--network=none</code> 隔離 Docker コンテナ実行で <strong>1,480 / 1,485 テスト合格（失敗 <code>0</code>・エラー <code>0</code>・環境スキップ <code>5</code>、行カバレッジ <code>86.8%</code> / 分岐カバレッジ <code>75.8%</code>）</strong>、Trivy <code>0.69.3</code> スキャンで <strong>CRITICAL/HIGH 脆弱性 0 件・Drawlib 自身の依存ツリー CVE 0 件・IaC 設定不備 0 件・秘密情報漏洩 0 件</strong> を実証しています。</p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/01_executive_summary/ch01_exec_radar_kpis_ja.png" alt="01_executive_summary_1" />
+  <figcaption class="drawlib-caption">図 1.1 — 7 軸エンジニアリング健全性レーダー（最終評価 86 vs. 決定論的ベースライン 82）および主要診断 KPI</figcaption>
+</figure>
+<hr />
+<h2>1.1 エグゼクティブ総括と診断ハイライト</h2>
+<p>PNI501 <code>v0.2.0</code> ワークフロー <code>full_audit</code>（<code>wf-0c8d30b2</code>、Git <code>main@28aff03e</code>）は、Drawlib <code>v0.3.15</code> に対し <strong>全 18 ステップ（論理 DAG 12 ステージ）</strong> を実行しました（<code>.pni/pni.toml</code> の有効免除 <code>5</code> 件が <code>454</code> 箇所に適用され、決定論的検出 <code>10</code> 件が AI トリアージにより再分類）。</p>
+<ul>
+<li><strong>PNI501 <code>v0.2.0</code> アンカー評価と総合水準</strong>: 各評価軸の AI 補正幅を <code>±10 pt</code> 以内に厳格制限するアンカー評価方式のもと、決定論的ベースライン <strong>82</strong> から <code>+4</code> 補正の <strong>86 / 100（<code>Grade A</code>）</strong> を記録しました。<strong>適用ルール <code>12 / 16</code> 件が <code>PASS</code></strong>（<code>4 WARN</code>・<code>0 FAIL</code>・<code>1 NOT_APPLICABLE</code> [<code>python/frameworks/fastapi</code>]、全 <code>17</code> ルール中 <code>12</code> 件合格）。全 <code>462</code> 件の統合検出項目のうち <strong>CRITICAL <code>0</code> 件・HIGH <code>0</code> 件</strong> であり、内訳は MEDIUM <code>446</code> 件（SIG 関数規模・複雑度 <code>442</code> 件 + 循環インポート群 <code>4</code> 件）、LOW <code>14</code> 件（ベースイメージ <code>pip@25.0.1</code> CVE <code>6</code> 件 + 改善項目 <code>8</code> 件）、INFO <code>2</code> 件です。</li>
+<li><strong><code>v0.3.5</code> から <code>v0.3.15</code> への着実な品質向上</strong>: コードベースが <code>424</code> モジュール（<code>85,323</code> LOC・<code>150</code> テスト）から <strong><code>434</code> モジュール（<code>91,212</code> LOC・<code>155</code> テスト / <code>1,485</code> pytest 項目）</strong> へと拡大する中、<code>v0.3.5</code> で挙げた主要フォローアップ項目をすべて実装しました。具体的には、<code>SECURITY.md</code>（Illustration-as-Code 実行信頼モデルを明記）・<code>CODE_OF_CONDUCT.md</code>・週次 Dependabot（<code>uv</code> + <code>github-actions</code>）の整備、<code>.pni/dockerfiles/Dockerfile</code> へのヘッドレス Chromium（<code>libatomic1</code> 含む）および全 <code>83</code> 種のキャッシュアセット事前組み込みによるオフライン実行テスト合格率 <strong><code>99.5%</code> -&gt; <code>100.0%</code>（<code>1,480 / 1,480</code> 実行合格・失敗 <code>0</code>）</strong> と行カバレッジ <strong><code>86.3%</code> -&gt; <code>86.8%</code></strong> の向上、さらに 6 つの日英バイリンガル Diataxis ポータルに対する 100% API/CLI 網羅性自動テストの確立です。<code>v0.3.5</code> の非アンカー <code>94</code>（<code>Grade S</code>）から <code>v0.3.15</code> の <code>86</code>（<code>Grade A</code>）への数値変動は品質低下ではなく、<code>v0.2.0</code> で導入された厳格な決定論的 SIG ベースライン（<code>コード品質</code> <code>40 -&gt; 50</code>、<code>アーキテクチャ</code> <code>70 -&gt; 80</code>）によるものであり、主要 5 検証軸（ドキュメント <code>98</code>・テスト <code>96</code>・依存関係 <code>96</code>・セキュリティ <code>94</code>・型安全性 <code>90</code>）はすべて <code>Grade S</code> 水準を維持・向上しています。</li>
+<li><strong>監査ステップ別スコア（低い順 -&gt; 高い順）</strong>: SIG 複雑度と <code>8</code> 件の静的循環インポートが集中する <code>python_ast_audit = 88/100（Grade A）</code> が唯一の A 評価であり、残る 7 ステップはいずれも <strong>Grade S</strong> を獲得しています（<code>cli_guidelines_audit = 93</code>、<code>security_vulnerability_audit = 94</code>、<code>library_hygiene_audit = 94</code>、<code>supply_chain_audit = 95</code>、<code>python_test_audit = 95</code>、<code>repo_structure_audit = 96</code>、<code>container_runtime_audit = 96</code>）。</li>
+<li><strong>最優先の改善レバー</strong>: <code>Grade S</code>（<code>&gt;=90</code>）との差分の大半は <code>コード品質</code>（<code>50 / 100</code>）に集中しています。<code>_builder/_common/parallel.py</code>・<code>compiler/html.py &lt;-&gt; compiler/jupyter.py</code>・<code>_diagrams/_edge &lt;-&gt; _junction</code> の <code>8</code> 件の静的循環インポート解消、ビルダーオーケストレーター上位関数（<code>compiler/html.py</code>・<code>parallel.py</code>・<code>manifest.py</code>・<code>exporter_docx.py</code>）の分割、およびベースイメージ <code>pip@25.0.1 -&gt; &gt;=26.2.0</code> の更新により、アンカー評価基準のもとでも <code>Grade S</code> へ復帰できます。</li>
+</ul>
+<hr />
+<h2>1.2 7評価軸 エンジニアリング健全性ブレークダウン</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">評価カテゴリ</th>
+<th style="text-align:center">ベースライン</th>
+<th style="text-align:center">AI 補正 (±10pt)</th>
+<th style="text-align:center">最終スコア</th>
+<th style="text-align:left">監査根拠・主要エビデンス</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>ドキュメント</strong></td>
+<td style="text-align:center"><code>100</code></td>
+<td style="text-align:center"><code>-2</code></td>
+<td style="text-align:center"><strong>98 / 100</strong></td>
+<td style="text-align:left">Google スタイル Docstring カバレッジ <code>99.3%</code>（空 Docstring <code>0</code> 件）、6 つの日英バイリンガル Diataxis ポータル（<code>site</code>, <code>api</code>, <code>architecture</code>, <code>quickstart</code>, <code>about-drawlib</code>, <code>jupyter</code>）、<code>src/drawlib/_rules/</code> の組み込み AI ルール、<code>SECURITY.md</code> + <code>CODE_OF_CONDUCT.md</code>、および EN/JA API &amp; CLI 100% 網羅性自動テスト。未記載の <code>@property</code> セッター <code>12</code> 件により <code>-2</code>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>テスト</strong></td>
+<td style="text-align:center"><code>100</code></td>
+<td style="text-align:center"><code>-4</code></td>
+<td style="text-align:center"><strong>96 / 100</strong></td>
+<td style="text-align:left"><code>--network=none</code> 隔離 Docker 実行で <code>1,480 / 1,485</code> テスト合格（失敗 <code>0</code>・エラー <code>0</code>・環境スキップ <code>5</code>）、行カバレッジ <code>86.8%</code>（<code>40,102 / 46,204</code>）・分岐カバレッジ <code>75.8%</code>・<code>155</code> テストファイル（トップレベル AST テスト <code>1,341</code> 件）による AST モジュール網羅率 <code>100.0%</code>、およびピクセル一致率 <code>&gt;=97%</code> の視覚回帰検証。<code>parallel.py</code>（<code>61.1%</code> / <code>50.6%</code>）・<code>cli/cache.py</code>（<code>61.2%</code> / <code>30.0%</code>）・<code>__main__.py</code>（<code>0.0%</code>）の不足分により <code>-4</code>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>依存関係</strong></td>
+<td style="text-align:center"><code>100</code></td>
+<td style="text-align:center"><code>-4</code></td>
+<td style="text-align:center"><strong>96 / 100</strong></td>
+<td style="text-align:left">PEP 621 <code>pyproject.toml</code>（<code>uv</code> / <code>uv_build</code>）上の全 <code>13</code> ランタイム依存を SemVer <code>&gt;=</code> 下限固定（未固定 <code>0</code> 件・Drawlib 依存 CVE <code>0</code> 件）、週次 Dependabot（<code>uv</code> + <code>github-actions</code>）稼働、<code>python/lockfile_committed</code> は免除適用済み。GitHub Actions の浮動 <code>@v7</code> タグと <code>109</code> 行の <code>docs_src/site/build_html.sh</code> により <code>-4</code>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>セキュリティ</strong></td>
+<td style="text-align:center"><code>85</code></td>
+<td style="text-align:center"><code>+9</code></td>
+<td style="text-align:center"><strong>94 / 100</strong></td>
+<td style="text-align:left">Trivy <code>0.69.3</code> のファイルシステムおよび解決済みコンテナイメージスキャンで CRITICAL <code>0</code>・HIGH <code>0</code>・Drawlib 依存 CVE <code>0</code>・IaC 不備 <code>0</code>（<code>DS-0026</code> 3 件免除）・秘密情報 <code>0</code>・未免除 SAST シンク <code>0</code>（<code>CWE-94</code> 8 件免除）を確認。<code>SECURITY.md</code>・SHA-256 アセット検証・最小権限 CI 5 ワークフローを完備。ベースイメージ内システム <code>pip@25.0.1</code> の CVE <code>6</code> 件（<code>26.2.0</code> で修正済み）により <code>94</code> 点で抑制。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>型安全性</strong></td>
+<td style="text-align:center"><code>80</code></td>
+<td style="text-align:center"><code>+10</code></td>
+<td style="text-align:center"><strong>90 / 100</strong></td>
+<td style="text-align:left">全 <code>2,089</code> 関数で AST 型注釈カバレッジ <code>100.0%</code>、無限定 <code># type: ignore</code> <code>0</code> 件、PEP 561 <code>py.typed</code> 同梱、<code>ty</code> 静的型検査エラー <code>0</code> 件。動的ファサードや <code>manifest.py</code> 等に <code>Any</code> や未パラメータ化 <code>dict</code> が <code>200</code> 箇所残存。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>アーキテクチャ</strong></td>
+<td style="text-align:center"><code>70</code></td>
+<td style="text-align:center"><code>+10</code></td>
+<td style="text-align:center"><strong>80 / 100</strong></td>
+<td style="text-align:left"><code>434</code> モジュール（<code>91,212</code> LOC）の L1–L7 層間（<code>l1_core -&gt; l2_types -&gt; l3_* -&gt; l4_canvas -&gt; domain -&gt; builders -&gt; PEP 562 facades</code>）で境界違反 <code>0</code> 件。一方、静的循環インポート <code>8</code> 件（<code>_builder/_common/parallel.py</code> の遅延ワーカーインポート <code>5</code> 件、<code>compiler/html.py &lt;-&gt; compiler/jupyter.py</code> <code>1</code> 件、<code>_diagrams</code> の <code>_edge &lt;-&gt; _junction</code> <code>2</code> 件）が検出対象。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>コード品質</strong></td>
+<td style="text-align:center"><code>40</code></td>
+<td style="text-align:center"><code>+10</code></td>
+<td style="text-align:center"><strong>50 / 100</strong></td>
+<td style="text-align:left">厳格な決定論的 SIG 基準がビルダー／レンダラーオーケストレーター（<code>compiler/html.py</code>, <code>compiler/jupyter.py</code>, <code>exporter_docx.py</code>, <code>parallel.py</code>, <code>manifest.py</code>）の <code>&gt;50</code> LOC または認知複雑度 <code>&gt;15</code> の <code>442</code> 関数を減点。Docstring <code>99.3%</code>・インポート衛生 <code>99.3%</code>・バグリスク構文 <code>0</code> 件・Ruff+Ty クリーン・キーワード専用 API <code>353</code> 件の免除実績を踏まえ <code>+10</code> 補正。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>総合健全性</strong></td>
+<td style="text-align:center"><strong><code>82</code></strong></td>
+<td style="text-align:center"><strong><code>+4</code></strong></td>
+<td style="text-align:center"><strong>86 / 100 (A)</strong></td>
+<td style="text-align:left">PNI501 <code>v0.2.0</code> の各軸 <code>±10 pt</code> アンカー制約下における 7 軸加重総合評価（全 <code>18</code> ステップ / 論理 DAG <code>12</code> ステージ、適用ルール <code>12 / 16</code> 件 <code>PASS</code>・<code>4 WARN</code>・<code>0 FAIL</code>・<code>1 N/A</code>）。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1.3 検証済みの強みと優先リスク</h2>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/01_executive_summary/ch01_strengths_vs_risks_ja.png" alt="01_executive_summary_2" />
+  <figcaption class="drawlib-caption">図 1.2 — 検証済みのエンジニアリング上の強み（S1–S4）と優先改善リスク（P1–P2）</figcaption>
+</figure>
+<ul>
+<li><strong>アンカー評価下での <code>Grade S</code> 復帰ロードマップ</strong>: Drawlib <code>v0.3.15</code> はすでに <code>FAIL</code> ルール <code>0</code> 件・<code>CRITICAL</code>/<code>HIGH</code> 脆弱性 <code>0</code> 件・Drawlib 依存 CVE <code>0</code> 件・オフラインテスト <code>100%</code> 実行合格という堅牢な基盤を備えています。第 3〜6 章で詳述する <code>P1</code> 構造改善 2 件（<code>parallel.py</code> 昇格と <code>compiler/base.py</code> 分離、および上位オーケストレーター関数の分割）と、<code>P2</code> 仕上げ項目（ベースイメージ <code>pip</code> の <code>26.2.0</code> 更新、GitHub Actions の SHA 固定、<code>parallel.py</code>・<code>cli/cache.py</code> の分岐テスト強化）を実行することで、残る <code>WARN</code> ルール 4 件を解消し、<code>Grade S</code> 水準へ到達できます。</li>
+</ul>
+
+</section>
+
+<section id="chapter-3-02_architecture_and_structure" class="doc-chapter pdf-chapter">
+<h1>2. アーキテクチャとソースコード構造</h1>
+<p>Drawlib v0.3.15 は、<strong>434 個の Python ソースファイル（<code>91,212</code> LOC・<code>317</code> クラス・<code>2,089</code> 関数・<code>155</code> テストファイル）</strong> にわたり、<strong>厳格な階層型コア＋ドメイン可視化サブシステム＋マルチターゲット文書コンパイルパイプライン（PEP 562 遅延公開ファサード配下）</strong> を実装しています。コア層（<code>L1-L2</code> 〜 <code>L4</code>）およびドメイン可視化層（<code>L5</code>）は <strong>境界違反ゼロ</strong> の単方向依存を維持しており、PNI501 v0.2.0 テレメトリが特定した残存 <strong>8 件の静的循環インポート</strong> と <strong>8 件の最高リスク複雑度ホットスポット（<code>risk_score = 1.00</code>）</strong> は、L6 マルチターゲットビルダー群（<code>compiler/html.py</code>, <code>image_builder.py</code>, <code>exporter_docx.py</code>, <code>exporter_jupyter.py</code>, <code>parallel.py</code>）、L5 スライドコンパイラ（<code>_slide/compiler.py</code>）、および L4 図形ビルダー（<code>_symbol_builders.py</code>, <code>_container_builders.py</code>）に局所化されています。</p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/02_architecture_and_structure/ch02_source_tree_inventory_ja.png" alt="02_architecture_and_structure_1" />
+  <figcaption class="drawlib-caption">図 2.1 — 物理ソースディレクトリ階層とモジュール構成インベントリ（434 ファイル・91,212 LOC）</figcaption>
+</figure>
+<hr />
+<h2>2.1 システムプロファイルと物理モジュールインベントリ</h2>
+<p>Drawlib は <strong>プログラマティック Python ライブラリ（<code>drawlib.*</code>）</strong> と <strong>ヘッドレスコンパイラ CLI（<code>drawlib</code>）</strong> の二面を備え、Python <code>&gt;=3.11</code>（<code>3.11〜3.14</code>、<code>uv</code> / <code>uv_build</code> PEP 621 管理）上で動作します。描画・出版基盤は、左下原点 <code>(0, 0)</code> のデカルト座標 2D ベクター／ラスター描画を担う <strong>Matplotlib（<code>&gt;=3.8</code>）・Pillow（<code>&gt;=13.0.0</code>）・NumPy（<code>&gt;=1.26</code>）</strong> に、<strong>Pydantic v2（<code>&gt;=2.8</code>）</strong>（<code>@validate_call</code> とイミュータブル <code>BaseModel</code> 設定）、<strong>Typer（<code>&gt;=0.12.0</code>）&amp; Rich（<code>&gt;=13.0.0</code>）</strong>（9 コマンド CLI）、<strong>markdown-it-py（<code>&gt;=3.0</code>）・Jinja2（<code>&gt;=3.1</code>）・Pygments（<code>&gt;=2.18</code>）・MarkupSafe（<code>&gt;=2.1</code>）</strong>（Markdown/HTML/Jupyter コンパイル）、<strong>Playwright（<code>&gt;=1.49.0</code>）</strong>（ヘッドレス Chromium による A4 PDF・スライド描画）、<strong>python-docx（<code>&gt;=1.2.0</code>）&amp; python-pptx（<code>&gt;=1.0.2</code>）</strong>（Office OpenXML 出力）、および <strong>標準ライブラリ <code>sqlite3</code></strong>（<code>.drawlib/cache.db</code> インクリメンタル SHA-256 キャッシュ）を組み合わせています。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">パッケージ / サブシステム</th>
+<th style="text-align:center">ファイル数</th>
+<th style="text-align:center">LOC</th>
+<th style="text-align:center">階層</th>
+<th style="text-align:left">主な責務</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_builder/</code></td>
+<td style="text-align:center">42</td>
+<td style="text-align:center">16,219</td>
+<td style="text-align:center"><strong>L6</strong></td>
+<td style="text-align:left"><code>drawlib.toml</code> 設定読込、SQLite WAL キャッシュ、並列事前描画、HTML/PDF/DOCX/Jupyter/MD/Image コンパイラ</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_core/</code>（<code>l1..l4</code>）</td>
+<td style="text-align:center">58</td>
+<td style="text-align:center">13,641</td>
+<td style="text-align:center"><strong>L1–L4</strong></td>
+<td style="text-align:left"><code>l1_core</code>（6）、<code>l2_types</code>（8）、<code>l3_*</code> サブシステム（21）、<code>l4_canvas</code>（22）、ルート（1）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_diagrams/</code></td>
+<td style="text-align:center">56</td>
+<td style="text-align:center">13,147</td>
+<td style="text-align:center"><strong>L5</strong></td>
+<td style="text-align:left">6 種テクニカルダイアグラム（<code>Architecture</code>, <code>Flow</code>, <code>Sequence</code>, <code>Class</code>, <code>ER</code>, <code>State</code>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_preset_styles</code> + <code>_preset_colors</code></td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">12,997</td>
+<td style="text-align:center"><strong>L3</strong></td>
+<td style="text-align:left">セマンティック・スタイルトークンと <code>Default</code> / <code>Google</code> / <code>Monochrome</code> パレット</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_smartarts/</code></td>
+<td style="text-align:center">28</td>
+<td style="text-align:center">8,680</td>
+<td style="text-align:center"><strong>L5</strong></td>
+<td style="text-align:left">18 種 SmartArt（<code>Table</code>, <code>TreeNode</code>, <code>MindMapNode</code>, <code>Roadmap</code>, <code>KpiCards</code>, <code>GeoMap</code>, <code>Calendar</code> 等）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_charts/</code></td>
+<td style="text-align:center">46</td>
+<td style="text-align:center">7,283</td>
+<td style="text-align:center"><strong>L5</strong></td>
+<td style="text-align:left"><code>BoxChart</code> と <code>HeatmapOverlay</code> を含む 10 種定量チャート</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/*.py</code> ファサード（<code>charts/</code>, <code>diagrams/</code>）</td>
+<td style="text-align:center">38</td>
+<td style="text-align:center">6,062</td>
+<td style="text-align:center"><strong>L7</strong></td>
+<td style="text-align:left">PEP 562 遅延ロード公開 API ファサード（<code>__init__.py</code>, <code>tools.py</code>, 各ドメイン公開窓口）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_slide/</code> + <code>_templates/</code></td>
+<td style="text-align:center">27</td>
+<td style="text-align:center">5,764</td>
+<td style="text-align:center"><strong>L5–L6</strong></td>
+<td style="text-align:left">16:9 HTML/PDF/PPTX スライドコンパイラと Jupyter を含む 6 種プロジェクトテンプレート</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_cli/</code> + <code>_http_server</code> + <code>_rules</code></td>
+<td style="text-align:center">31</td>
+<td style="text-align:center">3,339</td>
+<td style="text-align:center"><strong>L6–L7</strong></td>
+<td style="text-align:left">9 種 Typer CLI モジュール、<code>--check</code> リンク検証付きプレビューサーバー、組込み AI ルール</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_graph/</code> + <code>_anim/</code></td>
+<td style="text-align:center">22</td>
+<td style="text-align:center">3,139</td>
+<td style="text-align:center"><strong>L5</strong></td>
+<td style="text-align:left">5 種決定論的グラフレイアウトソルバーおよびマルチフレーム WebP アニメーション</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_icons/</code> + <code>_assets</code></td>
+<td style="text-align:center">76</td>
+<td style="text-align:center">941</td>
+<td style="text-align:center"><strong>L3 / L5</strong></td>
+<td style="text-align:left">34 種アイコンスイート（アイコン／アセット管理 75 + <code>_cached_assets</code> 初期化 1）と SHA-256 zip マニフェスト</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>合計（<code>src/drawlib/</code>）</strong></td>
+<td style="text-align:center"><strong>434</strong></td>
+<td style="text-align:center"><strong>91,212</strong></td>
+<td style="text-align:center"><strong>L1–L7</strong></td>
+<td style="text-align:left"><strong><code>317</code> クラス · <code>2,089</code> 関数 · <code>155</code> テストファイル · <code>100%</code> 型付 · コア境界違反ゼロ</strong></td>
+</tr>
+</tbody>
+</table>
+<p>外部ランタイム連携は以下の 4 境界に明確にカプセル化されています。</p>
+<ol>
+<li><strong>GitHub Releases アセット配布（<code>src/drawlib/_core/l3_external/_package.py</code>・<code>src/drawlib/_release_assets.py</code>）</strong>: ネットワーク通信前に <code>pkg.files</code> でファイル存在を検証し、<code>yuichi110/drawlib</code> から 83 種のフォント・アイコン・GeoJSON 地図 <code>.zip</code> パッケージを SHA-256 検証＋アトミック展開で遅延取得します。</li>
+<li><strong>Playwright ヘッドレス Chromium（<code>src/drawlib/_builder/_common/browser.py</code>）</strong>: クロスプラットフォームの <code>fcntl</code>/<code>msvcrt</code> OS ロックでブラウザ準備・A4 PDF 改ページ出力・16:9 スライド DOM／ラスター書き出しを調停します。</li>
+<li><strong>Google Fonts および Google Colaboratory</strong>: 生成 HTML・Jupyter ノートブック向けの任意フォントリンクおよび Colab 起動リンクを提供します。</li>
+<li><strong>PyPI / TestPyPI 配布</strong>: <code>uv_build</code> による PEP 621 ビルドと <code>./dcli docker test</code> によるクリーンルーム検証を実施します。</li>
+</ol>
+<hr />
+<h2>2.2 多層アーキテクチャ、依存境界およびリスク・ホットスポット</h2>
+<p>Drawlib は全 <code>434</code> モジュールを <strong>6 つの記録済みアーキテクチャ階層（<code>L1-L2</code>, <code>L3</code>, <code>L4</code>, <code>L5</code>, <code>L6</code>, <code>L7</code>）</strong> に分離しています。</p>
+<ul>
+<li><strong>コア境界違反ゼロ</strong>: 描画コア層（<code>L1-L2 -&gt; L3 -&gt; L4</code>）およびドメイン可視化ライブラリ（<code>L5</code>）は、PEP 562 遅延公開ファサード（<code>L7</code>）の背後で厳格な単方向依存を維持しています。<code>40</code> 件の型参照サイクルはすべて <code>if TYPE_CHECKING:</code> で保護されており実行時影響はゼロです。</li>
+<li><strong>局所化された 8 件の静的循環インポート（<code>ARCH-02</code> 改善対象）</strong>: 静的／実行時の循環インポートは 2 領域に限定されています。L6 ビルダー制御の <strong>6 件</strong>（<code>src/drawlib/_builder/_common/parallel.py</code> 内のワーカー関数内遅延インポートによる上位ビルダー参照 5 件と、<code>compiler/html.py &lt;-&gt; compiler/jupyter.py</code> 間のアセット解決ヘルパー相互参照 1 件）、および <code>src/drawlib/_diagrams/{architecture,flow}</code> 内の軽微な兄弟サイクル <strong>2 件</strong>（<code>_edge.py &lt;-&gt; _junction.py</code>）です。<code>parallel.py</code> を <code>_builder/_common</code> の上位へ引き上げ、共通 favicon/logo 解決ヘルパーを <code>compiler/base.py</code> へ集約することで完全非循環グラフを達成できます。</li>
+</ul>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/02_architecture_and_structure/ch02_layer_dependency_heatmap_ja.png" alt="02_architecture_and_structure_2" />
+  <figcaption class="drawlib-caption">図 2.2 — 6 層アーキテクチャ依存関係と PNI リスク・ホットスポット分布（最高値 1.00 × 8 モジュール）</figcaption>
+</figure>
+<h3>アーキテクチャ階層契約（<code>L7 -&gt; L1-L2</code>）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">階層</th>
+<th style="text-align:left">アーキテクチャ層</th>
+<th style="text-align:left">物理パス</th>
+<th style="text-align:left">許可される依存先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>L7</strong></td>
+<td style="text-align:left"><strong>公開ファサード &amp; CLI 配信層</strong></td>
+<td style="text-align:left"><code>src/drawlib/__init__.py</code>, <code>__main__.py</code>, <code>tools.py</code>, <code>charts/</code>, <code>diagrams/</code>, <code>_cli</code></td>
+<td style="text-align:left"><code>L1–L6</code>、<code>typer</code>、<code>rich</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>L6</strong></td>
+<td style="text-align:left"><strong>マルチターゲット文書ビルダー &amp; アセット基盤</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder</code>, <code>_templates</code>, <code>_http_server</code>, <code>_rules</code></td>
+<td style="text-align:left"><code>L1–L5</code>、<code>markdown-it-py</code>、<code>jinja2</code>、<code>playwright</code>、<code>python-docx</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>L5</strong></td>
+<td style="text-align:left"><strong>ドメイン可視化コンポーネント群</strong></td>
+<td style="text-align:left"><code>src/drawlib/_icons</code>, <code>_smartarts</code>, <code>_charts</code>, <code>_diagrams</code>, <code>_graph</code>, <code>_anim</code>, <code>_slide</code></td>
+<td style="text-align:left"><code>L1–L4</code>、<code>python-pptx</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>L4</strong></td>
+<td style="text-align:left"><strong>キャンバス描画エンジン</strong></td>
+<td style="text-align:left"><code>src/drawlib/_core/l4_canvas</code></td>
+<td style="text-align:left"><code>L1–L3</code>、<code>matplotlib</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>L3</strong></td>
+<td style="text-align:left"><strong>コアサブシステム &amp; アセットエンジン</strong></td>
+<td style="text-align:left"><code>src/drawlib/_core/l3_*</code>, <code>_preset_colors</code>, <code>_preset_styles</code>, <code>_release_assets.py</code></td>
+<td style="text-align:left"><code>L1–L2</code>、<code>pillow&gt;=13.0.0</code>、<code>numpy</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>L1–L2</strong></td>
+<td style="text-align:left"><strong>コア基盤 &amp; 型定義</strong></td>
+<td style="text-align:left"><code>src/drawlib/_core/l1_core</code>, <code>_core/l2_types</code></td>
+<td style="text-align:left">Python 標準ライブラリおよび <code>pydantic</code> のみ</td>
+</tr>
+</tbody>
+</table>
+<h3>リスク・ホットスポット一覧（<code>risk_score = 1.00</code>）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">順位</th>
+<th style="text-align:left">モジュールパス</th>
+<th style="text-align:center">階層</th>
+<th style="text-align:center">LOC</th>
+<th style="text-align:center">リスク値</th>
+<th style="text-align:left">検出件数</th>
+<th style="text-align:left">該当ルール</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>1</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/compiler/html.py</code></td>
+<td style="text-align:center">L6</td>
+<td style="text-align:center">1,989</td>
+<td style="text-align:center"><code>1.00</code></td>
+<td style="text-align:left">中 18 件</td>
+<td style="text-align:left"><code>common/architecture</code>, <code>common/maintainability</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>2</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/image_builder.py</code></td>
+<td style="text-align:center">L6</td>
+<td style="text-align:center">1,304</td>
+<td style="text-align:center"><code>1.00</code></td>
+<td style="text-align:left">中 15 件</td>
+<td style="text-align:left"><code>common/maintainability</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>3</strong></td>
+<td style="text-align:left"><code>src/drawlib/_core/l4_canvas/_shapes/_symbol_builders.py</code></td>
+<td style="text-align:center">L4</td>
+<td style="text-align:center">1,299</td>
+<td style="text-align:center"><code>1.00</code></td>
+<td style="text-align:left">中 9 件</td>
+<td style="text-align:left"><code>common/maintainability</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>4</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/exporter_docx.py</code></td>
+<td style="text-align:center">L6</td>
+<td style="text-align:center">988</td>
+<td style="text-align:center"><code>1.00</code></td>
+<td style="text-align:left">中 7 件</td>
+<td style="text-align:left"><code>common/maintainability</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>5</strong></td>
+<td style="text-align:left"><code>src/drawlib/_core/l4_canvas/_shapes/_container_builders.py</code></td>
+<td style="text-align:center">L4</td>
+<td style="text-align:center">982</td>
+<td style="text-align:center"><code>1.00</code></td>
+<td style="text-align:left">中 9 件</td>
+<td style="text-align:left"><code>common/maintainability</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>6</strong></td>
+<td style="text-align:left"><code>src/drawlib/_slide/compiler.py</code></td>
+<td style="text-align:center">L5</td>
+<td style="text-align:center">957</td>
+<td style="text-align:center"><code>1.00</code></td>
+<td style="text-align:left">中 11 件</td>
+<td style="text-align:left"><code>common/maintainability</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>7</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/exporter_jupyter.py</code></td>
+<td style="text-align:center">L6</td>
+<td style="text-align:center">908</td>
+<td style="text-align:center"><code>1.00</code></td>
+<td style="text-align:left">中 7 件</td>
+<td style="text-align:left"><code>common/maintainability</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>8</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/parallel.py</code></td>
+<td style="text-align:center">L6</td>
+<td style="text-align:center">851</td>
+<td style="text-align:center"><code>1.00</code></td>
+<td style="text-align:left">中 8 件・低 1 件</td>
+<td style="text-align:left"><code>common/architecture</code>, <code>common/maintainability</code>, <code>common/runtime_verification</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2.3 実行フロー、状態管理および並行処理モデル</h2>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/02_architecture_and_structure/ch02_execution_flows_roadmap_ja.png" alt="02_architecture_and_structure_3" />
+  <figcaption class="drawlib-caption">図 2.3 — 記録済みランタイム実行パイプラインと状態・永続化・ロック設計（v0.3.15）</figcaption>
+</figure>
+<ul>
+<li><strong>実行エントリーポイント</strong>: ライブラリ利用者は <code>src/drawlib/__init__.py</code>・<code>src/drawlib/canvas.py</code>・<code>src/drawlib/tools.py</code> から呼び出し、CLI 自動化は <code>src/drawlib/__main__.py:main</code> -&gt; <code>src/drawlib/_cli/_drawlib.py:app</code> および <code>src/drawlib/_cli/commands/build.py:build_app</code> を経由して 9 コマンド群（<code>init</code>, <code>build</code>, <code>show</code>, <code>serve</code>, <code>cache</code>, <code>css</code>, <code>styles</code>, <code>colors</code>, <code>rules</code>）を実行します。</li>
+<li><strong>状態管理・永続化モデル</strong>:
+<ol>
+<li><strong>アクティブキャンバスとテーマプロキシ</strong>: <code>src/drawlib/_core/l4_canvas/_canvas.py</code> のプロセス内キャンバスシングルトンを <code>setup()</code> / <code>save()</code> / <code>clear()</code> で初期化・破棄し、<code>src/drawlib/_core/l3_styles</code> のアクティブ <code>Styles</code>/<code>Colors</code> プロキシと連動します。</li>
+<li><strong>コンテンツアドレス型 SQLite WAL キャッシュ</strong>: <code>.drawlib/cache.db</code>（<code>src/drawlib/_builder/_common/cache.py</code> の <code>BuildImageCache</code> / <code>CliImageCache</code>）が SHA-256 ハッシュをキーに描画済み PNG/WebP バイナリを上限付きで保持します。</li>
+<li><strong>アトミックなローカルアセットキャッシュ</strong>: <code>src/drawlib/_cached_assets/{fonts,fonticons,icons,maps,rules}</code> は一時ファイル書き込み＋<code>os.replace()</code> と OS ファイルロックにより安全に展開されます。</li>
+<li><strong>ヘッドレス Chromium 調停</strong>: Playwright ブラウザ取得・起動は <code>src/drawlib/_builder/_common/browser.py</code> のクロスプラットフォーム <code>fcntl</code>/<code>msvcrt</code> ロックで保護されています。</li>
+</ol>
+</li>
+<li><strong>エラー制御と並行モデル</strong>: 公開描画・ビルダー API は Pydantic（<code>@validate_call</code> およびイミュータブル <code>BaseModel</code>）で入力を即時検証し、契約違反時には明示的な <code>ValueError</code> / <code>FileNotFoundError</code> / <code>RuntimeError</code>（<code>jupyter</code> プロジェクトへの非対応ターゲット指定時の <code>ValueError</code> ガードを含む）を送出します。複数図版ブロックの事前描画は <code>src/drawlib/_builder/_common/parallel.py</code> の <code>ProcessPoolExecutor</code> で並列化されつつ単一プロセス逐次フォールバックと SQLite WAL 並行アクセスを備え、アセット展開・ブラウザ準備の OS ロックと併せてマルチワーカー破損を防止しています。</li>
+</ul>
+
+</section>
+
+<section id="chapter-4-03_remediation_roadmap" class="doc-chapter pdf-chapter">
+<h1>3. 推奨改善ロードマップ</h1>
+<p>Drawlib v0.3.15 は本 PNI501 v0.2.0 総合診断において <strong>総合スコア 86/100（Grade A）・<code>P0</code> 重大ブロッカー 0 件</strong> を達成しました。前回の <code>v0.3.5</code> 診断で指摘された主要な <code>P0</code>/<code>P1</code> 課題（<code>pillow&gt;=13.0.0</code> による 41 件の Pillow CVE 解消、非 root Docker <code>USER drawlib</code> <code>UID 10001</code> 化、<code>pkg.files</code> オフライン事前検証、Chromium＋83 アセットの事前同梱、ルート <code>SECURITY.md</code>・Dependabot 整備、ライブラリ内 <code>sys.exit(1)</code> の排除）はすべてリポジトリ内で完了・検証済みです。本章ではこの堅牢化された基盤のうえで、完全非循環の <code>ARCH-02 PASS</code> 達成、ビルダー認知複雑度の低減、CLI／ライブラリ純粋性・サプライチェーン固定化・コンテナ CVE ゼロ化・分岐カバレッジ <code>80%</code> 超を実現する <strong>優先順位順の 10 アクション（<code>0 P0</code>・<code>2 P1</code>・<code>8 P2</code>）</strong> を定義します。</p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/03_remediation_roadmap/ch03_remediation_roadmap_ja.png" alt="03_remediation_roadmap_1" />
+  <figcaption class="drawlib-caption">図 3.1 — Drawlib v0.3.15 段階的改善タイムライン（0 P0・2 P1・8 P2）</figcaption>
+</figure>
+<hr />
+<h2>3.1 改善戦略と優先度フェーズ</h2>
+<blockquote>
+<p><strong><code>v0.3.15</code> で完了・検証済みの <code>v0.3.5</code> マイルストーン</strong>: 前回診断の緊急ブロッカーはすべて完了しています――<strong><code>pillow&gt;=13.0.0</code></strong>（<code>uv.lock</code> の PyPI アプリ CVE を 41 件から <code>0</code> 件へ解消）、<strong>非 root Docker <code>USER drawlib</code>（<code>UID 10001</code>）</strong>（<code>DS-0002</code> IaC 指摘ゼロ）、<strong><code>pkg.files</code> オフライン事前メンバー検証</strong>、<strong><code>.pni/dockerfiles/Dockerfile</code> への Chromium＋83 アセット事前同梱</strong>、<strong><code>SECURITY.md</code>・<code>.github/dependabot.yml</code> の整備</strong>、およびライブラリ層 <strong><code>sys.exit(1)</code> の排除</strong>。</p>
+</blockquote>
+<p><strong><code>P0</code> ブロッカーゼロ</strong> の健全なベースラインのうえに、<code>v0.3.15</code> では以下の 3 段階・<strong>10 件の優先アクション</strong> を計画しています。</p>
+<ol>
+<li><strong>フェーズ <code>P1</code> — アーキテクチャ完全非循環化とビルダー複雑度分割（アクション <code>#1–#2</code>）</strong>: 残存する <code>8</code> 件の静的循環インポートを完全解消して <code>ARCH-02 PASS</code>（<code>0</code> 循環）を達成し、L6 コンパイラ・オーケストレーションの大型関数（<code>compiler/html.py</code> <code>1,989</code> LOC、<code>_execute_block_render_job</code> 認知複雑度 <code>68</code>、<code>format_project_manifest_toml</code> 認知複雑度 <code>48</code>、および <code>exporter_docx.py</code>/<code>compiler/jupyter.py</code>）を <code>50</code> LOC 未満の凝集ヘルパーへ分割します。</li>
+<li><strong>フェーズ <code>P2-A</code> — ライブラリ純粋性・CLI 操作性・型厳格化（アクション <code>#3</code>, <code>#4</code>, <code>#10</code>）</strong>: CLI 一覧系コマンドへの <code>--json</code> 出力追加と <code>_ensure_overview_rules_cached()</code> の実行範囲限定、ビルダー層 <code>34</code> 箇所の直接 <code>print()</code> のロガー／コールバック化、<code>manifest.py</code> の <code>dict[str, str]</code> 型厳格化、および <code>15</code> 箇所の <code>DRAWLIB_*</code> 環境変数参照の集約を行います。</li>
+<li><strong>フェーズ <code>P2-B</code> — サプライチェーン堅牢化・コンテナ CVE 解消・分岐網羅率 <code>&gt;80%</code>（アクション <code>#5–#9</code>）</strong>: 109 LOC の <code>docs_src/site/build_html.sh</code> を型付き Python <code>dcli</code> へ移行し、GitHub Actions を不変な 40 文字コミット SHA へ固定、コンテナベースイメージ内 <code>pip 25.0.1</code> の更新／除去（コンテナ内アプリ CVE <code>6 -&gt; 0</code>）、および <code>parallel.py</code>・<code>commands/cache.py</code>・<code>__main__.py</code> の分岐カバレッジを <code>80%</code> 超へ引き上げます。</li>
+</ol>
+<hr />
+<h2>3.2 アクションプラン・トレーサビリティマトリクス（<code>P1 -&gt; P2</code>）</h2>
+<p>以下のマトリクスは、優先順位順に整列された <strong>全 10 件の <code>v0.3.15</code> 改善アクション（<code>2 P1</code> + <code>8 P2</code>）</strong> について、対象ファイル・期待効果・関連ルール／CVE を対応付けています。</p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/03_remediation_roadmap/ch03_action_plan_matrix_ja.png" alt="03_remediation_roadmap_2" />
+  <figcaption class="drawlib-caption">図 3.2 — 優先順位順 全 10 改善アクション・トレーサビリティマトリクス（0 P0・2 P1・8 P2）</figcaption>
+</figure>
+<h3>全 10 件 優先順位順アクション一覧</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">#</th>
+<th style="text-align:center">優先度</th>
+<th style="text-align:left">分類</th>
+<th style="text-align:left">アクション名</th>
+<th style="text-align:left">対象ファイル</th>
+<th style="text-align:left">関連ルール / CVE</th>
+<th style="text-align:left">期待効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>1</strong></td>
+<td style="text-align:center"><strong><code>P1</code></strong></td>
+<td style="text-align:left"><code>architecture</code></td>
+<td style="text-align:left"><strong>ビルダーおよびダイアグラムモジュールの静的循環インポート 8 件を解消</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/parallel.py</code>, <code>src/drawlib/_builder/doc_builder/compiler/html.py</code>, <code>src/drawlib/_builder/doc_builder/compiler/jupyter.py</code>, <code>src/drawlib/_builder/doc_builder/compiler/base.py</code></td>
+<td style="text-align:left"><code>common/architecture</code>, <code>common/maintainability</code></td>
+<td style="text-align:left">静的／実行時循環依存を <code>8 -&gt; 0</code> に削減し、厳格な <code>ARCH-02 PASS</code> を達成。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>2</strong></td>
+<td style="text-align:center"><strong><code>P1</code></strong></td>
+<td style="text-align:left"><code>code_quality</code></td>
+<td style="text-align:left"><strong>ビルダー層の上位認知複雑度関数を分割</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/compiler/html.py</code>, <code>src/drawlib/_builder/_common/parallel.py</code>, <code>src/drawlib/_builder/_common/manifest.py</code></td>
+<td style="text-align:left"><code>common/maintainability</code></td>
+<td style="text-align:left"><code>50</code> LOC 未満の凝集ヘルパーへ分割し、SIG 保守性と単体テスト容易性を向上。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>3</strong></td>
+<td style="text-align:center"><strong><code>P2</code></strong></td>
+<td style="text-align:left"><code>code_quality</code></td>
+<td style="text-align:left"><strong>CLI カタログ一覧コマンドへの <code>--json</code> 追加とルール事前キャッシュの範囲限定</strong></td>
+<td style="text-align:left"><code>src/drawlib/_cli/_drawlib.py</code>, <code>src/drawlib/_cli/commands/cache.py</code>, <code>src/drawlib/_cli/commands/rules.py</code></td>
+<td style="text-align:left"><code>common/cli_guidelines</code></td>
+<td style="text-align:left"><code>clig.dev</code> 準拠のスクリプト連携性と読取専用コンテナでの安全性を確保。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>4</strong></td>
+<td style="text-align:center"><strong><code>P2</code></strong></td>
+<td style="text-align:left"><code>code_quality</code></td>
+<td style="text-align:left"><strong>プログラマティック・ビルダー層の直接 <code>print()</code> をロガー／進捗コールバックへ置換</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/progress.py</code>, <code>src/drawlib/_builder/_common/parallel.py</code>, <code>src/drawlib/_builder/doc_builder/compiler/jupyter.py</code></td>
+<td style="text-align:left"><code>common/library_guidelines</code></td>
+<td style="text-align:left">サービス・ノートブック・外部 CLI 組み込み時に <code>drawlib.tools</code> の標準出力をクリーンに維持。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>5</strong></td>
+<td style="text-align:center"><strong><code>P2</code></strong></td>
+<td style="text-align:left"><code>maintainability</code></td>
+<td style="text-align:left"><strong>肥大化した Bash スクリプト <code>docs_src/site/build_html.sh</code> を型付き Python <code>dcli</code> へ移行</strong></td>
+<td style="text-align:left"><code>docs_src/site/build_html.sh</code>, <code>tools/dcli/docs/builder.py</code></td>
+<td style="text-align:left"><code>common/supply_chain</code></td>
+<td style="text-align:left">唯一のレガシー言語シェルスクリプト指摘を解消し、クロスプラットフォーム保守性を改善。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>6</strong></td>
+<td style="text-align:center"><strong><code>P2</code></strong></td>
+<td style="text-align:left"><code>security</code></td>
+<td style="text-align:left"><strong>GitHub Actions の各ステップを不変なコミット SHA へ固定</strong></td>
+<td style="text-align:left"><code>.github/workflows/quality.yml</code>, <code>.github/workflows/release.yml</code>, <code>.github/workflows/ut_template.yml</code></td>
+<td style="text-align:left"><code>common/supply_chain</code></td>
+<td style="text-align:left">可変タグ改ざんリスクを排除し、OpenSSF Scorecard <code>Pinned-Dependencies</code> を最大化。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>7</strong></td>
+<td style="text-align:center"><strong><code>P2</code></strong></td>
+<td style="text-align:left"><code>security</code></td>
+<td style="text-align:left"><strong>コンテナ Dockerfile 内のベースイメージ <code>pip 25.0.1</code> を更新または除去</strong></td>
+<td style="text-align:left"><code>.pni/dockerfiles/Dockerfile</code>, <code>tools/docker/Dockerfile.test_pypi</code></td>
+<td style="text-align:left"><code>common/security_vulnerability</code>, <code>CVE-2026-8643</code>, <code>CVE-2026-13346</code></td>
+<td style="text-align:left">Trivy コンテナイメージ内アプリ CVE を <code>6 -&gt; 0</code> へ削減。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>8</strong></td>
+<td style="text-align:center"><strong><code>P2</code></strong></td>
+<td style="text-align:left"><code>testing</code></td>
+<td style="text-align:left"><strong>CLI cache コマンドと並列ビルドワーカーの残存分岐カバレッジ不足を解消</strong></td>
+<td style="text-align:left"><code>tests/drawlib/cli/test_cli_css.py</code>, <code>tests/drawlib/doc_builder/test_parallel_build.py</code>, <code>src/drawlib/__main__.py</code></td>
+<td style="text-align:left"><code>python/testing</code></td>
+<td style="text-align:left">非生成モジュールにおける <code>&lt;65%</code> 行カバレッジ残件を解消。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>9</strong></td>
+<td style="text-align:center"><strong><code>P2</code></strong></td>
+<td style="text-align:left"><code>testing</code></td>
+<td style="text-align:left"><strong><code>parallel.py</code> および CLI cache コマンドの分岐カバレッジを強化</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/parallel.py</code>, <code>src/drawlib/_cli/commands/cache.py</code>, <code>src/drawlib/__main__.py</code></td>
+<td style="text-align:left"><code>common/runtime_verification</code></td>
+<td style="text-align:left">重要 CLI および並列オーケストレーション経路の分岐カバレッジを <code>&gt;80%</code> へ向上。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>10</strong></td>
+<td style="text-align:center"><strong><code>P2</code></strong></td>
+<td style="text-align:left"><code>typing</code></td>
+<td style="text-align:left"><strong>未パラメータ化 <code>dict</code>/<code>Any</code> 型注釈の厳格化とビルダー環境変数・ログ管理の集約</strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/manifest.py</code>, <code>src/drawlib/_builder/_common/browser.py</code>, <code>src/drawlib/_builder/_common/cache.py</code>, <code>src/drawlib/_builder/_common/progress.py</code></td>
+<td style="text-align:left"><code>python/typing</code>, <code>python/modern_stack</code></td>
+<td style="text-align:left">型検査精度とライブラリ組み込み時の制御性を向上。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3.3 優先度別の詳細実装仕様</h2>
+<h3>フェーズ <code>P1</code> — アーキテクチャ非循環化・ビルダー複雑度分割（<code>2 件</code>）</h3>
+<h4>アクション #1（<code>[P1]</code>・<code>architecture</code>）: ビルダーおよびダイアグラムモジュールの静的循環インポート 8 件を解消</h4>
+<ul>
+<li><strong>対象ファイル</strong>: <code>src/drawlib/_builder/_common/parallel.py</code>, <code>src/drawlib/_builder/doc_builder/compiler/html.py</code>, <code>src/drawlib/_builder/doc_builder/compiler/jupyter.py</code>, <code>src/drawlib/_builder/doc_builder/compiler/base.py</code></li>
+<li><strong>関連ルール</strong>: <code>common/architecture</code>, <code>common/maintainability</code></li>
+<li><strong>実装方針</strong>: <code>parallel.py</code> を <code>src/drawlib/_builder/_common/</code> の上位（例: <code>src/drawlib/_builder/parallel.py</code>）へ再配置し、ワーカー制御が <code>_common</code> および各コンパイラへ一方向に依存する構成へ改めることで <code>5</code> 件の遅延インポート循環を解消します。あわせて <code>resolve_favicon_href</code> と <code>resolve_logo_hrefs</code> を <code>compiler/base.py</code> へ移動して <code>compiler/html.py &lt;-&gt; compiler/jupyter.py</code> 間の循環を切り離し、<code>src/drawlib/_diagrams/{architecture,flow}</code> 内の <code>_edge.py &lt;-&gt; _junction.py</code> を共通接続エンドポイント <code>Protocol</code> で疎結合化します。</li>
+<li><strong>期待効果</strong>: 全 <code>434</code> ソースモジュールの静的／実行時循環依存を <code>8</code> 件から <code>0</code> 件へ削減し、厳格な <code>ARCH-02 PASS</code> を達成します。</li>
+</ul>
+<h4>アクション #2（<code>[P1]</code>・<code>code_quality</code>）: ビルダー層の上位認知複雑度関数を分割</h4>
+<ul>
+<li><strong>対象ファイル</strong>: <code>src/drawlib/_builder/doc_builder/compiler/html.py</code>, <code>src/drawlib/_builder/_common/parallel.py</code>, <code>src/drawlib/_builder/_common/manifest.py</code></li>
+<li><strong>関連ルール</strong>: <code>common/maintainability</code></li>
+<li><strong>実装方針</strong>: <code>compiler/html.py</code>（<code>1,989</code> LOC）からモード別コンパイル処理（site・doc・catalog・バンドル Jupyter）を独立モジュールへ抽出します。同時に <code>parallel.py</code> の <code>_execute_block_render_job</code>（認知複雑度 <code>68</code>）および <code>manifest.py</code> の <code>format_project_manifest_toml</code>（認知複雑度 <code>48</code>）、ならびに <code>exporter_docx.py</code>・<code>compiler/jupyter.py</code> の高分岐関数を <code>50</code> LOC 未満の凝集ヘルパー群へ分割します。</li>
+<li><strong>期待効果</strong>: <code>risk_score = 1.00</code> 上位ホットスポットの SIG 保守性とレビュー容易性を大きく改善し、並列実行・マニフェスト直列化経路の単体テスト性を高めます。</li>
+</ul>
+<hr />
+<h3>フェーズ <code>P2</code> — ライブラリ／CLI 洗練・サプライチェーン固定化・テスト網羅強化（<code>8 件</code>）</h3>
+<h4>アクション #3（<code>[P2]</code>・<code>code_quality</code>）: CLI カタログ一覧コマンドへの <code>--json</code> 追加とルール事前キャッシュの範囲限定</h4>
+<ul>
+<li><strong>対象ファイル</strong>: <code>src/drawlib/_cli/_drawlib.py</code>, <code>src/drawlib/_cli/commands/cache.py</code>, <code>src/drawlib/_cli/commands/rules.py</code></li>
+<li><strong>関連ルール</strong>: <code>common/cli_guidelines</code></li>
+<li><strong>実装方針</strong>: <code>_ensure_overview_rules_cached()</code> の実行対象を <code>rules</code> および <code>init</code> コマンドに限定して読取専用 CLI 実行時の暗黙的ディスク書き込みを廃止し、<code>list</code> 系コマンド（<code>cache list</code>, <code>rules list</code>, <code>styles</code>, <code>colors</code>）へ機械可読な <code>--json</code> 出力オプションを追加します。</li>
+<li><strong>期待効果</strong>: CI パイプライン向け <code>clig.dev</code> スクリプト連携性を高め、読取専用コンテナ環境での安全な CLI 動作を保証します。</li>
+</ul>
+<h4>アクション #4（<code>[P2]</code>・<code>code_quality</code>）: プログラマティック・ビルダー層の直接 <code>print()</code> をロガー／進捗コールバックへ置換</h4>
+<ul>
+<li><strong>対象ファイル</strong>: <code>src/drawlib/_builder/_common/progress.py</code>, <code>src/drawlib/_builder/_common/parallel.py</code>, <code>src/drawlib/_builder/doc_builder/compiler/jupyter.py</code></li>
+<li><strong>関連ルール</strong>: <code>common/library_guidelines</code></li>
+<li><strong>実装方針</strong>: プログラマティック・ビルダー群に残る <code>34</code> 箇所の直接 <code>print()</code> 呼び出しを、<code>quiet</code> 対応の構造化ロガーまたは CLI エントリーポイントから注入される進捗コールバックへ抽象化します。</li>
+<li><strong>期待効果</strong>: Web バックエンド・Jupyter ノートブック・外部 CLI から <code>drawlib.tools.build_*()</code> を呼び出しても標準出力を汚染しない純粋ライブラリ品質を確立します。</li>
+</ul>
+<h4>アクション #5（<code>[P2]</code>・<code>maintainability</code>）: 肥大化した Bash スクリプト <code>docs_src/site/build_html.sh</code> を型付き Python <code>dcli</code> へ移行</h4>
+<ul>
+<li><strong>対象ファイル</strong>: <code>docs_src/site/build_html.sh</code>, <code>tools/dcli/docs/builder.py</code></li>
+<li><strong>関連ルール</strong>: <code>common/supply_chain</code></li>
+<li><strong>実装方針</strong>: 109 LOC の多段階 HTML サイトビルド処理を <code>tools/dcli/docs/builder.py</code> の型付き Python 実装へ移管し、<code>docs_src/site/build_html.sh</code> は <code>./dcli docs build site</code> を呼び出す <code>30</code> LOC 未満の薄いラッパーのみとします。</li>
+<li><strong>期待効果</strong>: 唯一のレガシー言語シェルスクリプト検出指摘を解消し、クロスプラットフォーム保守性を統一します。</li>
+</ul>
+<h4>アクション #6（<code>[P2]</code>・<code>security</code>）: GitHub Actions の各ステップを不変なコミット SHA へ固定</h4>
+<ul>
+<li><strong>対象ファイル</strong>: <code>.github/workflows/quality.yml</code>, <code>.github/workflows/release.yml</code>, <code>.github/workflows/ut_template.yml</code></li>
+<li><strong>関連ルール</strong>: <code>common/supply_chain</code></li>
+<li><strong>実装方針</strong>: <code>.github/workflows/*.yml</code> 内の浮動メジャーバージョンタグ（<code>@v7</code> 等）をすべて 40 文字の不変コミット SHA＋バージョンコメントへ固定し、既存の <code>.github/dependabot.yml</code>（<code>github-actions</code> ルール）による週次自動更新で鮮度を維持します。</li>
+<li><strong>期待効果</strong>: 可変タグ乗っ取りリスクを根絶し、OpenSSF Scorecard の <code>Pinned-Dependencies</code> スコアを最大化します。</li>
+</ul>
+<h4>アクション #7（<code>[P2]</code>・<code>security</code>）: コンテナ Dockerfile 内のベースイメージ <code>pip 25.0.1</code> を更新または除去</h4>
+<ul>
+<li><strong>対象ファイル</strong>: <code>.pni/dockerfiles/Dockerfile</code>, <code>tools/docker/Dockerfile.test_pypi</code></li>
+<li><strong>関連ルール・アドバイザリ</strong>: <code>common/security_vulnerability</code>, <code>CVE-2026-8643</code>, <code>CVE-2026-13346</code></li>
+<li><strong>実装方針</strong>: <code>.pni/dockerfiles/Dockerfile</code> および <code>tools/docker/Dockerfile.test_pypi</code> でシステム <code>pip</code> を <code>&gt;=26.2.0</code> へ更新（または未使用のシステム <code>pip</code> を除去・最新の <code>uv</code>/Python slim ベースダイジェストへ刷新）します。</li>
+<li><strong>期待効果</strong>: Trivy コンテナイメージ内のアプリケーション CVE を <code>6</code> 件から <code>0</code> 件へ解消し、Debian bookworm ハーネスの OS CVE 件数も低減します。</li>
+</ul>
+<h4>アクション #8（<code>[P2]</code>・<code>testing</code>）: CLI cache コマンドと並列ビルドワーカーの残存分岐カバレッジ不足を解消</h4>
+<ul>
+<li><strong>対象ファイル</strong>: <code>tests/drawlib/cli/test_cli_css.py</code>, <code>tests/drawlib/doc_builder/test_parallel_build.py</code>, <code>src/drawlib/__main__.py</code></li>
+<li><strong>関連ルール</strong>: <code>python/testing</code></li>
+<li><strong>実装方針</strong>: <code>cache download</code>/<code>cache clear</code> の各種フラグ組合せに対するモックテスト、<code>parallel.py</code> 内のワーカープール例外フォールバック経路テスト、および <code>python -m drawlib</code> 直接起動の検証を追加します。</li>
+<li><strong>期待効果</strong>: 非生成モジュールに残る行カバレッジ <code>65%</code> 未満の対象を解消します。</li>
+</ul>
+<h4>アクション #9（<code>[P2]</code>・<code>testing</code>）: <code>parallel.py</code> および CLI cache コマンドの分岐カバレッジを強化</h4>
+<ul>
+<li><strong>対象ファイル</strong>: <code>src/drawlib/_builder/_common/parallel.py</code>, <code>src/drawlib/_cli/commands/cache.py</code>, <code>src/drawlib/__main__.py</code></li>
+<li><strong>関連ルール</strong>: <code>common/runtime_verification</code></li>
+<li><strong>実装方針</strong>: <code>parallel.py</code> の <code>ProcessPoolExecutor</code> 例外処理・ワーカー数／<code>DRAWLIB_*</code> 環境変数上書き、<code>commands/cache.py</code> のダウンロード・削除エラー分岐、および <code>src/drawlib/__main__.py</code> ディスパッチ経路を対象とした分岐網羅テストを追加します。</li>
+<li><strong>期待効果</strong>: 重要な CLI および並列ビルドオーケストレーション経路の分岐カバレッジを <code>80%</code> 超へ引き上げます。</li>
+</ul>
+<h4>アクション #10（<code>[P2]</code>・<code>typing</code>）: 未パラメータ化 <code>dict</code>/<code>Any</code> 型注釈の厳格化とビルダー環境変数・ログ管理の集約</h4>
+<ul>
+<li><strong>対象ファイル</strong>: <code>src/drawlib/_builder/_common/manifest.py</code>, <code>src/drawlib/_builder/_common/browser.py</code>, <code>src/drawlib/_builder/_common/cache.py</code>, <code>src/drawlib/_builder/_common/progress.py</code></li>
+<li><strong>関連ルール</strong>: <code>python/typing</code>, <code>python/modern_stack</code></li>
+<li><strong>実装方針</strong>: <code>manifest.py</code> の未パラメータ化 <code>dict</code>/<code>Any</code> 注釈を <code>dict[str, str]</code> 等へ厳格化し、ビルダー各所に分散する <code>15</code> 箇所の <code>DRAWLIB_*</code> 環境変数参照を型付き設定ヘルパーへ集約するとともに、診断出力を構造化ログ／コールバックへ統一します。</li>
+<li><strong>期待効果</strong>: 静的型安全性を高め、プログラムからビルダーを呼び出す際の組み込み性と予測可能性を強化します。</li>
+</ul>
+
+</section>
+
+<section id="chapter-5-04_standards_and_findings" class="doc-chapter pdf-chapter">
+<h1>4. 監査パイプライン（DAG）・標準適合・検出事項</h1>
+<p>本章では、以降の技術詳細ディープダイブに先立ち、<strong>Drawlib v0.3.15</strong>（<code>wf-0c8d30b2</code>、<strong>86/100・Grade A</strong>）の監査透明性と再現性を確立します。<strong>実行済み 8 ステージのワークフロー DAG</strong>（全 <code>18</code> アクション / <code>12</code> 論理ステージ中スキップ <code>0</code> 件）、<strong>検査範囲と実行ツール</strong>、<strong>7 軸決定的ベースライン基準点（<code>±10 pt</code>）</strong>、<strong>8 監査ステップ別スコア</strong>（<code>88</code>〜<code>96</code>）、<strong>全 17 ルール適合マトリクス</strong>（<code>0 FAIL · 4 WARN · 12 PASS · 1 N/A</code>）、<strong>462 件の検出内訳・AI トリアージ記録・<code>.pni/pni.toml</code> 免除設定 5 件</strong>、および<strong>機械可読な監査証跡アーティファクト一覧</strong>を網羅します。</p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/04_standards_and_findings/ch04_executed_audit_dag_ja.png" alt="04_standards_and_findings_1" />
+  <figcaption class="drawlib-caption">実行済み full_audit パイプライン DAG（wf-0c8d30b2: 18 アクション / 12 論理ステージ・スキップ 0）と検査範囲</figcaption>
+</figure>
+<hr />
+<h2>4.1 実行済み監査パイプライン（DAG）・検査範囲・ツール</h2>
+<p>PNI501 v0.2.0 の <code>full_audit</code> ワークフロー（<code>wf-0c8d30b2</code>）は、<strong>全 18 アクション・12 論理ステージをスキップ <code>0</code> 件ですべて完走</strong>しました。静的リポジトリ検査、Tree-sitter による AST および付随 DSL 解析、完全オフライン（<code>--network=none</code>）Docker コンテナ実行テスト、Trivy 0.69.3 によるファイルシステム＋ビルド済みイメージのスキャンをすべて完了したうえで、AI 総合評価とベースライン基準スコアリングを実施しています。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">順序</th>
+<th style="text-align:left">論理ステージ（<code>DAG ノード</code>）</th>
+<th style="text-align:center">実行モード・状態</th>
+<th style="text-align:left">対応アクション</th>
+<th style="text-align:center">ルール数</th>
+<th style="text-align:left">検証済みステージ成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>1</strong></td>
+<td style="text-align:left"><code>confirm_plan</code></td>
+<td style="text-align:center"><strong><code>ASK</code> · <code>完了</code></strong></td>
+<td style="text-align:left"><code>act-01</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:left">Python ライブラリ＆CLI 監査計画、既存 <code>.pni/pni.toml</code> 免除 5 件、日英（<code>en,ja</code>）PDF＋HTML 出力を承認。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>2</strong></td>
+<td style="text-align:left"><code>repo_and_deps</code></td>
+<td style="text-align:center"><strong><code>HYBRID</code> · <code>完了</code></strong></td>
+<td style="text-align:left"><code>act-02, act-03</code></td>
+<td style="text-align:center"><code>5</code></td>
+<td style="text-align:left">ソース <code>434</code> / テスト <code>155</code>、SemVer <code>&gt;=</code> 実行時依存 <code>13</code> 件、OpenSSF ガバナンス（<code>LICENSE</code>, <code>SECURITY.md</code>, Dependabot）確認、ステップスコア <strong><code>96/100 (S)</code></strong>。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>3</strong></td>
+<td style="text-align:left"><code>ast_and_quality</code></td>
+<td style="text-align:center"><strong><code>HYBRID</code> · <code>完了</code></strong></td>
+<td style="text-align:left"><code>act-04, act-05</code></td>
+<td style="text-align:center"><code>8</code></td>
+<td style="text-align:left"><code>91,212</code> LOC（<code>2,089</code> 関数）＋付随 DSL <code>111</code> ファイルを Tree-sitter 解析。型付与 <code>100.0%</code>、境界違反 <code>0</code>、未免除シンク <code>0</code>、ステップスコア <strong><code>88/100 (A)</code></strong>。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>4</strong></td>
+<td style="text-align:left"><code>runtime_verification</code></td>
+<td style="text-align:center"><strong><code>HYBRID</code> · <code>完了</code></strong></td>
+<td style="text-align:left"><code>act-06, act-07</code></td>
+<td style="text-align:center"><code>2</code></td>
+<td style="text-align:left">Docker <code>--network=none</code>（Python 3.12）：ビルド <code>138.75s</code> 合格、<code>1,480/1,485</code> 合格（失敗 <code>0</code>・環境スキップ <code>5</code>）、行 <code>86.8%</code> / 分岐 <code>75.8%</code> カバレッジ、スモーク <code>1.79s</code>、スコア <strong><code>96/100 (S)</code></strong>。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>5</strong></td>
+<td style="text-align:left"><code>security_audit</code></td>
+<td style="text-align:center"><strong><code>HYBRID</code> · <code>完了</code></strong></td>
+<td style="text-align:left"><code>act-08, act-09</code></td>
+<td style="text-align:center"><code>2</code></td>
+<td style="text-align:left">Trivy <code>0.69.3</code>（<code>fs</code>＋解決済み <code>.pni/dockerfiles/Dockerfile</code> イメージ）：CRIT/HIGH <code>0</code> 件、Drawlib 依存 CVE <code>0</code> 件、設定不備 <code>0</code> 件、秘密漏洩 <code>0</code> 件、スコア <strong><code>94/100 (S)</code></strong>。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>6</strong></td>
+<td style="text-align:left"><code>arch_and_domains</code></td>
+<td style="text-align:center"><strong><code>AI</code> · <code>完了</code></strong></td>
+<td style="text-align:left"><code>act-10..act-16</code></td>
+<td style="text-align:center"><code>10</code></td>
+<td style="text-align:left">根拠付きアーキテクチャ記録（<code>6</code> 層・<code>3</code> 実行フロー）＋4 領域監査：ライブラリ衛生（<code>94</code>）、CLI ガイドライン（<code>93</code>）、サプライチェーン（<code>95</code>）、テスト健全性（<code>95</code>）。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>7</strong></td>
+<td style="text-align:left"><code>output_score</code></td>
+<td style="text-align:center"><strong><code>AI</code> · <code>総合評価</code></strong></td>
+<td style="text-align:left"><code>act-17</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:left">基準点アンカー 7 軸スコア＆SARIF 生成：総合 <strong><code>86/100 (Grade A)</code></strong>、全 <code>17</code> ルール（<code>0 FAIL</code>, <code>4 WARN</code>, <code>12 PASS</code>, <code>1 N/A</code>）、<code>462</code> 検出、<code>10</code> 件の AI 再分類。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>8</strong></td>
+<td style="text-align:left"><code>create_report</code></td>
+<td style="text-align:center"><strong><code>AI</code> · <code>実行中</code></strong></td>
+<td style="text-align:left"><code>act-18</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:left">日英バイリンガル（<code>en</code>, <code>ja</code>）Drawlib A4 PDF＋HTML レポートの生成と視覚グリッド検証。</td>
+</tr>
+</tbody>
+</table>
+<h3>検査範囲・除外パス・実行済みツール</h3>
+<ul>
+<li><strong>検査対象パス</strong>: ルート <code>.</code> ・ ソース <code>['src/drawlib']</code> ・ テスト <code>['tests/drawlib']</code> ・ ドキュメント <code>['README.md']</code></li>
+<li><strong>除外パス</strong>: <code>['**/*_generated.py', 'docs/**', 'docs_src/**', 'reports/**', 'output_tests/**']</code></li>
+<li><strong>言語・フレームワーク・リビジョン</strong>: 主要言語 <code>python</code>（<code>&gt;=3.11</code>） ・ フレームワーク <code>['pydantic', 'typer', 'pytest']</code> ・ Git リビジョン <code>main@28aff03e</code></li>
+<li><strong>実行済み決定的ツール</strong>:
+<ol>
+<li><code>project_inspect (python)</code> — PEP 621 メタデータ、依存衛生、CI ワークフロー権限、ガバナンス整備、Git 履歴の検証。</li>
+<li><code>tree-sitter AST (python + 付随 DSL 111 ファイル)</code> — 型注釈、docstring、SIG 複雑度、インポート循環、付随 DSL SAST（<code>dockerfile=3</code>, <code>css=19</code>, <code>yaml=9</code>, <code>json=77</code>, <code>toml=1</code>, <code>xml=2</code>）。</li>
+<li><code>container runtime harness (docker: .pni/dockerfiles/Dockerfile, Python 3.12, --network=none)</code> — クリーンルームビルド、<code>pytest</code> + <code>pytest-cov</code>、CLI/ライブラリ疎通スモーク検証（非 root <code>USER pni</code>, <code>UID 10001</code>）。</li>
+<li><code>Trivy 0.69.3 (docker: fs + resolved image)</code> — SCA 脆弱性スキャン、Dockerfile IaC 検査、秘密情報検出。</li>
+</ol>
+</li>
+</ul>
+<hr />
+<h2>4.2 決定的ベースライン基準点（<code>±10 pt</code>）と監査ステップ別スコア</h2>
+<p>PNI501 v0.2.0 では、定性的な AI スコア調整幅をすべて決定的アナライザのベースラインから <strong><code>±10</code> 点以内</strong>に厳格に制限し、実測データとの乖離を防止しています。総合スコアは決定的ベースライン <strong><code>82</code></strong> から <strong><code>+4</code></strong> 点調整された <strong><code>86/100 (Grade A)</code></strong> となり、実行済み **8 監査ステップ中 7 ステップが Grade S（<code>&gt;= 90</code>）**を達成しています。</p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/04_standards_and_findings/ch04_baseline_and_step_scores_ja.png" alt="04_standards_and_findings_2" />
+  <figcaption class="drawlib-caption">7 軸決定的ベースライン vs. 最終スコア（±10 pt 基準）と実行済み監査ステップ別スコア（低スコア順）</figcaption>
+</figure>
+<h3>7 軸決定的ベースライン vs. 最終スコア（<code>±10 pt</code> アンカー比較表）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">健全性評価軸</th>
+<th style="text-align:center">決定的ベースライン</th>
+<th style="text-align:center">AI Δ (<code>±10 pt</code>)</th>
+<th style="text-align:center">最終スコア</th>
+<th style="text-align:left">基準点に基づく評価根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>アーキテクチャ</strong></td>
+<td style="text-align:center"><code>70</code></td>
+<td style="text-align:center"><strong><code>+10</code></strong></td>
+<td style="text-align:center"><strong><code>80</code></strong></td>
+<td style="text-align:left">PEP 562 公開ファサード背後の <code>434</code> モジュールで層境界違反 <code>0</code> 件。一方、静的循環 <code>8</code> 件（<code>parallel.py</code> 遅延ワーカー <code>5</code> 件、<code>html&lt;-&gt;jupyter</code> <code>1</code> 件、<code>_diagrams</code> <code>_edge&lt;-&gt;_junction</code> <code>2</code> 件）が残るため <code>80</code> 点。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>コード品質</strong></td>
+<td style="text-align:center"><code>40</code></td>
+<td style="text-align:center"><strong><code>+10</code></strong></td>
+<td style="text-align:center"><strong><code>50</code></strong></td>
+<td style="text-align:left">厳格な SIG 閾値により <code>442</code> 関数（<code>&gt;50</code> LOC または認知複雑度 <code>&gt;15</code>）と非 CLI <code>print()</code> <code>34</code> 件を検出。docstring <code>99.3%</code>・インポート衛生 <code>99.3%</code>・バグリスク <code>0</code>・Ruff+Ty クリーン・キーワード専用 API 免除 <code>353</code> 件を評価し <code>+10</code> 加点。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>型安全性</strong></td>
+<td style="text-align:center"><code>80</code></td>
+<td style="text-align:center"><strong><code>+10</code></strong></td>
+<td style="text-align:center"><strong><code>90</code></strong></td>
+<td style="text-align:left">全 <code>2,089</code> 関数で <code>100.0%</code> 型付与、無指定 ignore <code>0</code> 件、<code>py.typed</code> 同梱、Ty＋Pydantic v2 適用。<code>Any</code>/未パラメータ化 <code>dict</code> <code>200</code> 件および未型付け定数属性 <code>162</code> 件により <code>90</code> 点。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>テスト品質</strong></td>
+<td style="text-align:center"><code>100</code></td>
+<td style="text-align:center"><strong><code>-4</code></strong></td>
+<td style="text-align:center"><strong><code>96</code></strong></td>
+<td style="text-align:left"><code>--network=none</code> Docker 実行で <code>1,480/1,485</code> 合格（失敗 <code>0</code>・環境スキップ <code>5</code>）、AST モジュール網羅率 <code>100.0%</code>、行 <code>86.8%</code> / 分岐 <code>75.8%</code>、<code>&gt;=97%</code> ピクセル回帰検証を実装。<code>parallel.py</code>（<code>50.6%</code>）・<code>commands/cache.py</code>（<code>30.0%</code>）・<code>__main__.py</code>（<code>0.0%</code>）の分岐ギャップで <code>-4</code>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>依存関係管理</strong></td>
+<td style="text-align:center"><code>100</code></td>
+<td style="text-align:center"><strong><code>-4</code></strong></td>
+<td style="text-align:center"><strong><code>96</code></strong></td>
+<td style="text-align:left">PEP 621＋<code>uv_build</code>、SemVer <code>&gt;=</code> 下限指定の実行時依存 <code>13</code> 件（未固定 <code>0</code>・Drawlib CVE <code>0</code>）、Dependabot 有効、<code>python/lockfile_committed</code> 免除済み。<code>@v7</code> 浮動タグと <code>109</code> 行の <code>docs_src/site/build_html.sh</code> で <code>-4</code>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>セキュリティ</strong></td>
+<td style="text-align:center"><code>85</code></td>
+<td style="text-align:center"><strong><code>+9</code></strong></td>
+<td style="text-align:center"><strong><code>94</code></strong></td>
+<td style="text-align:left">Trivy <code>0.69.3</code>（fs+img）で CRIT/HIGH <code>0</code> 件、Drawlib 依存 CVE <code>0</code> 件、設定不備 <code>0</code> 件（<code>DS-0026</code> 3 件免除）、秘密情報 <code>0</code> 件、未免除シンク <code>0</code> 件（<code>CWE-94</code> 8 件免除）、SHA-256＋zip-slip 検証、<code>SECURITY.md</code> 整備。ベースイメージ <code>pip@25.0.1</code> の 6 CVE のみで <code>94</code> 点。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ドキュメント</strong></td>
+<td style="text-align:center"><code>100</code></td>
+<td style="text-align:center"><strong><code>-2</code></strong></td>
+<td style="text-align:center"><strong><code>98</code></strong></td>
+<td style="text-align:left">docstring <code>99.3%</code>（空 <code>0</code>）、日英 Diataxis 6 ポータル、組込み <code>_rules/</code>、CI 強制の 100% 日英 API/CLI 網羅テスト。SmartArt の未文書化 <code>@property</code> セッター <code>12</code> 件で <code>-2</code>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>総合スコア</strong></td>
+<td style="text-align:center"><strong><code>82</code></strong></td>
+<td style="text-align:center"><strong><code>+4</code></strong></td>
+<td style="text-align:center"><strong><code>86 (A)</code></strong></td>
+<td style="text-align:left">テスト・セキュリティ・依存・型・ドキュメントの極めて高い完成度に対し、ビルダー／オーケストレータの SIG 複雑度（<code>code_quality=50</code>）が主たる改善余地。</td>
+</tr>
+</tbody>
+</table>
+<h3>実行済み監査ステップ別スコア（低スコア順）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">順位</th>
+<th style="text-align:left">監査ステップ ID (<code>action_id</code>)</th>
+<th style="text-align:center">スコア・評価</th>
+<th style="text-align:center">Pass / Warn / Fail</th>
+<th style="text-align:left">対象ルール</th>
+<th style="text-align:left">主要診断サマリ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>1</strong></td>
+<td style="text-align:left"><code>python_ast_audit</code> (<code>act-05</code>)</td>
+<td style="text-align:center"><strong>88/100 (A)</strong></td>
+<td style="text-align:center"><code>4 / 3 / 0</code></td>
+<td style="text-align:left"><code>common/architecture</code>, <code>common/maintainability</code>, <code>common/security</code>, <code>common/security_vulnerability</code>, <code>python/code_quality</code>, <code>python/typing</code>, <code>python/modern_stack</code>, <code>python/frameworks/fastapi</code></td>
+<td style="text-align:left"><code>434</code> モジュール（<code>91,212</code> LOC・<code>2,089</code> 関数）：型付与 <code>100.0%</code>、docstring <code>99.3%</code>、インポート衛生 <code>99.3%</code>、境界違反 <code>0</code>、未免除シンク <code>0</code>。静的循環 <code>8</code> 件（<code>parallel.py</code> 遅延 <code>5</code> 件）、SIG 複雑関数 <code>442</code> 件、<code>os.path</code> PTH ヒント <code>1,251</code> 件。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>2</strong></td>
+<td style="text-align:left"><code>cli_guidelines_audit</code> (<code>act-14</code>)</td>
+<td style="text-align:center"><strong>93/100 (S)</strong></td>
+<td style="text-align:center"><code>2 / 0 / 0</code></td>
+<td style="text-align:left"><code>common/cli_guidelines</code>, <code>common/documentation</code></td>
+<td style="text-align:left">Typer＋Rich CLI（<code>9</code> サブコマンド群）、<code>-h/--help</code>、<code>-v/--version</code>、排他詳細度フラグ、<code>no_args_is_help=True</code>、<code>1.79s</code> スモーク、日英 100% CLI リファレンス。<code>--json</code> 出力と <code>_ensure_overview_rules_cached()</code> の範囲限定が軽微な改善点。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>3</strong></td>
+<td style="text-align:left"><code>security_vulnerability_audit</code> (<code>act-09</code>)</td>
+<td style="text-align:center"><strong>94/100 (S)</strong></td>
+<td style="text-align:center"><code>1 / 1 / 0</code></td>
+<td style="text-align:left"><code>common/security_vulnerability</code>, <code>common/supply_chain</code></td>
+<td style="text-align:left">Trivy <code>0.69.3</code>（fs+img）：CRIT/HIGH <code>0</code> 件、Drawlib 依存 CVE <code>0</code> 件、設定不備 <code>0</code> 件（<code>DS-0026</code> 3 件免除）、秘密情報 <code>0</code> 件、未免除 SAST シンク <code>0</code> 件（<code>CWE-94</code> 8 件免除）。ベースイメージ <code>pip@25.0.1</code> のみに MED <code>5</code>＋LOW <code>1</code> 件。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>4</strong></td>
+<td style="text-align:left"><code>library_hygiene_audit</code> (<code>act-13</code>)</td>
+<td style="text-align:center"><strong>94/100 (S)</strong></td>
+<td style="text-align:center"><code>2 / 1 / 0</code></td>
+<td style="text-align:left"><code>common/library_guidelines</code>, <code>common/documentation</code>, <code>common/maintainability</code></td>
+<td style="text-align:left">PEP 562 遅延 <code>__getattr__</code>、公開 <code>36</code> モジュールの明示的 <code>__all__</code>、<code>py.typed</code>、SemVer <code>&gt;=</code> 境界、インポート時ネットワーク I/O ゼロ。プログラム呼出し経路 <code>_builder/</code> の直接 <code>print()</code> <code>34</code> 件のみ軽微減点。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>5</strong></td>
+<td style="text-align:left"><code>supply_chain_audit</code> (<code>act-15</code>)</td>
+<td style="text-align:center"><strong>95/100 (S)</strong></td>
+<td style="text-align:center"><code>3 / 0 / 0</code></td>
+<td style="text-align:left"><code>common/supply_chain</code>, <code>common/security</code>, <code>common/git_workflow</code></td>
+<td style="text-align:left"><code>LICENSE</code>、<code>SECURITY.md</code>、<code>.github/dependabot.yml</code>（<code>uv</code>＋<code>github-actions</code>）、最小権限 CI ワークフロー <code>5</code> 本、秘密情報 <code>0</code> 件、SHA-256＋zip-slip 検証。<code>@v7</code> Actions のコミット SHA 固定化が推奨 polish 項目。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>6</strong></td>
+<td style="text-align:left"><code>python_test_audit</code> (<code>act-16</code>)</td>
+<td style="text-align:center"><strong>95/100 (S)</strong></td>
+<td style="text-align:center"><code>1 / 0 / 0</code></td>
+<td style="text-align:left"><code>python/testing</code></td>
+<td style="text-align:left"><code>155</code> テストファイル・<code>1,485</code> テスト、AST モジュール網羅率 <code>100.0%</code>、行 <code>86.8%</code> / 分岐 <code>75.8%</code>、autouse キャンバス初期化、<code>&gt;=97%</code> ピクセル回帰フック、Jupyter ドライランテスト。<code>parallel.py</code>・<code>commands/cache.py</code>・<code>__main__.py</code> に局所的分岐ギャップ。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>7</strong></td>
+<td style="text-align:left"><code>repo_structure_audit</code> (<code>act-03</code>)</td>
+<td style="text-align:center"><strong>96/100 (S)</strong></td>
+<td style="text-align:center"><code>5 / 0 / 0</code></td>
+<td style="text-align:left"><code>common/supply_chain</code>, <code>common/documentation</code>, <code>common/git_workflow</code>, <code>common/security</code>, <code>python/dependencies</code></td>
+<td style="text-align:left">OpenSSF ガバナンス完備、PEP 621 / <code>uv_build</code>、SemVer <code>&gt;=</code> 依存 <code>13</code> 件（未固定 <code>0</code>）、日英 Diataxis 6 ポータル、規約準拠の線形トランク履歴。軽微事項は <code>docs_src/site/build_html.sh</code>（<code>109</code> LOC）のみ。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>8</strong></td>
+<td style="text-align:left"><code>container_runtime_audit</code> (<code>act-07</code>)</td>
+<td style="text-align:center"><strong>96/100 (S)</strong></td>
+<td style="text-align:center"><code>2 / 0 / 0</code></td>
+<td style="text-align:left"><code>common/runtime_verification</code>, <code>common/production_readiness</code></td>
+<td style="text-align:left">完全オフライン <code>--network=none</code> Python 3.12 コンテナ：ビルド合格（<code>138.75s</code>）、pytest <code>1,480/1,485</code> 合格（失敗 <code>0</code>・環境スキップ <code>5</code>、<code>722.24s</code>）、行 <code>86.8%</code> / 分岐 <code>75.8%</code>、非 root <code>USER pni</code>（<code>UID 10001</code>）、スモーク合格（<code>1.79s</code>）。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4.3 全 17 ルール適合マトリクス（<code>0 FAIL · 4 WARN · 12 PASS · 1 N/A</code>）</h2>
+<p>全 <strong>17 評価ルール</strong>において、Drawlib v0.3.15 は <strong><code>0 FAIL</code></strong>、<strong><code>4 WARN</code></strong>、<strong><code>12 PASS</code></strong>、<strong><code>1 NOT_APPLICABLE</code></strong> を達成しています（適用対象 <code>16</code> ルール中の厳格合格率 <code>75.0%</code>、重大不合格ゼロ率 <code>100.0%</code>）。</p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/04_standards_and_findings/ch04_compliance_and_findings_ja.png" alt="04_standards_and_findings_3" />
+  <figcaption class="drawlib-caption">全 17 ルール適合マトリクス（0 FAIL · 4 WARN · 12 PASS · 1 N/A）、深刻度別検出数（計 462 件）と AI トリアージ／免除サマリ</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">#</th>
+<th style="text-align:center">判定</th>
+<th style="text-align:left">ルール ID</th>
+<th style="text-align:left">監査元</th>
+<th style="text-align:left">要約評価</th>
+<th style="text-align:left">定量・診断エビデンス</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>1</strong></td>
+<td style="text-align:center"><strong><code>WARN</code></strong></td>
+<td style="text-align:left"><code>common/architecture</code></td>
+<td style="text-align:left"><code>python_ast_audit</code></td>
+<td style="text-align:left">層境界違反ゼロ。ビルダー・図表ヘルパに静的循環 8 件が残存。</td>
+<td style="text-align:left"><code>L1 -&gt; L4 -&gt; Domains -&gt; PEP 562 Facades</code> で境界違反 <code>0</code> 件、<code>TYPE_CHECKING</code> 循環 <code>40</code> 件（実行時影響なし）、静的循環 <code>8</code> 件（<code>parallel.py</code> 遅延ワーカー <code>5</code> 件、<code>html&lt;-&gt;jupyter</code> <code>1</code> 件、<code>_diagrams</code> <code>_edge&lt;-&gt;_junction</code> <code>2</code> 件）。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>2</strong></td>
+<td style="text-align:center"><strong><code>WARN</code></strong></td>
+<td style="text-align:left"><code>common/maintainability</code></td>
+<td style="text-align:left"><code>python_ast_audit</code></td>
+<td style="text-align:left">公開ファサードは高凝集・グローバル状態ゼロ。ビルダー部に SIG 複雑度が集中。</td>
+<td style="text-align:left">SIG 基準（<code>&lt;=50</code> LOC または認知複雑度 <code>&lt;=15</code>）超過が <code>442</code> 関数（<code>render_chapter=178</code>, <code>parse_block_info=157</code>, <code>_compile_jupyter_locales=156</code>, <code>_execute_block_render_job=68</code>, <code>format_project_manifest_toml=48</code>）。キーワード専用 API <code>353</code> 件は免除済み、非 CLI <code>print()</code> <code>34</code> 件。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>3</strong></td>
+<td style="text-align:center"><strong><code>WARN</code></strong></td>
+<td style="text-align:left"><code>common/security_vulnerability</code></td>
+<td style="text-align:left"><code>security_vulnerability_audit</code></td>
+<td style="text-align:left">CRIT/HIGH ゼロ・Drawlib 依存 CVE ゼロ。ベースイメージ <code>pip</code> の 6 CVE のみ残存。</td>
+<td style="text-align:left">Trivy <code>0.69.3</code>（fs+img）：CRIT/HIGH <code>0</code> 件、Drawlib 実行時/開発依存 CVE <code>0</code> 件、設定不備 <code>0</code> 件（<code>DS-0026</code> 3 件免除）、秘密情報 <code>0</code> 件、未免除シンク <code>0</code> 件（<code>CWE-94</code> 8 件免除）、付随 DSL <code>111</code> 件クリーン。MED <code>5</code>＋LOW <code>1</code> はすべてベースイメージ <code>pip@25.0.1</code>（<code>26.2.0</code> で修正）。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>4</strong></td>
+<td style="text-align:center"><strong><code>WARN</code></strong></td>
+<td style="text-align:left"><code>python/modern_stack</code></td>
+<td style="text-align:left"><code>python_ast_audit</code></td>
+<td style="text-align:left">Python 3.11+ モダン構成（<code>Pydantic v2</code>, <code>Typer</code>, <code>uv</code>, <code>Ruff</code>, <code>Ty</code>）。<code>os.path</code> ヒント残存。</td>
+<td style="text-align:left"><code>requires-python &gt;=3.11</code>、PEP 562 遅延ファサード、未宣言依存 <code>0</code> 件。<code>os.path</code> PTH 近代化ヒント <code>1,251</code> 件、非 CLI <code>print()</code> <code>34</code> 件、散在 <code>os.environ</code> 参照 <code>15</code> 件が残存。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>5</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>common/cli_guidelines</code></td>
+<td style="text-align:left"><code>cli_guidelines_audit</code></td>
+<td style="text-align:left">9 サブコマンド群で高い <code>clig.dev</code> 準拠性と高速起動を実現。</td>
+<td style="text-align:left"><code>-h/--help</code>、即時 <code>-v/--version</code>、排他詳細度フラグ（<code>--quiet/--verbose/--debug/--developer</code>）、<code>no_args_is_help=True</code>、<code>9</code> サブコマンド群、<code>1.79s</code> スモーク検証。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>6</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>common/documentation</code></td>
+<td style="text-align:left"><code>repo_structure_audit</code></td>
+<td style="text-align:left">Standard Readme・Diataxis 基準を超過達成し、日英完全性を CI で自動保証。</td>
+<td style="text-align:left">docstring <code>99.3%</code>（空 <code>0</code>）、<code>README.md</code>（<code>222</code> 行・<code>14</code> 見出し）、日英 Diataxis <code>6</code> ポータル（<code>site</code>, <code>api</code>, <code>architecture</code>, <code>quickstart</code>, <code>about-drawlib</code>, <code>jupyter</code>）、日英 100% API/CLI 網羅自動テスト。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>7</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>common/git_workflow</code></td>
+<td style="text-align:left"><code>repo_structure_audit</code></td>
+<td style="text-align:left">Conventional Commits に準拠したクリーンなトランク履歴と秘密情報ゼロを維持。</td>
+<td style="text-align:left">線形 <code>main</code> トランク履歴、Conventional Commits、注釈付きリリースタグ（<code>v0.3.14</code>, <code>v0.3.15</code>）、<code>.gitignore</code> による <code>.env</code>/キャッシュ除外、秘密ファイル <code>0</code> 件。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>8</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>common/library_guidelines</code></td>
+<td style="text-align:left"><code>library_hygiene_audit</code></td>
+<td style="text-align:left">PEP 562 遅延ロード、明示的 <code>__all__</code> 契約、SemVer 衛生が模範的。</td>
+<td style="text-align:left">PEP 562 遅延 <code>__getattr__</code>、公開 <code>36</code> モジュールの明示的 <code>__all__</code>、PEP 561 <code>py.typed</code>、全 <code>13</code> 実行時依存への SemVer <code>&gt;=</code> 境界、インポート時ネットワーク I/O ゼロ。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>9</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>common/production_readiness</code></td>
+<td style="text-align:left"><code>container_runtime_audit</code></td>
+<td style="text-align:left">非 root・オフライン実行耐性、高速起動、リグレッションゼロを実証。</td>
+<td style="text-align:left">非 root <code>USER pni</code>（<code>UID 10001</code>）、事前キャッシュ後の <code>--network=none</code> 完全オフライン実行、<code>1.79s</code> CLI 起動、実行 <code>1,480</code> テストで回帰 <code>0</code> 件、I/O タイムアウト未指定 <code>0</code> 件。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>10</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>common/runtime_verification</code></td>
+<td style="text-align:left"><code>container_runtime_audit</code></td>
+<td style="text-align:left">ハーメティック Docker ビルド・オフライン pytest・高カバレッジ・スモークすべて合格。</td>
+<td style="text-align:left">ビルド合格（<code>138.75s</code>）、オフライン pytest <code>1,480/1,485</code> 合格（失敗 <code>0</code>・環境スキップ <code>5</code>）、行 <code>86.8%</code>（<code>40,102/46,204</code>） / 分岐 <code>75.8%</code> カバレッジ、スモーク合格（<code>1.79s</code>）。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>11</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>common/security</code></td>
+<td style="text-align:left"><code>repo_structure_audit</code></td>
+<td style="text-align:left">信頼モデル明文化、署名/ハッシュ検証付きダウンロード、境界バリデーションを完備。</td>
+<td style="text-align:left">Illustration-as-Code 信頼モデルを明記した <code>SECURITY.md</code>、秘密情報 <code>0</code> 件、未免除シンク <code>0</code> 件、リリースアセットの SHA-256＋zip-slip 検証、Pydantic v2 バリデーション。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>12</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>common/supply_chain</code></td>
+<td style="text-align:left"><code>repo_structure_audit</code></td>
+<td style="text-align:left">OpenSSF ガバナンス整備、最小権限 CI、クリーンな依存ツリーを達成。</td>
+<td style="text-align:left"><code>LICENSE</code>、<code>SECURITY.md</code>、<code>.github/dependabot.yml</code>、最小権限 CI ワークフロー <code>5</code> 本、未固定実行時依存 <code>0</code> 件、Drawlib CVE <code>0</code> 件。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>13</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>python/code_quality</code></td>
+<td style="text-align:left"><code>python_ast_audit</code></td>
+<td style="text-align:left">極めて高い docstring・インポート衛生とバグリスクゼロ、Ruff/Ty クリーンを達成。</td>
+<td style="text-align:left">docstring <code>99.3%</code>、インポート衛生 <code>99.3%</code>、空 docstring <code>0</code> 件、バグリスク構文 <code>0</code> 件、共有ミュータブルグローバル <code>0</code> 件、Ruff＋Ty クリーン。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>14</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>python/dependencies</code></td>
+<td style="text-align:left"><code>repo_structure_audit</code></td>
+<td style="text-align:left">PEP 621 / <code>uv_build</code> による最新パッケージ構成と開発・監査グループの分離。</td>
+<td style="text-align:left">PEP 621 <code>pyproject.toml</code>、<code>uv_build</code>、SemVer <code>&gt;=</code> 実行時依存 <code>13</code> 件、<code>[dependency-groups]</code> 分離、<code>python/lockfile_committed</code> 明示免除。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>15</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>python/testing</code></td>
+<td style="text-align:left"><code>python_test_audit</code></td>
+<td style="text-align:left">単体・ピクセル回帰・ドキュメント網羅・ノートブック実行検証を統合した高品質スイート。</td>
+<td style="text-align:left"><code>155</code> テストファイル・<code>1,485</code> テスト、AST モジュール網羅率 <code>100.0%</code>、行 <code>86.8%</code> / 分岐 <code>75.8%</code>、ピクセル一致検証フック（<code>&gt;=97%</code>）、Jupyter ドライランテスト。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>16</strong></td>
+<td style="text-align:center"><strong><code>PASS</code></strong></td>
+<td style="text-align:left"><code>python/typing</code></td>
+<td style="text-align:left"><code>python_ast_audit</code></td>
+<td style="text-align:left">全関数の完全型注釈と Ty 静的型検査クリーンを達成。</td>
+<td style="text-align:left">関数型付与率 <code>100.0%</code>（<code>2,089/2,089</code>）、無指定 <code>type: ignore</code> <code>0</code> 件、<code>py.typed</code> マーカー同梱、Ty クリーン。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>17</strong></td>
+<td style="text-align:center"><strong><code>N/A</code></strong></td>
+<td style="text-align:left"><code>python/frameworks/fastapi</code></td>
+<td style="text-align:left"><code>python_ast_audit</code></td>
+<td style="text-align:left">Drawlib のライブラリ／CLI プロファイルには FastAPI ルール非該当。</td>
+<td style="text-align:left">検出フレームワークは <code>['pydantic', 'typer', 'pytest']</code> であり、FastAPI の宣言・インポートは一切なし。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4.4 統合検出事項の内訳・AI トリアージ記録・有効な免除設定</h2>
+<p>全検出件数は <strong><code>462</code> 件</strong>（決定的アナライザ <code>449</code> 件＋AI 定性評価 <code>13</code> 件）で、深刻度別には <strong><code>CRITICAL 0</code>、<code>HIGH 0</code>、<code>MEDIUM 446</code>、<code>LOW 14</code>、<code>INFO 2</code></strong> です。442 件の SIG 複雑度検出を羅列する代わりに、<strong>(A) SIG 複雑度ホットスポットクラスタ（<code>442 MEDIUM</code>）</strong>、<strong>(B) 非 SIG 実行可能検出事項（<code>20</code> 件：<code>4 MEDIUM</code>, <code>14 LOW</code>, <code>2 INFO</code>）</strong>、<strong>(C) AI トリアージ記録（<code>det-*</code> 再分類 <code>10</code> 件＋誤検知メモ <code>1</code> 件）</strong>、および <strong>(D) 有効な <code>.pni/pni.toml</code> 設計免除（<code>5</code> 件・計 <code>454</code> 箇所）</strong> に体系化して整理します。</p>
+<h3>A. SIG ユニット規模・認知複雑度ホットスポットクラスタ（決定的 <code>MEDIUM</code> <code>442</code> 件）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">サブパッケージクラスタ</th>
+<th style="text-align:center">件数</th>
+<th style="text-align:left">主なホットスポットファイルと最大複雑度／行数</th>
+<th style="text-align:left">主なリファクタリング方針</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_builder</code></td>
+<td style="text-align:center"><strong><code>132</code></strong></td>
+<td style="text-align:left"><code>compiler/html.py</code>（<code>16</code> 件、<code>1,989</code> LOC）、<code>image_builder.py</code>（<code>15</code>）、<code>manifest.py</code>（<code>8</code>；<code>format_project_manifest_toml</code> 認知=<code>48</code>）、<code>parallel.py</code>（<code>7</code>；<code>_execute_block_render_job</code> 認知=<code>68</code>）、<code>exporter_docx.py</code>（<code>7</code>；<code>render_chapter</code> 認知=<code>178</code>）、<code>compiler/jupyter.py</code>（<code>_compile_jupyter_locales</code> 認知=<code>156</code>）、<code>processor/options.py</code>（<code>parse_block_info</code> 認知=<code>157</code>）</td>
+<td style="text-align:left">プロジェクトモード別（site/doc/catalog）の HTML/Jupyter コンパイラ分割と、DOCX／フェンス属性のトークン別ハンドラテーブル化。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_core</code></td>
+<td style="text-align:center"><strong><code>76</code></strong></td>
+<td style="text-align:left"><code>l4_canvas/_shapes/_container_builders.py</code>（<code>9</code>）、<code>_symbol_builders.py</code>（<code>9</code>）</td>
+<td style="text-align:left">分岐の多い図形ファクトリから共通幾何パス生成ヘルパを抽出。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_smartarts</code></td>
+<td style="text-align:center"><strong><code>61</code></strong></td>
+<td style="text-align:left"><code>_table.py</code>（<code>render</code> 認知=<code>74</code>）、<code>_tree.py</code>、<code>_mindmap.py</code>、<code>_geomap.py</code></td>
+<td style="text-align:left">レイアウト座標計算と Matplotlib パッチ描画フェーズを分離。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_charts</code></td>
+<td style="text-align:center"><strong><code>49</code></strong></td>
+<td style="text-align:left"><code>_common/_legend.py</code>、<code>bar_chart/_renderer.py</code>、<code>_common/_axis.py</code></td>
+<td style="text-align:left">軸目盛り算出と系列描画ロジックを小型ヘルパへ分割。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_diagrams</code></td>
+<td style="text-align:center"><strong><code>36</code></strong></td>
+<td style="text-align:left"><code>architecture/</code>, <code>flow/</code>, <code>sequence/</code>, <code>er/</code> のレイアウト・エッジルータ</td>
+<td style="text-align:left">共通エッジルーティングおよびノードアンカー計算を抽出。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_slide</code></td>
+<td style="text-align:center"><strong><code>24</code></strong></td>
+<td style="text-align:left"><code>_slide/compiler.py</code>（<code>11</code>）、<code>_pptx_writer.py</code>、<code>_pptx_dom.py</code></td>
+<td style="text-align:left">スライド DOM 正規化と OpenXML 図形シリアライズを分割。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_cli</code> &amp; <code>_graph</code></td>
+<td style="text-align:center"><strong><code>42</code></strong></td>
+<td style="text-align:left"><code>_cli</code>（<code>21</code>：<code>commands/build.py</code>, <code>commands/show.py</code>）、<code>_graph</code>（<code>21</code>：Sugiyama / グリッドソルバ）</td>
+<td style="text-align:left">CLI 引数正規化処理およびグラフ交差削減フェーズを分離。</td>
+</tr>
+<tr>
+<td style="text-align:left">その他（<code>_preset_*</code>, <code>_templates</code>, <code>_anim</code>, <code>_http_server</code>）</td>
+<td style="text-align:center"><strong><code>22</code></strong></td>
+<td style="text-align:left"><code>_preset_styles</code>（<code>9</code>）、<code>_templates</code>（<code>8</code>）、<code>_preset_colors</code>（<code>3</code>）、<code>_anim</code>（<code>1</code>）、<code>_http_server</code>（<code>1</code>）</td>
+<td style="text-align:left">テンプレートスキャフォールド生成（<code>_agent.py</code>, <code>_project.py</code>）を分割。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SIG 複雑度検出 合計</strong></td>
+<td style="text-align:center"><strong><code>442</code></strong></td>
+<td style="text-align:left"><strong>すべて <code>MEDIUM</code>（<code>common/maintainability</code>）、機能不具合ゼロ</strong></td>
+<td style="text-align:left">P1 優先施策として <code>_builder/</code> 最上位ホットスポットから段階分割。</td>
+</tr>
+</tbody>
+</table>
+<h3>B. 非 SIG 実行可能検出事項（<code>20</code> 件：<code>4 MEDIUM · 14 LOW · 2 INFO</code>）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">#</th>
+<th style="text-align:center">深刻度</th>
+<th style="text-align:left">対象箇所 (<code>file:line</code>)</th>
+<th style="text-align:left">ルールタグ</th>
+<th style="text-align:center">検出元</th>
+<th style="text-align:left">診断エビデンスと推奨アクション</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>1</strong></td>
+<td style="text-align:center"><strong><code>MEDIUM</code></strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/parallel.py:383</code></td>
+<td style="text-align:left"><code>common/architecture</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left"><code>_builder._common -&gt; parallel -&gt; processor/image_builder/_slide.compiler -&gt; _common</code> を経由する遅延静的循環が <code>5</code> 件。<code>parallel.py</code> を <code>_common/</code> 上位へ移動またはコールバック注入へ変更。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>2</strong></td>
+<td style="text-align:center"><strong><code>MEDIUM</code></strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/compiler/html.py</code></td>
+<td style="text-align:left"><code>common/architecture</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left"><code>compiler/html.py</code> と <code>compiler/jupyter.py</code> 間の静的循環（<code>resolve_favicon_href</code>, <code>resolve_logo_hrefs</code>）。共通アセットヘルパを <code>compiler/base.py</code> へ移動。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>3</strong></td>
+<td style="text-align:center"><strong><code>MEDIUM</code></strong></td>
+<td style="text-align:left"><code>_builder._common -&gt; parallel -&gt; processor -&gt; _common</code></td>
+<td style="text-align:left"><code>common/architecture</code></td>
+<td style="text-align:center">決定的（再分類）</td>
+<td style="text-align:left">決定的循環検出を <code>high -&gt; medium</code> へ再分類（関数内遅延インポートのためロード時 <code>ImportError</code> なし。<code>_diagrams</code> の <code>_edge&lt;-&gt;_junction</code> 2 件と併せ P1 で解消）。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>4</strong></td>
+<td style="text-align:center"><strong><code>MEDIUM</code></strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/compiler/html.py</code></td>
+<td style="text-align:left"><code>common/maintainability</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left"><code>1,989</code> LOC のコンパイラモノリスおよび主要ビルダー高複雑度群（<code>format_project_manifest_toml</code> 認知=<code>48</code>, <code>_execute_block_render_job</code> 認知=<code>68</code>）。モード別に分割。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>5–10</strong></td>
+<td style="text-align:center"><strong><code>LOW</code> (×6)</strong></td>
+<td style="text-align:left">コンテナベースイメージ（<code>pip@25.0.1</code>）</td>
+<td style="text-align:left"><code>CVE-2026-8643</code>, <code>13346</code>, <code>6357</code>, <code>3219</code>, <code>1703</code>, <code>CVE-2025-8869</code></td>
+<td style="text-align:center">決定的（5 件再分類）</td>
+<td style="text-align:left"><code>6</code> CVE はすべて上流 <code>ghcr.io/astral-sh/uv:python3.12-bookworm-slim</code> のシステム <code>pip@25.0.1</code> 由来（Drawlib 依存ツリーは <code>0</code> 件）。<code>pip &gt;= 26.2.0</code> 更新または未使用 <code>pip</code> 除去を実施。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>11</strong></td>
+<td style="text-align:center"><strong><code>LOW</code></strong></td>
+<td style="text-align:left"><code>.pni/dockerfiles/Dockerfile</code></td>
+<td style="text-align:left"><code>CVE-2026-8643</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left">解決済みコンテナイメージ上のベース <code>pip@25.0.1</code> 集約所見。Dockerfile のベースダイジェスト更新または <code>pip</code> 更新・削除で解消。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>12</strong></td>
+<td style="text-align:center"><strong><code>LOW</code></strong></td>
+<td style="text-align:left"><code>docs_src/site/build_html.sh</code></td>
+<td style="text-align:left"><code>common/supply_chain</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left">100 行超の Bash スクリプト（<code>109</code> LOC）。複数ステップのサイトビルド処理を <code>tools/dcli/docs/builder.py</code>（Python＋Typer）へ統合。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>13</strong></td>
+<td style="text-align:center"><strong><code>LOW</code></strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/manifest.py:72</code></td>
+<td style="text-align:left"><code>python/typing</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left">未パラメータ化 <code>dict</code> 注釈（<code>_resolve_localized_value</code>, <code>_parse_localized_str_or_map</code>, <code>_fmt_loc</code>）と <code>Any</code>/弱型 <code>200</code> 件。<code>dict[str, str]</code> 等へ厳密化。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>14</strong></td>
+<td style="text-align:center"><strong><code>LOW</code></strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/parallel.py</code></td>
+<td style="text-align:left"><code>common/runtime_verification</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left"><code>parallel.py</code> の実測カバレッジが行 <code>61.1%</code> / 分岐 <code>50.6%</code>（<code>commands/cache.py</code> も <code>61.2%</code> / <code>30.0%</code>）。ワーカー例外フォールバックと環境変数解析テストを追加。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>15</strong></td>
+<td style="text-align:center"><strong><code>LOW</code></strong></td>
+<td style="text-align:left"><code>src/drawlib/_cli/commands/cache.py</code></td>
+<td style="text-align:left"><code>python/testing</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left"><code>commands/cache.py</code> が行 <code>61.2%</code> / 分岐 <code>30.0%</code>、<code>__main__.py</code>（<code>6</code> LOC）が <code>0.0%</code>。キャッシュフラグのモックテストと <code>python -m drawlib --version</code> 疎通テストを追加。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>16</strong></td>
+<td style="text-align:center"><strong><code>LOW</code></strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/progress.py:138</code></td>
+<td style="text-align:left"><code>python/modern_stack</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left">非 CLI <code>print()</code> <code>34</code> 件、散在 <code>os.environ</code> <code>15</code> 件、<code>os.path</code> PTH ヒント <code>1,251</code> 件。ロガー／コールバック経由化と <code>DRAWLIB_*</code> 環境変数読込の一元化を推奨。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>17</strong></td>
+<td style="text-align:center"><strong><code>LOW</code></strong></td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/compiler/jupyter.py:250</code></td>
+<td style="text-align:left"><code>common/library_guidelines</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left"><code>drawlib.tools</code> からのプログラム呼出し経路で <code>print()</code> が標準出力へ直接出力。<code>quiet</code> 対応ロガーまたは任意の <code>progress_callback</code> 注入へ移行。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>18</strong></td>
+<td style="text-align:center"><strong><code>LOW</code></strong></td>
+<td style="text-align:left"><code>src/drawlib/_cli/_drawlib.py:129</code></td>
+<td style="text-align:left"><code>common/cli_guidelines</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left"><code>main_callback()</code> が <code>cache</code> 以外の全コマンドで <code>_ensure_overview_rules_cached()</code> を呼び出し、読取専用コマンドでも書込みが発生。<code>rules</code> / <code>init</code> 限定へスコープ縮小。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>19</strong></td>
+<td style="text-align:center"><strong><code>INFO</code></strong></td>
+<td style="text-align:left"><code>src/drawlib/_cli/commands/cache.py</code></td>
+<td style="text-align:left"><code>common/cli_guidelines</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left">検査コマンド（<code>cache/styles/colors/rules list</code>）が Rich テーブル出力のみ。スクリプト／エージェント連携向けに <code>--json</code> オプション追加を推奨。</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>20</strong></td>
+<td style="text-align:center"><strong><code>INFO</code></strong></td>
+<td style="text-align:left"><code>.github/workflows/quality.yml:20</code></td>
+<td style="text-align:left"><code>common/supply_chain</code></td>
+<td style="text-align:center">AI</td>
+<td style="text-align:left">浮動メジャーバージョンタグ（<code>actions/checkout@v7</code>, <code>astral-sh/setup-uv@v7</code>, <code>actions/setup-python@v7</code>）。40 文字の完全コミット SHA 固定化（Dependabot で自動追随）を推奨。</td>
+</tr>
+</tbody>
+</table>
+<h3>C. AI 誤検知・深刻度トリアージ記録（<code>det-*</code> 再分類 <code>10</code> 件＋インポート別名誤検知 <code>1</code> 件）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">監査ステップ</th>
+<th style="text-align:left">決定的検出 ID</th>
+<th style="text-align:center">トリアージ判定</th>
+<th style="text-align:left">根拠付き技術判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>act-05</code></strong> (<code>python_ast_audit</code>)</td>
+<td style="text-align:left"><code>det-c049c75c</code>, <code>det-6fd1e2e0</code>, <code>det-cb51c1e4</code>, <code>det-ff1e113a</code>, <code>det-fe406c35</code>（<code>5</code> 件）</td>
+<td style="text-align:center"><strong><code>high -&gt; medium</code></strong></td>
+<td style="text-align:left">5 件はいずれも <code>_builder/_common/parallel.py</code> 内の関数内遅延ワーカーインポート経由であり、トップレベル読込時の <code>ImportError</code> を引き起こさないため <code>medium</code> へ再分類（<code>parallel.py</code> の上位層抽出は P1 で追跡）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>act-09</code></strong> (<code>security_vulnerability_audit</code>)</td>
+<td style="text-align:left"><code>det-13c60704</code>, <code>det-f749f183</code>, <code>det-88839930</code>, <code>det-dac9a878</code>, <code>det-dbf87858</code>（<code>5</code> 件）</td>
+<td style="text-align:center"><strong><code>medium -&gt; low</code></strong></td>
+<td style="text-align:left"><code>CVE-2026-8643</code>, <code>CVE-2026-13346</code>, <code>CVE-2026-6357</code>, <code>CVE-2025-8869</code>, <code>CVE-2026-3219</code> は上流 <code>ghcr.io/astral-sh/uv:python3.12-bookworm-slim</code> 同梱のシステム <code>pip@25.0.1</code> のみに起因し、<code>uv</code> 管理下の Drawlib 依存パッケージには含まれないため <code>low</code> へ再分類。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>act-05</code></strong> <em>(無害な誤検知)</em></td>
+<td style="text-align:left"><code>unused_dependencies=['python_docx']</code></td>
+<td style="text-align:center"><strong>無害な誤検知</strong></td>
+<td style="text-align:left">PyPI パッケージ名（<code>python-docx</code>）とインポート名（<code>import docx</code>）の差異による誤検知。<code>_docx_xml.py</code> および <code>exporter_docx.py</code> で実行時に必須利用されている。</td>
+</tr>
+</tbody>
+</table>
+<h3>D. 有効な設計免除設定（<code>.pni/pni.toml</code> <code>[[opt_out]]</code>、<code>5</code> 件・計 <code>454</code> 箇所）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">免除 ID (<code>id</code>)</th>
+<th style="text-align:center">一致箇所数</th>
+<th style="text-align:left">適用スコープ (<code>scope</code>)</th>
+<th style="text-align:left">明文化されたエンジニアリング根拠 (<code>reason</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>CWE-94</code></strong></td>
+<td style="text-align:center"><code>8</code></td>
+<td style="text-align:left"><code>src/drawlib/_builder/**</code>, <code>src/drawlib/_core/l4_canvas/_image_code.py</code></td>
+<td style="text-align:left">Drawlib は「Illustration as Code」設計上、ユーザ記述の Python 作図ブロック・<code>styles.py</code>・<code>utils.py</code> を意図的に実行する。非信頼 Markdown は <code>--network=none</code> 非 root コンテナで隔離実行する前提。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>DS-0026</code></strong></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:left"><code>tools/docker/Dockerfile.*</code>, <code>.pni/dockerfiles/**</code></td>
+<td style="text-align:left">バッチ CLI およびテスト用コンテナはコマンド終了と同時に終了するため、常駐デーモン向けの <code>HEALTHCHECK</code> 命令は非該当。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>python/lockfile_committed</code></strong></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:left"><code>repo-wide</code></td>
+<td style="text-align:left">Python <code>3.11–3.14</code> を広くサポートする純 Python ライブラリとして、CI でのクロスバージョン依存解決を優先し <code>uv.lock</code> を Git 除外（SCA 監査時はローカル生成）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>ast/private_submodule_import</code></strong></td>
+<td style="text-align:center"><code>90</code></td>
+<td style="text-align:left"><code>src/drawlib/**</code></td>
+<td style="text-align:left">PEP 562 公開ファサード（<code>drawlib/*.py</code>）と階層化内部パッケージが下向き DAG カプセル化を維持するため、先頭アンダースコア <code>_*</code> サブモジュールを意図的に再エクスポート。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>ast/excessive_parameters</code></strong></td>
+<td style="text-align:center"><code>353</code></td>
+<td style="text-align:left"><code>src/drawlib/**</code></td>
+<td style="text-align:left">宣言的スタイル・図表・チャート・レイアウト API は単一呼出しでの記述性と IDE 補完のため、Pydantic <code>@validate_call</code> 検証付きキーワード専用（<code>*</code>）引数を意図的に公開。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4.5 機械可読な監査証跡アーティファクト</h2>
+<p>本レポートのすべての数値・SARIF 位置情報・ワークフロー DAG 状態・根拠付きアーキテクチャグラフは、構造化アーティファクトとして永続化されています（生の JSON ペイロードを本文へ貼り付けるのではなく、再現・自動連携用の参照索引として管理します）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">アーティファクトパス</th>
+<th style="text-align:left">スキーマ／形式</th>
+<th style="text-align:left">主な利用先と用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>reports/full_audit_score.json</code></td>
+<td style="text-align:left"><code>ScoreResult</code> v2.0 (JSON)</td>
+<td style="text-align:left">7 軸スコア・ベースライン・評価根拠・ルール適合・全検出事項・トリアージ記録・免除設定の完全構造化データ。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>reports/full_audit_summary.json</code></td>
+<td style="text-align:left"><code>ScoreSummary</code> (JSON)</td>
+<td style="text-align:left">CI ゲート／品質ポータルバッジ向けの軽量サマリ（総合スコア、グレード、深刻度件数、合格率）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>reports/full_audit_findings.sarif</code></td>
+<td style="text-align:left"><code>SARIF 2.1.0</code></td>
+<td style="text-align:left">GitHub Code Scanning、VS Code SARIF Viewer、および IDE インライン診断連携用フォーマット。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>reports/full_audit_src/_facts/plan.json</code></td>
+<td style="text-align:left">事前計画（JSON）</td>
+<td style="text-align:left">承認済み監査スコープ、除外パス、検出言語・フレームワーク、検証済みワークフロー DAG 定義。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>reports/full_audit_src/_facts/facts.json</code></td>
+<td style="text-align:left">決定的ファクト集（JSON）</td>
+<td style="text-align:left"><code>project_inspect</code>、Tree-sitter AST＋DSL 解析、Docker 実行ハーネス、Trivy <code>0.69.3</code> の生出力バンドル。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>reports/full_audit_src/_facts/architecture.json</code></td>
+<td style="text-align:left"><code>ArchitectureRecord</code> (JSON)</td>
+<td style="text-align:left">根拠付き 6 層アーキテクチャ定義、モジュール台帳、実行フロー、およびホットスポットリスク値。</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+
+<section id="chapter-6-05_code_and_runtime_analysis" class="doc-chapter pdf-chapter">
+<h1>5. 詳細分析：コード品質・テスト・コンテナ実行検証</h1>
+<p>Drawlib v0.3.15 は、<code>434</code> のソースモジュール（<code>91,212</code> LOC・<code>317</code> クラス）にわたり <strong>100.0%</strong> の静的関数型アノテーション網羅率（<code>2,089 / 2,089</code> 関数）および <strong>99.3%</strong> の Google スタイル Docstring 規律を維持しつつ、行カバレッジ <strong>86.8%</strong>（分岐カバレッジ <strong>75.8%</strong>）のテストスイートを備えています。さらに <code>.pni/dockerfiles/Dockerfile</code> へヘッドレス Chromium（<code>libatomic1</code> + <code>chromium-headless-shell</code>）および全 <code>83</code> 個のキャッシュ済みアセットパッケージを事前組込したことで、完全オフライン <code>--network=none</code> コンテナ実行検証（<code>container_runtime_audit</code>: <strong>96/100・Grade S</strong>）において <strong>実行テスト 100.0% 合格（<code>1,480 passed</code>・<code>0 failed</code>・<code>0 errors</code>・クリーン環境スキップ <code>5</code> 件）</strong> を達成しました。</p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/05_code_and_runtime_analysis/ch05_module_fitness_heatmap_ja.png" alt="05_code_and_runtime_analysis_1" />
+  <figcaption class="drawlib-caption">図 5.1 — サブシステム × 品質指標 適合度マトリクス（Drawlib v0.3.15）。均一な型安全性と _slide の 91.2% オフライン網羅率（PPTX 89.5%）、局所的なエクスポータ複雑度、parallel.py / cache.py の改善対象を可視化。</figcaption>
+</figure>
+<hr />
+<h2>5.1 静的 AST コード品質・型安全性・保守性</h2>
+<p>PNI の決定論的 Python AST 監査（<code>python_ast_audit</code>: <strong>88/100・Grade A</strong>）は、自動生成アイコンラッパー（<code>**/*_generated.py</code>）を除く全 <code>434</code> ソースモジュール（<code>91,212</code> LOC・<code>317</code> クラス・<code>2,089</code> 関数／メソッド）を精査しました。コア層（<code>_core/l1_core</code>〜<code>_core/l4_canvas</code>）およびドメインパッケージ（<code>_charts</code>・<code>_diagrams</code>・<code>_smartarts</code>・<code>_graph</code>・<code>_icons</code>・<code>_slide</code>・<code>_anim</code>）全体で極めて高い静的規律を維持している一方、多形式ドキュメント／Jupyter エクスポータの拡張に伴い、保守性改善対象がビルダー群へ局所化しています。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">静的品質・保守性メトリクス</th>
+<th style="text-align:center">実測値</th>
+<th style="text-align:center">ルール基準 / 目標</th>
+<th style="text-align:left">判定・工学的解釈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>関数型アノテーション網羅率</strong></td>
+<td style="text-align:center"><strong><code>100.0%</code></strong> (<code>2,089/2,089</code>)</td>
+<td style="text-align:center"><code>&gt;= 95.0%</code> (<code>python/typing</code>)</td>
+<td style="text-align:left"><strong>PASS</strong> — <code>src/drawlib/py.typed</code>（PEP 561）、無制限 <code># type: ignore</code> <code>0</code> 件、<code>ty</code> エラー <code>0</code> 件、実行時 Pydantic <code>@validate_call</code> 検証を完備。軽微な整理対象として <code>Any</code>/未パラメータ化 <code>dict</code> <code>200</code> 件および定数クラス属性未注釈 <code>162</code> 件あり。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Docstring 網羅率</strong></td>
+<td style="text-align:center"><strong><code>99.3%</code></strong></td>
+<td style="text-align:center"><code>&gt;= 90.0%</code> (<code>python/code_quality</code>)</td>
+<td style="text-align:left"><strong>PASS</strong> — 空 Docstring <code>0</code> 件。欠落は <code>_mindmap.py</code>・<code>_tree.py</code>・<code>_bulletpoints.py</code> の <code>@property</code> セッター <code>12</code> 箇所のみ。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Import 健全性・依存整合性</strong></td>
+<td style="text-align:center"><strong><code>99.3%</code></strong></td>
+<td style="text-align:center"><code>&gt;= 95.0%</code> (<code>python/modern_stack</code>)</td>
+<td style="text-align:left"><strong>PASS</strong> — ワイルドカード import <code>0</code> 件、未宣言依存 <code>0</code> 件、Python <code>&gt;=3.11</code> 構文不整合 <code>0</code> 件。<code>unused_dependencies=['python_docx']</code> は <code>import docx</code> とのパッケージ名差異による無害なエイリアス。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>静的モジュールテスト網羅率</strong></td>
+<td style="text-align:center"><strong><code>100.0%</code></strong> (<code>155</code> ファイル)</td>
+<td style="text-align:center"><code>&gt;= 90.0%</code> (<code>python/testing</code>)</td>
+<td style="text-align:left"><strong>PASS</strong> — <code>1,341</code> 個の AST テスト関数（pytest 収集 <code>1,485</code> 件）が <code>src/drawlib/</code> をミラー構成で網羅し、アサーション欠如テストは <code>0</code> 件。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>グローバル状態・バグリスク記法</strong></td>
+<td style="text-align:center"><strong><code>0</code> / <code>0</code></strong></td>
+<td style="text-align:center"><code>0</code> (<code>common/maintainability</code>)</td>
+<td style="text-align:left"><strong>PASS</strong> — キャンバス状態は <code>_core/l4_canvas/_base.py</code> にカプセル化され、共有可変グローバル状態 <code>0</code> 件・バグリスク記法 <code>0</code> 件。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>静的循環インポート</strong></td>
+<td style="text-align:center"><strong><code>8</code> 件（層違反 <code>0</code>）</strong></td>
+<td style="text-align:center"><code>0</code> (<code>common/architecture</code>)</td>
+<td style="text-align:left"><strong>WARN</strong> — <code>40</code> 件の型参照循環は <code>if TYPE_CHECKING:</code> 内に隔離済み。残る <code>8</code> 件は <code>_builder/_common/parallel.py</code> 内の遅延ワーカー import <code>5</code> 件、<code>compiler/html.py &lt;-&gt; compiler/jupyter.py</code> の遅延循環 <code>1</code> 件、<code>_diagrams/{architecture,flow}</code> の <code>_edge &lt;-&gt; _junction</code> 兄弟循環 <code>2</code> 件。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>高複雑度関数 (<code>&gt; SIG</code>)</strong></td>
+<td style="text-align:center"><strong><code>442</code></strong></td>
+<td style="text-align:center"><code>&lt;= 50</code> LOC / 認知複雑度 <code>&lt;= 15</code> (<code>SIG</code>)</td>
+<td style="text-align:left"><strong>WARN</strong> — Markdown/OpenXML/Jupyter コンパイラ（<code>exporter_docx.py</code>・<code>options.py</code>・<code>compiler/jupyter.py</code>・<code>merger.py</code>・<code>parallel.py</code>・<code>manifest.py</code>）に集中。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>多引数シグネチャ (<code>&gt; 6</code> 引数)</strong></td>
+<td style="text-align:center"><strong><code>0</code> 未免除（<code>353</code> 免除）</strong></td>
+<td style="text-align:center">位置引数 <code>&lt;= 6</code> (<code>SIG</code>)</td>
+<td style="text-align:left"><strong>WAIVED (<code>.pni/pni.toml</code>)</strong> — 宣言的キーワード専用（<code>*</code>）スタイル・タイポグラフィ・レイアウト API <code>353</code> 件を <code>ast/excessive_parameters</code> で明示免除。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>12-Factor / PRR 運用衛生</strong></td>
+<td style="text-align:center"><strong>I/O タイムアウト欠落 <code>0</code></strong></td>
+<td style="text-align:center"><code>common/production_readiness</code></td>
+<td style="text-align:left"><strong>PASS / INFO</strong> — I/O タイムアウト欠落は <code>0</code> 件。一方、散在する <code>os.environ</code> 参照 <code>15</code> 件、非 CLI モジュールの <code>print()</code> 呼出 <code>34</code> 件（<code>progress.py</code>・<code>parallel.py</code>・<code>compiler/jupyter.py</code>・<code>exporter_jupyter.py</code>・<code>processor.py</code>・<code>viewer.py</code>）、旧来 <code>os.path</code>（<code>PTH</code>）近代化ヒント <code>1,251</code> 件が残存。</td>
+</tr>
+</tbody>
+</table>
+<h3>認知複雑度ホットスポット上位 10 関数 (<code>common/maintainability</code>)</h3>
+<p>基礎ジオメトリ・アイコン・キャンバスプリミティブが簡潔に保たれる一方、多形式ドキュメントコンパイル（<code>DOCX</code>・<code>HTML</code>・<code>Jupyter</code> および並列フェンスワーカー）では <code>markdown-it-py</code> トークンストリーム走査と各種出力形式の生成処理において深い分岐が蓄積しています。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">#</th>
+<th style="text-align:left">ファイル &amp; 行番号</th>
+<th style="text-align:left">関数 / メソッド</th>
+<th style="text-align:center">行数</th>
+<th style="text-align:center">分岐数</th>
+<th style="text-align:center">認知複雑度</th>
+<th style="text-align:left">主責務と分割リファクタリング方針</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/exporter_docx.py:583</code></td>
+<td style="text-align:left"><code>render_chapter</code></td>
+<td style="text-align:center"><code>284</code></td>
+<td style="text-align:center"><code>56</code></td>
+<td style="text-align:center"><strong><code>178</code></strong></td>
+<td style="text-align:left">見出し・コールアウト・箇条書き・コードフェンス・画像・表を単一ループで出力するトークン走査処理。トークン種別ディスパッチテーブルへ分割。</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/processor/options.py:95</code></td>
+<td style="text-align:left"><code>parse_block_info</code></td>
+<td style="text-align:center"><code>104</code></td>
+<td style="text-align:center"><code>45</code></td>
+<td style="text-align:center"><strong><code>157</code></strong></td>
+<td style="text-align:left"><code>```drawlib</code> フェンス属性（<code>file</code>・<code>width</code>・<code>align</code>・<code>code</code>・<code>caption</code> 等）の解析。キー別バリデータ関数へ抽出。</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/compiler/jupyter.py:457</code></td>
+<td style="text-align:left"><code>_compile_jupyter_locales</code></td>
+<td style="text-align:center"><code>421</code></td>
+<td style="text-align:center"><code>46</code></td>
+<td style="text-align:center"><strong><code>156</code></strong></td>
+<td style="text-align:left">多言語 <code>.ipynb</code> コンパイル・アセット同梱・ドライラン検証・ランディングページ生成を一括統括。ロケール別パイプライン段階へ分割。</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/exporter_docx.py:315</code></td>
+<td style="text-align:left"><code>_render_inline</code></td>
+<td style="text-align:center"><code>128</code></td>
+<td style="text-align:center"><code>36</code></td>
+<td style="text-align:center"><strong><code>102</code></strong></td>
+<td style="text-align:left">インライン装飾（<code>strong</code>・<code>em</code>・<code>code_inline</code>・<code>link</code>・数式／HTML スパン）の状態遷移機械。スパン種別ハンドラへ抽出。</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/merger.py:150</code></td>
+<td style="text-align:left"><code>build_merged_html</code></td>
+<td style="text-align:center"><code>288</code></td>
+<td style="text-align:center"><code>41</code></td>
+<td style="text-align:center"><strong><code>88</code></strong></td>
+<td style="text-align:left">複数章 HTML 結合・見出しレベルシフト・アンカー書換・目次合成。独立した AST 変換パスへ分離。</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:left"><code>src/drawlib/_smartarts/_table.py:490</code></td>
+<td style="text-align:left"><code>_draw_border_lines</code></td>
+<td style="text-align:center"><code>96</code></td>
+<td style="text-align:center"><code>32</code></td>
+<td style="text-align:center"><strong><code>74</code></strong></td>
+<td style="text-align:left">外枠（<code>top</code>/<code>bottom</code>/<code>left</code>/<code>right</code>）・見出し罫線（<code>top2</code>/<code>left2</code>）・内部グリッド線の解決。外周ヘルパと内部グリッドヘルパへ分離。</td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/parallel.py:380</code></td>
+<td style="text-align:left"><code>_execute_block_render_job</code></td>
+<td style="text-align:center"><code>110</code></td>
+<td style="text-align:center"><code>20</code></td>
+<td style="text-align:center"><strong><code>68</code></strong></td>
+<td style="text-align:left">スタイル注入・キャッシュ照合・エラーラップを伴う並列描画ワーカー実行部。プロトコルコールバックでジョブディスパッチを疎結合化。</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/exporter_docx.py:444</code></td>
+<td style="text-align:left"><code>_emit_table</code></td>
+<td style="text-align:center"><code>100</code></td>
+<td style="text-align:center"><code>20</code></td>
+<td style="text-align:center"><strong><code>57</code></strong></td>
+<td style="text-align:left">Markdown テーブルを列揃え・セル網掛け付き OpenXML <code>&lt;w:tbl&gt;</code> 構造へ変換。</td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td style="text-align:left"><code>src/drawlib/_builder/doc_builder/exporter_docx.py:903</code></td>
+<td style="text-align:left"><code>export_chapters_to_docx</code></td>
+<td style="text-align:center"><code>227</code></td>
+<td style="text-align:center"><code>26</code></td>
+<td style="text-align:center"><strong><code>52</code></strong></td>
+<td style="text-align:left">表紙生成・目次フィールド挿入・章連結・決定論的 OPC ZIP タイムスタンプ正規化を統括。</td>
+</tr>
+<tr>
+<td style="text-align:center">10</td>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/manifest.py:832</code></td>
+<td style="text-align:left"><code>format_project_manifest_toml</code></td>
+<td style="text-align:center"><code>172</code></td>
+<td style="text-align:center"><code>19</code></td>
+<td style="text-align:center"><strong><code>48</code></strong></td>
+<td style="text-align:left">正規化済み <code>drawlib.toml</code>（<code>[project]</code>・<code>[i18n]</code>・<code>[seo]</code>）を決定論的キー順序で直列化。セクション別フォーマッタへ分割。</td>
+</tr>
+</tbody>
+</table>
+<h3>ライブラリと CLI の境界衛生 (<code>library_hygiene_audit</code>: <strong>94/100・Grade S</strong>、<code>cli_guidelines_audit</code>: <strong>93/100・Grade S</strong>)</h3>
+<p><code>src/drawlib/__init__.py</code> は 20 サブモジュールに対する明示的 <code>__all__</code> と <strong>PEP 562 遅延 <code>__getattr__</code> + <code>__dir__</code> ローディング</strong>を実装しており、<code>import drawlib</code> は Matplotlib や Playwright の重い初期化やネットワーク副作用なしにミリ秒単位で完了します。<code>P2</code> として以下の軽微な境界結合 3 点の整理が推奨されます。</p>
+<ol>
+<li><strong>ライブラリ層からの <code>sys.exit(1)</code> 直接呼出</strong>: <code>src/drawlib/_core/l1_core/_settings.py</code>（<code>124</code>・<code>319</code>・<code>326</code>・<code>335</code> 行）および <code>src/drawlib/_builder/doc_builder/processor/viewer.py</code>（<code>193</code>・<code>197</code>・<code>249</code> 行）が直接 <code>sys.exit(1)</code> を呼び出しているため、<code>ValueError</code> または型付き <code>DrawlibError</code> を送出し <code>src/drawlib/_cli/_drawlib.py</code> のみで終了コードへ変換する設計が望まれます。</li>
+<li><strong>非 CLI 層の <code>print()</code> 出力と副作用</strong>: 内部ビルダー群に散在する <code>34</code> 件の <code>print()</code> 呼出（<code>progress.py</code>・<code>parallel.py</code>・<code>compiler/jupyter.py</code>・<code>exporter_jupyter.py</code>・<code>processor.py</code>・<code>viewer.py</code>）は構造化 <code>logging</code> または注入型レポータへ移行すべきであり、<code>src/drawlib/_cli/_drawlib.py:129</code> の <code>main_callback()</code> が非 <code>cache</code> コマンド実行毎に行う <code>_ensure_overview_rules_cached()</code> のディスク書込も見直し余地があります。</li>
+<li><strong>サブプロセスタイムアウトと環境変数参照の集約</strong>: <code>src/drawlib/_builder/_common/browser.py:306</code> の <code>install_headless_chromium()</code> は <code>subprocess.run(...)</code> に明示的 <code>timeout=300</code> を付与すべきであり、<code>_builder/_common/{browser.py,cache.py,office.py,parallel.py}</code>・<code>exporter_pdf.py</code>・<code>viewer.py</code>・<code>rules_builder.py</code>・<code>_core/l3_external/_download.py</code> に分散する <code>15</code> 件の <code>os.environ</code> 参照を型付き設定ヘルパへ集約すると 12-Factor 整合性が高まります。</li>
+</ol>
+<hr />
+<h2>5.2 クリーンルームコンテナ検証と実測カバレッジ</h2>
+<p>静的テスト分析（<code>python_test_audit</code>: <strong>95/100・Grade S</strong>）は、<code>155</code> テストファイル・<code>1,341</code> AST テスト関数（パラメタライズ込み <code>1,485</code> pytest 項目）による <strong>100.0% の静的モジュールミラー網羅率</strong>と <strong>アサーション欠如テスト 0 件</strong>を確認しました。<code>tests/conftest.py</code> の <code>autouse</code> フィクスチャがテスト毎にキャンバス状態を初期化し、<code>pytest_runtest_call</code> フックが描画出力を <code>*_answers/*.png</code> ベースラインとピクセル単位で自動検証します。</p>
+<p>PNI は <code>.pni/dockerfiles/Dockerfile</code>（<code>ghcr.io/astral-sh/uv:python3.12-bookworm-slim</code> + <code>pytest-cov</code>、非特権 <code>USER pni</code> UID <code>10001</code>、<code>libatomic1</code>・ヘッドレス Chromium シェル・全 <code>83</code> アセットパッケージを事前組込）上で外部通信を完全遮断（<code>--network=none</code>）し、<strong>4 段階のコンテナ実行検証</strong>（<code>container_runtime_audit</code>: <strong>96/100・Grade S</strong>、<code>status=&quot;passed&quot;</code>）を実施しました。</p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/05_code_and_runtime_analysis/ch05_runtime_coverage_breakdown_ja.png" alt="05_code_and_runtime_analysis_2" />
+  <figcaption class="drawlib-caption">図 5.2 — 完全オフライン（--network=none）コンテナ実行検証 KPI（RV-01〜RV-04、実行 1,480/1,480 全件合格）と非自動生成モジュールの低カバレッジ下位 7 件。</figcaption>
+</figure>
+<h3>サブシステム別・低カバレッジモジュール一覧 (<code>RV-03</code>: 行 <code>86.8%</code>・分岐 <code>75.8%</code>)</h3>
+<p><code>src/drawlib/</code> の全 <code>46,204</code> 実行文のうち、<code>pytest-cov</code> は <code>40,102</code> 行の網羅（<strong><code>86.8%</code></strong>）および <strong><code>75.8%</code></strong> の分岐網羅を記録しました。主要サブシステムはいずれもオフライン実行下で高い網羅率を達成しています：<code>_diagrams &amp; _graph</code>（<strong><code>95.9%</code></strong>・<code>9,394/9,792</code>）、<code>compiler/html.py</code>（<strong><code>95.1%</code></strong>・<code>716/753</code>）、<code>_core/l1..l4</code>（<strong><code>94.3%</code></strong>・<code>5,417/5,743</code>）、<code>_charts &amp; _smartarts</code>（<strong><code>92.7%</code></strong>・<code>6,754/7,284</code>）、<code>cache.py</code>（<strong><code>92.3%</code></strong>・<code>298/323</code>）、<code>_slide</code>（<strong><code>91.2%</code></strong>・<code>1,479/1,621</code>。<code>_pptx_writer.py</code> は <code>11.1%</code> から <strong><code>89.5%</code></strong> へ、<code>_pptx_dom.py</code> は <code>58.6%</code> から <strong><code>85.7%</code></strong> へ劇的に向上）、<code>compiler/pdf.py</code>（<strong><code>90.5%</code></strong>・<code>95/105</code>）、<code>compiler/jupyter.py</code>（<strong><code>83.1%</code></strong>・<code>290/349</code>）、<code>exporter_docx.py</code>（<strong><code>82.5%</code></strong>・<code>514/623</code>）。</p>
+<p>残る低カバレッジモジュールは、(1) 薄い CLI エントリ <code>__main__.py</code> と遅延 <code>__getattr__</code> ファサード、(2) 代表サンプル検証となる自動生成 <code>*_generated.py</code> アイコンラッパー（<code>51.6%</code>〜<code>52.7%</code>）、(3) 実質的な実行ロジックを持つ 2 モジュール（<code>_builder/_common/parallel.py</code>・<code>_cli/commands/cache.py</code>）の 3 群に整理されます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">モジュールパス（行カバレッジ昇順）</th>
+<th style="text-align:center">行カバレッジ</th>
+<th style="text-align:center">分岐カバレッジ</th>
+<th style="text-align:center">網羅 / 総文数</th>
+<th style="text-align:left">主な未網羅行と根本原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>src/drawlib/__main__.py</code></td>
+<td style="text-align:center"><strong><code>0.0%</code></strong></td>
+<td style="text-align:center"><code>0.0%</code></td>
+<td style="text-align:center"><code>0 / 6</code></td>
+<td style="text-align:left"><code>12–23</code> 行：<code>python -m drawlib</code> エントリラッパー（CLI テストは <code>CliRunner</code> で Typer アプリを直接起動）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_icons/__init__.py</code></td>
+<td style="text-align:center"><strong><code>33.3%</code></strong></td>
+<td style="text-align:center"><code>0.0%</code></td>
+<td style="text-align:center"><code>7 / 21</code></td>
+<td style="text-align:left"><code>99–109</code> 行：内部アイコンパッケージルートの遅延 <code>__getattr__</code> フォールバックおよび <code>AttributeError</code> 経路。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_icons/font_icons/__init__.py</code></td>
+<td style="text-align:center"><strong><code>37.5%</code></strong></td>
+<td style="text-align:center"><code>0.0%</code></td>
+<td style="text-align:center"><code>6 / 16</code></td>
+<td style="text-align:left"><code>24–38</code> 行：遅延属性解決および <code>dir()</code> イントロスペクション補助経路。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_icons/png_icons/__init__.py</code></td>
+<td style="text-align:center"><strong><code>50.0%</code></strong></td>
+<td style="text-align:center"><code>0.0%</code></td>
+<td style="text-align:center"><code>6 / 12</code></td>
+<td style="text-align:left"><code>57–66</code> 行：遅延 PNG アイコンスイートローダのエラー／フォールバック分岐。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_icons/font_icons/phosphor/_generated.py</code></td>
+<td style="text-align:center"><strong><code>51.6%</code></strong></td>
+<td style="text-align:center"><code>N/A</code></td>
+<td style="text-align:center"><code>1,580 / 3,064</code></td>
+<td style="text-align:left">自動生成 Phosphor グリフラッパー（視覚回帰テストで代表サブセットを検証）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_icons/png_icons/aws/_generated.py</code></td>
+<td style="text-align:center"><strong><code>51.6%</code></strong></td>
+<td style="text-align:center"><code>N/A</code></td>
+<td style="text-align:center"><code>342 / 663</code></td>
+<td style="text-align:left">自動生成 AWS アーキテクチャアイコンラッパー（<code>azure/_generated.py</code> <code>52.1%</code> <code>263/505</code>、<code>gcp/_generated.py</code> <code>52.7%</code> <code>266/505</code>）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_builder/_common/parallel.py</code></td>
+<td style="text-align:center"><strong><code>61.1%</code></strong></td>
+<td style="text-align:center"><code>50.6%</code></td>
+<td style="text-align:center"><code>317 / 519</code></td>
+<td style="text-align:left"><code>57, 125–133+</code> 行：マルチプロセスワーカープールのフォールバック、エラー伝搬、逐次／並列切替分岐。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/_cli/commands/cache.py</code></td>
+<td style="text-align:center"><strong><code>61.2%</code></strong></td>
+<td style="text-align:center"><code>30.0%</code></td>
+<td style="text-align:center"><code>41 / 67</code></td>
+<td style="text-align:left"><code>40–43, 58–64+</code> 行：<code>drawlib cache</code> のダウンロード／削除エラーハンドリングと対話確認分岐。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>src/drawlib/diagrams/__init__.py</code></td>
+<td style="text-align:center"><strong><code>61.5%</code></strong></td>
+<td style="text-align:center"><code>0.0%</code></td>
+<td style="text-align:center"><code>8 / 13</code></td>
+<td style="text-align:left"><code>39–43</code> 行：<code>drawlib.diagrams</code> 公開ファサードの遅延 <code>__getattr__</code> / <code>AttributeError</code> ガード。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5.3 完全オフライン検証の進展（v0.3.5 -&gt; v0.3.15）とクリーンルームスキップ一覧</h2>
+<p><code>github.com</code> や <code>cdn.playwright.dev</code> への外部通信が暗黙に成功してしまう通常の GitHub Actions ランナーとは異なり、<code>--network=none</code> の完全オフラインコンテナ内で <code>pytest</code> を実行すると隠れたネットワーク依存が即座に露呈します。v0.3.5 から v0.3.15 にかけて <strong>前回特定された 2 件のオフライン不具合がいずれも完全解消</strong> され、<code>722.24s</code> の実行で <strong><code>1,480 passed</code>・<code>0 failed</code>・<code>0 errors</code></strong> に到達しました。</p>
+<ol>
+<li><strong>オフラインアイコン参照ガード（<code>解決済み</code>）</strong>: <code>src/drawlib/_release_assets.py</code> の <code>find_package_for_resource_path()</code> および <code>find_package_for_icon_path()</code> がパッケージ返却前に <code>normalized in pkg.files</code> の存在確認を行い、<code>src/drawlib/_icons/png_icons/_base.py</code> の <code>resolve_png_icon_path()</code> が <code>download_if_not_exist()</code> 呼出前に不正アイコン名を即座に拒否する実装へ改修されました。存在しないアイコンの異常系テストは <code>0</code> DNS 参照で全件オフライン合格します。</li>
+<li><strong>ヘッドレス Chromium と全 83 アセットの事前組込（<code>解決済み</code>）</strong>: <code>.pni/dockerfiles/Dockerfile</code> がビルド段階（<code>RV-01</code>: <code>138.75s</code>）で <code>libatomic1</code>、Playwright OS 依存ライブラリ（<code>playwright install-deps chromium</code>）、<code>chromium-headless-shell</code>（<code>playwright install --only-shell chromium</code>）、および全 <code>83</code> 個のフォント／アイコンキャッシュ（<code>drawlib cache download --all</code>）を事前配置したことで、<code>.pptx</code> DOM/OpenXML テスト・A4 PDF コンパイルテスト・日本語 <code>SourceCode</code> フォントテストがすべて <strong><code>0</code> 失敗</strong>で完走しました。その結果、<code>_pptx_writer.py</code> は <code>11.1%</code> -&gt; <strong><code>89.5%</code></strong>、<code>_pptx_dom.py</code> は <code>58.6%</code> -&gt; <strong><code>85.7%</code></strong>、<code>compiler/pdf.py</code> は <code>52.2%</code> -&gt; <strong><code>90.5%</code></strong> へと大幅に引き上がっています。</li>
+</ol>
+<h3>クリーンルーム環境スキップテスト全件一覧 (<code>RV-02</code>: <code>1,480</code> 合格・<code>0</code> 失敗・<code>5</code> スキップ)</h3>
+<p>収集された <code>1,485</code> テストのうちスキップされた <code>5</code> 件はすべて、最小実行コンテナイメージにリポジトリ執筆専用ディレクトリ（<code>tools/release_assets/v0.3</code>・<code>.agents/rules/drawlib.md</code>・<code>docs_src/jupyter</code>）を意図的に同梱していないことに起因する正常な環境スキップです。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">#</th>
+<th style="text-align:center">状態</th>
+<th style="text-align:left">テストケース (<code>module::test_name</code>)</th>
+<th style="text-align:left">クリーンルーム未同梱パス</th>
+<th style="text-align:left">検証メモ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center"><code>SKIP</code></td>
+<td style="text-align:left"><code>test_release_assets::test_all_declared_files_exist_on_disk</code></td>
+<td style="text-align:left"><code>tools/release_assets/v0.3</code></td>
+<td style="text-align:left">完全な Git チェックアウト上にのみ存在する未圧縮リリース資産の配置検証。</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center"><code>SKIP</code></td>
+<td style="text-align:left"><code>test_release_assets::test_deterministic_zip_hashes_match_all_packages</code></td>
+<td style="text-align:left"><code>tools/release_assets/v0.3</code></td>
+<td style="text-align:left">リリース資産を再 ZIP 化し <code>_release_assets.py</code> の決定論的 SHA-256 と照合。</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center"><code>SKIP</code></td>
+<td style="text-align:left"><code>test_cli_init_agent::test_repo_antigravity_rule_is_synced</code></td>
+<td style="text-align:left"><code>.agents/rules/drawlib.md</code></td>
+<td style="text-align:left">リポジトリ直下の <code>.agents/</code> ルールと組込 <code>drawlib rules</code> 出力の同期確認。</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:center"><code>SKIP</code></td>
+<td style="text-align:left"><code>test_jupyter_docs_dryrun::test_official_jupyter_docs_dry_run</code></td>
+<td style="text-align:left"><code>docs_src/jupyter</code></td>
+<td style="text-align:left">リポジトリ内バイリンガル Jupyter ハンドブックソースに対するエンドツーエンドドライラン。</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:center"><code>SKIP</code></td>
+<td style="text-align:left"><code>test_jupyter_docs_dryrun::test_official_jupyter_docs_build_outputs</code></td>
+<td style="text-align:left"><code>docs_src/jupyter</code></td>
+<td style="text-align:left"><code>docs_src/jupyter</code> のノートブックおよび HTML ランディングページ出力検証。</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+
+<section id="chapter-7-06_security_and_supply_chain" class="doc-chapter pdf-chapter">
+<h1>6. 詳細分析：セキュリティ・サプライチェーン・API 攻撃面</h1>
+<p>Drawlib v0.3.15 のファーストパーティソースコード・依存定義・コンテナパッケージングは、<code>security_vulnerability_audit</code> <strong>94/100（Grade S、<code>status=&quot;passed&quot;</code>）</strong>、<code>supply_chain_audit</code> <strong>95/100（Grade S）</strong>、およびセキュリティ総合軸 <strong>94/100</strong> を達成しています。Drawlib 自身のランタイム依存 <code>13</code> 件および開発依存 <code>10</code> 件の <strong>CVE 0 件</strong>、<strong>CRITICAL / HIGH アプリケーション CVE 0 件</strong>、<strong>有効 IaC 設定不備 0 件</strong>、<code>434</code> ソースファイルおよび <code>111</code> 付随 DSL ファイルの <strong>シークレット漏洩 0 件</strong>に加え、完全な OpenSSF ガバナンス（<code>SECURITY.md</code>・<code>.github/dependabot.yml</code>・<code>CODE_OF_CONDUCT.md</code>・最小権限 GitHub Actions ワークフロー <code>5</code> 本）を完備しています。</p>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/06_security_and_supply_chain/ch06_supply_chain_vuln_breakdown_ja.png" alt="06_security_and_supply_chain_1" />
+  <figcaption class="drawlib-caption">図 6.1 — Trivy 0.69.3 SCA・IaC・シークレット診断状況（v0.3.15）。Drawlib のランタイム 13 件・開発 10 件の依存、IaC、シークレットはすべて 0 件。ベースイメージ内システム pip@25.0.1 の 6 件は LOW へ再分類。</figcaption>
+</figure>
+<hr />
+<h2>6.1 依存関係脆弱性・コンテナイメージスキャン (<code>SEC-01</code>: Drawlib 依存 CVE <code>0</code> 件)</h2>
+<p>Trivy v0.69.3 によるソフトウェア構成解析（<code>SEC-01</code>）は、プロジェクトファイルシステム（<code>pyproject.toml</code>・<code>uv.lock</code>）および <code>.pni/dockerfiles/Dockerfile</code>（<code>ghcr.io/astral-sh/uv:python3.12-bookworm-slim</code> ベース）から構築した解決済みコンテナイメージの双方を検証しました。</p>
+<ul>
+<li><strong>Drawlib 自身の依存ツリーは脆弱性 0 件（<code>0</code> CVEs）</strong>: 直接ランタイム依存 <code>13</code> 件（<code>matplotlib&gt;=3.8</code>・<code>pillow&gt;=13.0.0</code>・<code>numpy&gt;=1.26</code>・<code>pydantic&gt;=2.8</code>・<code>pygments&gt;=2.18</code>・<code>markdown-it-py&gt;=3.0</code>・<code>jinja2&gt;=3.1</code>・<code>markupsafe&gt;=2.1</code>・<code>typer&gt;=0.12.0</code>・<code>rich&gt;=13.0.0</code>・<code>playwright&gt;=1.49.0</code>・<code>python-docx&gt;=1.2.0</code>・<code>python-pptx&gt;=1.0.2</code>）および開発依存 <code>10</code> 件はいずれも <strong>未固定バージョン指定 <code>0</code> 件</strong> かつ <strong>CVE <code>0</code> 件</strong>（CRITICAL <code>0</code>・HIGH <code>0</code>・MEDIUM <code>0</code>・LOW <code>0</code>）です。</li>
+<li><strong>ベースイメージ内システム <code>pip@25.0.1</code>（<code>6</code> 件、<code>act-09</code> にて <code>LOW</code> へ再分類）</strong>: 解決済みイメージスキャンで検出された Python パッケージ脆弱性 <code>6</code> 件（<code>MEDIUM</code> <code>5</code> 件・<code>LOW</code> <code>1</code> 件）は、すべて <code>ghcr.io/astral-sh/uv:python3.12-bookworm-slim</code> に同梱されるシステム <code>pip@25.0.1</code> に起因します。Drawlib は <code>uv</code> を採用しており実行時に <code>pip</code> をインポートも同梱もしないため、<code>act-09</code> にて <code>MEDIUM</code> <code>5</code> 件を <code>LOW</code> へ再分類しました。Dockerfile 内でシステム <code>pip &gt;= 26.2.0</code> へ更新（または不要な <code>pip</code> を削除）することで <code>6</code> 件すべてが解消します。</li>
+<li><strong>コンテナ OS ベース層の範囲区分</strong>: プロジェクト同梱の Dockerfile（<code>tools/docker/Dockerfile.*</code>）は <strong>OS CVE <code>0</code> 件</strong> です。一方、PyPI ホイールには一切出荷されないローカル検証専用テストハーネス（<code>.pni/dockerfiles/Dockerfile</code>、Debian bookworm パッケージおよび Chromium 依存 OS ライブラリ）では上流 Debian bookworm OS 勧告 <code>740</code> 件（CRITICAL <code>11</code>・HIGH <code>181</code>・MEDIUM <code>304</code>・LOW <code>219</code>）が計上されています。</li>
+</ul>
+<h3>ベースイメージ内システム <code>pip@25.0.1</code> 脆弱性一覧（Drawlib 実行時未使用）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">勧告 ID</th>
+<th style="text-align:center">元 -&gt; 再分類 深刻度</th>
+<th style="text-align:center">CVSS</th>
+<th style="text-align:center">検出 -&gt; 修正版</th>
+<th style="text-align:left">脆弱性概要とコンテナ是正策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>CVE-2026-8643</code></td>
+<td style="text-align:center"><code>MED</code> -&gt; <strong><code>LOW</code></strong></td>
+<td style="text-align:center"><code>8.0</code></td>
+<td style="text-align:center"><code>pip@25.0.1</code> -&gt; <code>26.1.2</code></td>
+<td style="text-align:left">不正なエントリポイント名を含む wheel インストール時のパストラバーサル。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>CVE-2026-13346</code></td>
+<td style="text-align:center"><code>MED</code> -&gt; <strong><code>LOW</code></strong></td>
+<td style="text-align:center"><code>6.5</code></td>
+<td style="text-align:center"><code>pip@25.0.1</code> -&gt; <code>26.2.0</code></td>
+<td style="text-align:left">悪意あるパッケージインデックス経由の任意ファイル配置。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>CVE-2026-6357</code></td>
+<td style="text-align:center"><code>MED</code> -&gt; <strong><code>LOW</code></strong></td>
+<td style="text-align:center"><code>5.8</code></td>
+<td style="text-align:center"><code>pip@25.0.1</code> -&gt; <code>26.1</code></td>
+<td style="text-align:left">細工された wheel による任意コード実行または情報漏洩。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>CVE-2025-8869</code></td>
+<td style="text-align:center"><code>MED</code> -&gt; <strong><code>LOW</code></strong></td>
+<td style="text-align:center"><code>5.3</code></td>
+<td style="text-align:center"><code>pip@25.0.1</code> -&gt; <code>25.3</code></td>
+<td style="text-align:left">アーカイブ展開時のシンボリックリンク検証欠如。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>CVE-2026-3219</code></td>
+<td style="text-align:center"><code>MED</code> -&gt; <strong><code>LOW</code></strong></td>
+<td style="text-align:center"><code>5.0</code></td>
+<td style="text-align:center"><code>pip@25.0.1</code> -&gt; <code>26.1</code></td>
+<td style="text-align:left">不適切なアーカイブ処理による意図しないファイル配置。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>CVE-2026-1703</code></td>
+<td style="text-align:center"><strong><code>LOW</code></strong></td>
+<td style="text-align:center"><code>3.9</code></td>
+<td style="text-align:center"><code>pip@25.0.1</code> -&gt; <code>26.0</code></td>
+<td style="text-align:left">細工された wheel アーカイブ展開時のパストラバーサルによる情報漏洩。</td>
+</tr>
+</tbody>
+</table>
+<p><em>推奨是正策 (<code>P2</code>)</em>: <code>uv</code> のみを使用するコンテナビルド段階で <code>python -m pip install --no-cache-dir --upgrade &quot;pip&gt;=26.2.0&quot;</code> を実行するか、未使用のシステム <code>pip</code> を削除してください。</p>
+<hr />
+<h2>6.2 コンテナ IaC ハードニング (<code>SEC-02</code>) とシークレット衛生 (<code>SEC-03</code>)</h2>
+<h3>Dockerfile ハードニング（有効な設定不備 <code>0</code> 件）</h3>
+<p>Trivy IaC スキャンは <code>tools/docker/</code> 配下の本番・テスト用 Dockerfile <code>3</code> 本と <code>.pni/dockerfiles/Dockerfile</code> を検証しました。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">チェック ID</th>
+<th style="text-align:center">深刻度</th>
+<th style="text-align:left">対象コンテナ定義</th>
+<th style="text-align:center">状態</th>
+<th style="text-align:left">実装内容と検証結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>DS-0002</code></strong></td>
+<td style="text-align:center"><code>HIGH</code></td>
+<td style="text-align:left"><code>tools/docker/Dockerfile.{prod,test_local,test_pypi}</code>, <code>.pni/dockerfiles/Dockerfile</code></td>
+<td style="text-align:center"><strong><code>PASS</code>（不備 <code>0</code> 件）</strong></td>
+<td style="text-align:left">すべてのイメージで非特権ユーザー（<code>USER drawlib</code> / <code>USER pni</code>・<code>UID/GID 10001</code>）を作成・切替し、Playwright ブラウザ（<code>/opt/ms-playwright</code>）およびアセットキャッシュに非 root 読取権限を付与。Trivy <code>DS-0002</code> 不備は <code>0</code> 件。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>DS-0026</code></strong></td>
+<td style="text-align:center"><code>LOW</code> (<code>×3</code>)</td>
+<td style="text-align:left"><code>tools/docker/Dockerfile.{prod,test_local,test_pypi}</code></td>
+<td style="text-align:center"><strong><code>WAIVED</code> (<code>.pni/pni.toml</code>)</strong></td>
+<td style="text-align:left">常駐デーモンではなく処理完了後に即終了するバッチ CLI / <code>pytest</code> コンテナのため、<code>[[opt_out]] id = &quot;DS-0026&quot;</code> により明示免除（<code>opt_out_counts = {&quot;DS-0026&quot;: 3}</code>）。</td>
+</tr>
+</tbody>
+</table>
+<h3>シークレットスキャンと付随 DSL 衛生 (<code>SEC-03</code>: シークレット <code>0</code> 件)</h3>
+<ul>
+<li><strong>ソースコード内ハードコード秘密情報 <code>0</code> 件（<code>PASS</code>）</strong>: AST リテラルエントロピー解析（<code>AstFacts.hardcoded_secrets = []</code>）と Trivy リポジトリスキャンの双方で、<code>434</code> ソースファイルおよび <code>155</code> テストファイル全体から <strong>API キー・認証情報・トークン 0 件</strong>、<strong>コミット済み秘密ファイル 0 件</strong>を確認しました。</li>
+<li><strong>付随 DSL ファイル群（<code>111</code> ファイル・シークレット <code>0</code> 件）</strong>: Python 以外の設定・構成ファイル <code>111</code> 件（<code>dockerfile=3</code>・<code>css=19</code>・<code>yaml=9</code>・<code>json=77</code>・<code>toml=1</code>・<code>xml=2</code>）すべてにおいて秘密情報検出は <strong><code>0</code> 件</strong> です。</li>
+<li><strong>デフォルト拒否 <code>.dockerignore</code> と <code>.pni/pni.toml</code> スコープ（<code>PASS</code>）</strong>: ルート <code>.dockerignore</code> は先頭 <code>*</code>（全拒否）から必要ディレクトリのみを許可リスト指定し、<code>.gitignore</code> と <code>.pni/pni.toml</code>（<code>skip_files = [&quot;.env&quot;, &quot;.env.*&quot;, &quot;**/.env&quot;]</code>）が開発者ローカルの <code>.env</code> ファイルを保護します。</li>
+</ul>
+<hr />
+<h2>6.3 AST 危険コードシンク (<code>CWE-94</code>) と API 攻撃面</h2>
+<figure class="drawlib-image" style="text-align: center;">
+  <img src="../images/06_security_and_supply_chain/ch06_cwe_sinks_and_trust_boundary_ja.png" alt="06_security_and_supply_chain_2" />
+  <figcaption class="drawlib-caption">図 6.2 — CWE-94 exec()/eval() 全 8 箇所の棚卸し（.pni/pni.toml で免除済み）、インジェクション／API／111 DSL ゼロ検証、および非信頼 Markdown 向け多層サンドボックス境界。</figcaption>
+</figure>
+<h3><code>CWE-94</code> 該当箇所・インジェクション分類・API エンドポイント詳細評価</h3>
+<ol>
+<li><strong>設計上意図された 8 箇所の <code>CWE-94</code>（<code>exec</code>/<code>eval</code>）シンク（<code>[[opt_out]] id = &quot;CWE-94&quot;</code>・<code>matched=8</code>・未免除 <code>0</code> 件）</strong>:
+<ul>
+<li><code>src/drawlib/_builder/_common/styles_loader.py:78</code>（<code>load_styles</code>）および <code>styles_loader.py:158</code>（<code>load_utils</code>）：ドキュメントプロジェクト独自の <code>Styles</code>/<code>Colors</code> 定義や再利用マクロを読み込むため、<code>styles.py</code> / <code>utils.py</code> をコンパイル実行します。</li>
+<li><code>src/drawlib/_builder/doc_builder/processor/processor.py:121</code>（標準出力抑制モード）および <code>processor.py:123</code>（<code>verbose</code>/<code>developer</code> モード）：Markdown 内の <code>```drawlib</code> フェンス Python コードを <code>save()</code> インターセプト付きで実行します。</li>
+<li><code>src/drawlib/_builder/doc_builder/exporter_jupyter.py:417</code>・<code>419</code>（末尾式 <code>eval</code>）・<code>428</code>（<code>exec</code>）：Jupyter AI ドライラン検証において生成済み <code>.ipynb</code> コードセルの実行可能性を事前検証する 3 箇所です。</li>
+<li><code>src/drawlib/_core/l4_canvas/_image_code.py:54</code>（<code>_worker_render_code</code>）：<code>get_dimage_from_code(code, timeout=...)</code> 向けに隔離された <code>multiprocessing</code> 子プロセス内でネスト描画スクリプトを実行します。</li>
+<li><strong>アーキテクチャ評価</strong>: Jupyter Notebook・Quarto・Sphinx のコード実行ディレクティブと同様、Python コードを実行すること自体が Drawlib（<em>&quot;Illustration as Code&quot;</em>）の中核価値です。この信頼モデルはルート <code>SECURITY.md</code> に明文化され、<code>.pni/pni.toml</code> の <code>[[opt_out]] id = &quot;CWE-94&quot;</code> として記録されています。信頼できない第三者製 Markdown をビルドする際は、<code>./dcli docker build --full</code> で構築した非 root・オフラインコンテナ（<code>--user 10001:10001 --network=none --read-only --pids-limit=128 --memory=1g</code>）内での隔離実行を徹底してください。</li>
+</ul>
+</li>
+<li><strong>インジェクションおよび安全でないデシリアライズ脆弱性 0 件（<code>PASS</code>）</strong>:
+<ul>
+<li><strong><code>CWE-89</code>（SQL インジェクション = <code>0</code>）</strong>: <code>src/drawlib/_builder/_common/cache.py</code> の <code>BuildImageCache</code> / <code>CliImageCache</code> は静的スキーマ上で厳格な <code>?</code> パラメータ化 SQLite クエリのみを使用します。</li>
+<li><strong><code>CWE-78</code>（OS コマンドインジェクション = <code>0</code>）</strong>: <code>src/drawlib/_builder/_common/browser.py:306</code> のサブプロセス起動は <code>shell=False</code> で明示的引数配列（<code>[str(exec_path), str(cli_path), *_INSTALL_ARGS]</code>）を渡しています。</li>
+<li><strong><code>CWE-79</code> / <code>CWE-502</code>（XSS / 安全でないデシリアライズ = <code>0</code>）</strong>: HTML テンプレートは <code>Jinja2</code> + <code>MarkupSafe</code> の自動エスケープを利用し、マニフェスト解析は標準ライブラリ <code>tomllib</code>、キャッシュは生 PNG/SVG バイト列と SHA-256 ダイジェストのみを保持します（<code>pickle</code>・危険な <code>yaml.load</code> は <code>0</code> 件）。</li>
+</ul>
+</li>
+<li><strong>API エンドポイント攻撃面（<code>SEC-05</code> / <code>SEC-06</code>: ルート <code>0</code> 件、<code>not_applicable</code>）</strong>:
+<ul>
+<li>Drawlib のランタイム種別は <code>library+cli</code> であり、<strong>本番 HTTP/gRPC サービスエンドポイントは 0 件</strong>です。<code>drawlib serve</code> コマンドはローカルプレビューおよび <code>--check</code> リンク検証専用として <code>127.0.0.1</code> に厳格バインドされます。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>6.4 OpenSSF サプライチェーン態勢およびガバナンスチェックリスト</h2>
+<p>Drawlib v0.3.15 は <code>supply_chain_audit</code> <strong>95/100（Grade S）</strong> および <code>repo_structure_audit</code> <strong>96/100（Grade S）</strong> を記録しました。v0.3.5 以降、<code>SECURITY.md</code> と週次 <code>.github/dependabot.yml</code> の追加によりガバナンス上の 2 大ギャップを解消し、最小権限 GitHub Actions ワークフローも <code>5</code> 本へ拡張しています。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">サプライチェーン / ガバナンス統制</th>
+<th style="text-align:center">v0.3.15 判定</th>
+<th style="text-align:left">証跡箇所</th>
+<th style="text-align:left">検証内容・強化ポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>オープンソースライセンス (<code>Apache-2.0</code>)</strong></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+<td style="text-align:left"><code>LICENSE</code></td>
+<td style="text-align:left">リポジトリルートおよび <code>pyproject.toml</code> に標準 Apache-2.0 ライセンスを明示宣言。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>脆弱性開示ポリシー</strong></td>
+<td style="text-align:center"><strong>PASS</strong> <em>(v0.3.5 以降新設)</em></td>
+<td style="text-align:left"><code>SECURITY.md</code></td>
+<td style="text-align:left"><code>0.3.x</code> サポート方針、<em>&quot;Illustration as Code&quot;</em> 実行信頼モデル、コンテナ隔離コマンド、GitHub Private Vulnerability Reporting 窓口を明記。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>コミュニティ行動規範</strong></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+<td style="text-align:left"><code>CODE_OF_CONDUCT.md</code></td>
+<td style="text-align:left">リポジトリルートに行動規範およびエスカレーション指針を配置。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>依存関係自動更新</strong></td>
+<td style="text-align:center"><strong>PASS</strong> <em>(v0.3.5 以降新設)</em></td>
+<td style="text-align:left"><code>.github/dependabot.yml</code></td>
+<td style="text-align:left"><code>uv</code> Python 依存関係および <code>github-actions</code> の双方に対し週次グループ PR 更新を設定済み。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CI ワークフロー最小権限 (<code>5</code> 本)</strong></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+<td style="text-align:left"><code>.github/workflows/{quality,release,ut_github,ut_pypi,ut_template}.yml</code></td>
+<td style="text-align:left">CI サプライチェーン指摘 <code>0</code> 件。全 <code>5</code> 本が明示的 <code>permissions: contents: read</code> を宣言し、<code>release.yml</code> の <code>publish-release</code> ジョブのみ <code>contents: write</code> へ厳格限定。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>外部バイナリ資産の完全性 (<code>83</code> パッケージ)</strong></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+<td style="text-align:left"><code>src/drawlib/_core/l3_external/_package.py</code> &amp; <code>src/drawlib/_release_assets.py</code></td>
+<td style="text-align:left">遅延ダウンロード対象のフォント・アイコン・GeoJSON アーカイブ全件に組込 <strong>SHA-256 ダイジェスト検証</strong>、Zip-Slip パス検証、<code>pkg.files</code> メンバー検査、<code>timeout=60</code> HTTPS 取得を実装。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>コンテナ最小権限 (<code>USER</code>)</strong></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+<td style="text-align:left"><code>tools/docker/Dockerfile.{prod,test_local,test_pypi}</code>, <code>.pni/dockerfiles/Dockerfile</code></td>
+<td style="text-align:left">非 root <code>USER drawlib</code> / <code>USER pni</code>（<code>UID 10001</code>）、Trivy <code>DS-0002</code> 不備 <code>0</code> 件、デフォルト拒否 <code>.dockerignore</code> を徹底。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>依存バージョン指定とロックファイル</strong></td>
+<td style="text-align:center"><strong>PASS / WAIVED</strong></td>
+<td style="text-align:left"><code>pyproject.toml</code>, <code>uv.lock</code>, <code>.pni/pni.toml</code></td>
+<td style="text-align:left">全 <code>13</code> 実行依存に SemVer 下限指定（未固定 <code>0</code> 件・Drawlib CVE <code>0</code> 件）。Python <code>3.11–3.14</code> ライブラリ柔軟性のため <code>uv.lock</code> の gitignore 方針は <code>python/lockfile_committed</code> で明示免除。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>GitHub Actions コミット SHA 固定</strong></td>
+<td style="text-align:center"><strong>INFO</strong> (<code>P2</code>)</td>
+<td style="text-align:left"><code>.github/workflows/{quality,release,ut_template}.yml</code></td>
+<td style="text-align:left">現在はメジャーバージョンタグ（<code>actions/checkout@v7</code>・<code>astral-sh/setup-uv@v7</code>・<code>actions/setup-python@v7</code>）を参照。不変な出所保証のため 40 桁コミット SHA＋バージョンコメント固定を推奨。</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const langDropdowns = document.querySelectorAll('.lang-dropdown');
+            if (langDropdowns.length > 0) {
+                document.addEventListener('click', function(e) {
+                    langDropdowns.forEach(function(dd) {
+                        if (dd.hasAttribute('open') && !dd.contains(e.target)) {
+                            dd.removeAttribute('open');
+                        }
+                    });
+                });
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        langDropdowns.forEach(function(dd) {
+                            dd.removeAttribute('open');
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+    
+</body>
+</html>

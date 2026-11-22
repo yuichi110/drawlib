@@ -1,7 +1,7 @@
 id: full_audit
 category: audit
 name: Full Project Health Audit & Report (drawlib)
-description: Hybrid Python library & CLI audit for drawlib covering AST quality, 3-aspect architecture recording, library/CLI/supply-chain hygiene, offline containerized pytest + coverage verification, Trivy security scan, 7-axis score JSON, and Drawlib HTML + A4 PDF visual report.
+description: Workflow v2 DAG — Hybrid Python library & CLI audit for drawlib covering parallel deterministic AST quality, offline containerized pytest + coverage verification, Trivy security scan, 3-aspect grounded architecture, library/CLI/supply-chain hygiene, 7-axis score/summary/SARIF emission, and Drawlib HTML + A4 PDF visual report.
 
 steps:
   - id: repo_and_deps
@@ -9,24 +9,12 @@ steps:
 
   - id: ast_and_quality
     uses: python_ast_audit
-
-  - id: arch_recording
-    uses: architecture_analysis
-
-  - id: library_hygiene
-    uses: library_hygiene_audit
-
-  - id: cli_guidelines
-    uses: cli_guidelines_audit
-
-  - id: supply_chain
-    uses: supply_chain_audit
-
-  - id: test_health
-    uses: python_test_audit
+    needs: [repo_and_deps]
 
   - id: runtime_verification
     uses: container_runtime_audit
+    needs: [repo_and_deps]
+    when: "has_runtime_harness"
     with:
       pytest_extra_args:
         - "-n"
@@ -39,12 +27,41 @@ steps:
 
   - id: security_audit
     uses: security_vulnerability_audit
+    needs: [repo_and_deps]
     with:
       build_timeout_sec: 600
       scan_timeout_sec: 300
 
+  - id: arch_recording
+    uses: architecture_analysis
+    needs: [ast_and_quality]
+
+  - id: library_hygiene
+    uses: library_hygiene_audit
+    needs: [ast_and_quality]
+
+  - id: cli_guidelines
+    uses: cli_guidelines_audit
+    needs: [ast_and_quality]
+
+  - id: supply_chain
+    uses: supply_chain_audit
+    needs: [repo_and_deps]
+
+  - id: test_health
+    uses: python_test_audit
+    needs: [ast_and_quality]
+
   - id: output_score
     uses: emit_score
+    needs:
+      - arch_recording
+      - library_hygiene
+      - cli_guidelines
+      - supply_chain
+      - test_health
+      - runtime_verification
+      - security_audit
     with:
       output_dir: "reports"
       target: "full_audit"
@@ -52,8 +69,9 @@ steps:
 
   - id: create_report
     uses: write_drawlib_report
+    needs: [output_score]
     with:
-      src_dir: "reports"
+      src_dir: "reports/full_audit_src"
       output_dir: "reports"
       html_output_dir: "docs/reports/pni-full-audit"
       target: "full_audit"
@@ -61,5 +79,5 @@ steps:
       formats:
         - "pdf"
         - "html"
-      lang: "en"
+      lang: "en,ja"
       style: "google"

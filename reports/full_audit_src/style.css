@@ -678,4 +678,18 @@ html[data-theme="dark"] .pni-cover-logo {
     }
 }
 
-
+@media print {
+    /* Wide-table print optimization for PNI audit matrices */
+    th, th code {
+        white-space: nowrap;
+    }
+    td {
+        font-size: 9pt;
+        line-height: 1.45;
+        vertical-align: top;
+    }
+    td code {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+}

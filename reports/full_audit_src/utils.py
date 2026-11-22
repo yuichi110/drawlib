@@ -74,3 +74,23 @@ def connect(
         mid_x = (start[0] + end[0]) / 2
         mid_y = (start[1] + end[1]) / 2
         text((mid_x, mid_y + 3.0), label, style=Styles.Primary.patch(text_size=10.5))
+
+
+def draw_pni_logo(
+    xy: tuple[float, float] = (135.0, 48.0),
+    width: float = 9.0,
+    *,
+    dark: bool = True,
+) -> None:
+    """Draw the official PNI 501 triangle emblem from `_assets/logo.png` or `_assets/logo_dark.png`.
+
+    Args:
+        xy: Center coordinate (x, y) for the logo image.
+        width: Logo width in canvas units (default 9.0).
+        dark: Set True (default) when drawing on a dark header (e.g. `Styles.Primary`),
+            or False on a light/white background.
+    """
+    from drawlib.images import image
+
+    asset_name = "_assets/logo_dark.png" if dark else "_assets/logo.png"
+    image(xy, width=width, image=asset_name)

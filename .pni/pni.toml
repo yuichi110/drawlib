@@ -26,11 +26,11 @@ skip_files = [".env", ".env.*", "**/.env"]
 skip_dirs = ["reports", "docs", "docs_src", "output_tests", ".drawlib", ".agents"]
 
 [report]
-src_dir = "reports"
+src_dir = "reports/full_audit_src"
 output_dir = "reports"
 html_output_dir = "docs/reports/pni-full-audit"
 formats = ["pdf", "html"]
-lang = "en"
+lang = "en,ja"
 style = "google"
 
 # Declarative design waivers (each entry requires `id` and `reason` >= 10 non-whitespace chars):

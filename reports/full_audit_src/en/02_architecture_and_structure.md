@@ -1,8 +1,8 @@
 # 2. Architecture & Source Code Structure
 
-Drawlib implements a strict **6-tier downward Directed Acyclic Graph (DAG)** across **424 Python source files (`85,323` LOC)**, separating a stateless-style Cartesian rendering core (`_core/l1_core` through `_core/l4_canvas`) from declarative visual domains, multi-format document/slide compilers, and 20 PEP 562 lazy public API facades (`drawlib/*.py`). Zero cross-layer circular imports exist across the codebase, and following `pillow>=13.0.0`, non-root `Dockerfile` hardening (`UID 10001`), and `pkg.files` offline validation, PNI hotspot telemetry localizes remaining complexity to the document/slide compiler layer (`processor.py`, `exporter_docx.py`, `browser.py`, `_pptx_writer.py`).
+Drawlib v0.3.15 implements a **Strict Layered Core + Domain Component Subsystems + Multi-Target Compilation Pipeline behind PEP 562 Public Facades** across **434 Python source files (`91,212` LOC, `317` classes, `2,089` functions, backed by `155` test files)**. Core layers (`L1-L2` through `L4`) and domain visual subsystems (`L5`) maintain **zero core boundary violations** and strictly downward dependencies, while PNI501 v0.2.0 telemetry localizes the remaining `8` static import cycles and `8` peak complexity hotspots (`risk_score = 1.00`) primarily to L6 multi-target builder orchestration (`compiler/html.py`, `image_builder.py`, `exporter_docx.py`, `exporter_jupyter.py`, `parallel.py`), the L5 slide compiler (`_slide/compiler.py`), and L4 primitive shape builders (`_symbol_builders.py`, `_container_builders.py`).
 
-```drawlib align=center code=hide file=ch02_source_tree_inventory.png caption="Figure 2.1 — Physical Source Directory Hierarchy & Reconciled Module Inventory (424 Files, 85,323 LOC)"
+```drawlib align=center code=hide file=ch02_source_tree_inventory.png caption="Figure 2.1 — Physical Source Directory Hierarchy & Reconciled Module Inventory (434 Files, 91,212 LOC)"
 from drawlib.canvas import save, setup
 from drawlib.icons import phosphor
 from drawlib.smartarts import Panel, Table, TreeNode
@@ -43,7 +43,7 @@ TreeNode.register_drawing_item(
 )
 
 root = TreeNode(
-    "src/drawlib/ (424 files)",
+    "src/drawlib/ (434 files)",
     text_style=Styles.DarkBold.patch(text_size=10.0),
     line_style=Styles.Muted.patch(line_width=1.0),
     line_horizontal_margin=2.5,
@@ -51,24 +51,24 @@ root = TreeNode(
     line_vertical_margin=4.4,
     children=[
         TreeNode(
-            "_core/ (57 files)",
+            "_core/ (58 files)",
             text_style=Styles.DarkBold.patch(text_size=10.0),
             children=[
-                TreeNode("l1_core & l2_types (14)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
-                TreeNode("l3_colors..external (20)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
-                TreeNode("l4_canvas/ (22 files)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
+                TreeNode("l1_core (6) & l2_types (8)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
+                TreeNode("l3_colors..external (21)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
+                TreeNode("l4_canvas/ (22) + root (1)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
             ],
         ).set_drawing_item("ch02_dir"),
+        TreeNode("_builder/ (42 files)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
         TreeNode("_diagrams/ (56 files)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
-        TreeNode("_builder/ (39 files)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
         TreeNode("_preset_styles+colors (10)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
         TreeNode("_smartarts/ (28 files)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
-        TreeNode("_charts/ (41 files)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
-        TreeNode("_icons/ + manifest (77)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
+        TreeNode("_charts/ (46 files)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
         TreeNode("_slide/ + _templates/ (27)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
         TreeNode("_cli/ + server + rules (31)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
         TreeNode("_graph/ + _anim/ (22)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
-        TreeNode("*.py Public Facades (36)", text_style=Styles.DarkBold.patch(text_size=10.0)).set_drawing_item("ch02_py"),
+        TreeNode("_icons/ + _assets (76)", text_style=Styles.Dark.patch(text_size=10.0)).set_drawing_item("ch02_dir"),
+        TreeNode("*.py Public Facades (38)", text_style=Styles.DarkBold.patch(text_size=10.0)).set_drawing_item("ch02_py"),
     ],
 ).set_drawing_item("ch02_dir")
 root.draw(xy=(7.5, 72.8))
@@ -76,7 +76,7 @@ root.draw(xy=(7.5, 72.8))
 # Right Panel: Reconciled Module Inventory Table
 table_panel = Panel(
     "Module Inventory & Roles",
-    "424 Files · 85,323 LOC",
+    "434 Files · 91,212 LOC",
     style=Styles.Neutral,
     header_style=Styles.PrimaryNeutral.patch(shape_line_width=1.2),
     text_style=Styles.DarkBold.patch(text_size=11.5),
@@ -122,18 +122,18 @@ inv_table.set_style_border(
 
 inv_data = [
     ["Package / Subsystem", "Files", "LOC", "Primary Architectural Role"],
-    ["_diagrams/", "56", "13,125", "6 diagram engines (Arch, Flow, UML, ER)"],
-    ["_core/ (l1..l4)", "57", "13,018", "Settings, types, L3 assets & L4 Canvas"],
-    ["_preset_styles + _colors", "10", "12,997", "8-role semantic styles & palettes"],
-    ["_builder/", "39", "12,542", "MD fences, SQLite cache, HTML/PDF/DOCX"],
-    ["_smartarts/", "28", "8,680", "18 SmartArts (Table, Tree, Roadmap, KPI)"],
-    ["_charts/", "41", "6,120", "9 quantitative charts & HeatmapOverlay"],
-    ["_slide/ + _templates/", "27", "5,606", "16:9 HTML/PDF/PPTX compiler & themes"],
-    ["_icons/ + _assets", "77", "5,437", "34 icon suites & SHA-256 zip manifest"],
-    ["_cli/ + server + _rules", "31", "3,160", "Typer CLI, preview server & AI rules"],
-    ["_graph/ + _anim/", "22", "3,120", "5 graph layout solvers & Animation"],
-    ["drawlib/*.py facades", "36", "1,518", "PEP 562 lazy public API (__all__)"],
-    ["Total (src/drawlib/)", "424", "85,323", "100% typed · 0 cross-layer cycles"],
+    ["_builder/", "42", "16,219", "Manifest, WAL cache, parallel & compilers"],
+    ["_core/ (l1..l4)", "58", "13,641", "Settings, types, L3 assets & L4 Canvas"],
+    ["_diagrams/", "56", "13,147", "6 diagram engines (Arch, Flow, UML, ER)"],
+    ["_preset_styles + _colors", "10", "12,997", "Semantic tokens & Google/Mono palettes"],
+    ["_smartarts/", "28", "8,680", "18 SmartArts (Table, Tree, GeoMap, KPI)"],
+    ["_charts/", "46", "7,283", "10 charts (BoxChart & HeatmapOverlay)"],
+    ["drawlib/*.py facades", "38", "6,062", "PEP 562 lazy public API & sub-facades"],
+    ["_slide/ + _templates/", "27", "5,764", "16:9 HTML/PDF/PPTX & 6 templates"],
+    ["_cli/ + server + _rules", "31", "3,339", "9 Typer CLI cmds, preview --check & rules"],
+    ["_graph/ + _anim/", "22", "3,139", "5 deterministic graph solvers & WebP anim"],
+    ["_icons/ + _assets", "76", "941", "34 icon suites & SHA-256 zip manifest"],
+    ["Total (src/drawlib/)", "434", "91,212", "100% typed · 0 core boundary violations"],
 ]
 inv_table.draw_flexible(
     xy=(66.5, 73.8),
@@ -150,177 +150,212 @@ save()
 
 ## 2.1 System Profile & Physical Module Inventory
 
-Drawlib operates simultaneously as a **programmatic Python library** (`drawlib.*`) and a **headless compiler CLI** (`drawlib`), built on Python `>=3.11` (verified across `3.11`, `3.12`, and `3.13` via `uv`). Its core technology stack pairs **Matplotlib, Pillow (`>=13.0.0`), and NumPy** for Cartesian `(0, 0)` bottom-left 2D vector/raster rendering with **Pydantic v2** (`@validate_call` boundary validation), **Typer & Rich** (CLI UX), **markdown-it-py, Pygments, Jinja2, and MarkupSafe** (Markdown/HTML compilation), **Playwright** (headless Chromium A4 PDF and slide rendering), **python-docx & python-pptx** (OpenXML `.docx`/`.pptx` generation), and **stdlib `sqlite3`** (`.drawlib/cache.db` incremental build caching).
+Drawlib operates simultaneously as a **programmatic Python library** (`drawlib.*`) and a **headless compiler CLI** (`drawlib`), targeting Python `>=3.11` (`3.11–3.14` managed via `uv` / `uv_build` PEP 621). Its rendering and publishing stack pairs **Matplotlib (`>=3.8`), Pillow (`>=13.0.0`), and NumPy (`>=1.26`)** for bottom-left Cartesian `(0, 0)` 2D vector/raster drawing with **Pydantic v2 (`>=2.8`)** (`@validate_call` and immutable `BaseModel` configs), **Typer (`>=0.12.0`) & Rich (`>=13.0.0`)** (9-command CLI), **markdown-it-py (`>=3.0`), Jinja2 (`>=3.1`), Pygments (`>=2.18`), and MarkupSafe (`>=2.1`)** (multi-target Markdown/HTML/Jupyter compilation), **Playwright (`>=1.49.0`)** (headless Chromium A4 PDF and slide rasterization), **python-docx (`>=1.2.0`) & python-pptx (`>=1.0.2`)** (OpenXML Office export), and **stdlib `sqlite3`** (`.drawlib/cache.db` incremental SHA-256 build cache).
 
-Three external runtime boundaries are cleanly encapsulated behind dedicated adapters:
-1. **GitHub Releases Asset Distribution (`src/drawlib/_core/l3_external/_package.py` & `src/drawlib/_release_assets.py`)**: Verifies requested resource filenames against `pkg.files` before network I/O and lazily downloads font and icon `.zip` archives over HTTPS with an explicit `timeout=60` and cryptographic SHA-256 manifest verification.
-2. **Playwright Headless Chromium Driver (`src/drawlib/_builder/_common/browser.py`)**: Coordinates on-demand browser installation (`fcntl` file locking) and deterministic A4 PDF / slide DOM extraction.
-3. **Content-Addressed SQLite Build Cache (`src/drawlib/_builder/_common/cache.py`)**: `BuildImageCache` and `CliImageCache` (`640` LOC) hash embedded Python code, `styles.py`, `utils.py`, and referenced local assets using parameterized SQL queries.
+| Package / Subsystem | Files | LOC | Architectural Layer | Primary Responsibility |
+| :--- | :---: | :---: | :---: | :--- |
+| `src/drawlib/_builder/` | 42 | 16,219 | **L6** | `drawlib.toml` manifest, SQLite WAL cache, parallel prerender, HTML/PDF/DOCX/Jupyter/MD/Image compilers |
+| `src/drawlib/_core/` (`l1..l4`) | 58 | 13,641 | **L1–L4** | `l1_core` (6), `l2_types` (8), `l3_*` subsystems (21), `l4_canvas` (22), package root (1) |
+| `src/drawlib/_diagrams/` | 56 | 13,147 | **L5** | 6 technical diagram engines (`Architecture`, `Flow`, `Sequence`, `Class`, `ER`, `State`) |
+| `src/drawlib/_preset_styles` + `_preset_colors` | 10 | 12,997 | **L3** | Semantic style tokens and `Default`, `Google`, and `Monochrome` palettes |
+| `src/drawlib/_smartarts/` | 28 | 8,680 | **L5** | 18 SmartArts (`Table`, `TreeNode`, `MindMapNode`, `Roadmap`, `KpiCards`, `GeoMap`, `Calendar`, etc.) |
+| `src/drawlib/_charts/` | 46 | 7,283 | **L5** | 10 quantitative charts including `BoxChart` and `HeatmapOverlay` |
+| `src/drawlib/*.py` facades (`charts/`, `diagrams/`) | 38 | 6,062 | **L7** | PEP 562 lazy public API facades (`__init__.py`, `tools.py`, domain submodules) |
+| `src/drawlib/_slide/` + `_templates/` | 27 | 5,764 | **L5–L6** | 16:9 HTML/PDF/PPTX slide deck compiler and 6 project templates (including Jupyter) |
+| `src/drawlib/_cli/` + `_http_server` + `_rules` | 31 | 3,339 | **L6–L7** | 9 Typer CLI modules, local preview server with `--check` link validator, embedded AI rules |
+| `src/drawlib/_graph/` + `_anim/` | 22 | 3,139 | **L5** | 5 deterministic graph layout solvers and multi-frame WebP animation engine |
+| `src/drawlib/_icons/` + `_assets` | 76 | 941 | **L3 / L5** | 34 icon suites (`75` icon/release-asset modules + `1` `_cached_assets` init) & SHA-256 zip manifest |
+| **Total (`src/drawlib/`)** | **434** | **91,212** | **L1–L7** | **`317` classes · `2,089` functions · `155` test files · `100%` typed · `0` core boundary violations** |
+
+Four external integrations are cleanly encapsulated behind dedicated runtime boundaries:
+1. **GitHub Releases Asset Distribution (`src/drawlib/_core/l3_external/_package.py` & `src/drawlib/_release_assets.py`)**: Validates requested filenames against `pkg.files` prior to network I/O and lazily downloads `83` font, icon, and GeoJSON map `.zip` packages from `yuichi110/drawlib` with SHA-256 manifest verification and atomic extraction.
+2. **Playwright Headless Chromium (`src/drawlib/_builder/_common/browser.py`)**: Coordinates cross-platform `fcntl`/`msvcrt` file locks for browser setup, HTML-to-PDF A4 pagination, and 16:9 slide DOM/raster export.
+3. **Google Fonts & Google Colaboratory**: Optional HTML stylesheet links and Colab launch buttons embedded in compiled sites and Jupyter notebooks.
+4. **PyPI & TestPyPI Distribution**: PEP 621 wheel/sdist builds via `uv_build` and clean-room container testing via `./dcli docker test`.
 
 ---
 
-## 2.2 Multi-Tier Layering, Dependency DAG & Risk Hotspots
+## 2.2 Multi-Layer Architecture, Dependency Boundaries & Thermal Risk Hotspots
 
-Architectural boundaries enforce a strict downward dependency hierarchy from public facades and builders down to zero-dependency core types:
-- **Zero Cross-Layer Cycles**: All cross-layer and internal-to-facade circular dependencies have been eliminated (`40` type-only annotations are guarded behind `if TYPE_CHECKING:`). Only **`2` localized intra-package sibling cycles** remain (`_edge.py <-> _junction.py` inside `src/drawlib/_diagrams/architecture/` and `src/drawlib/_diagrams/flow/`).
-- **Underscore-Prefixed Encapsulation (`ast/private_submodule_import` Waived in `.pni/pni.toml`)**: Drawlib prefixes all private implementation subpackages (`_core`, `_charts`, `_diagrams`, `_smartarts`, `_graph`, `_icons`, `_builder`, `_slide`, `_cli`) behind thin public facade modules (`drawlib/*.py`) governed by PEP 562 lazy `__getattr__` loading in `src/drawlib/__init__.py`. This intentional facade pattern is codified in `.pni/pni.toml`.
+Drawlib organizes its `434` modules into **6 recorded architectural layer groups (`L1-L2`, `L3`, `L4`, `L5`, `L6`, `L7`)**:
+- **Zero Core Boundary Violations**: Core rendering layers (`L1-L2 -> L3 -> L4`) and domain visual libraries (`L5`) maintain strictly downward dependencies behind PEP 562 lazy public facades (`L7`), with `40` type-checking-only annotations safely guarded behind `if TYPE_CHECKING:` (zero runtime impact).
+- **8 Localized Static Import Cycles (`ARCH-02` Focus)**: All runtime/static circular imports are concentrated in two narrow zones: `6` cycles in L6 builder orchestration (`5` deferred in-function worker imports inside `src/drawlib/_builder/_common/parallel.py` reaching up into higher-level builders, plus `1` deferred `compiler/html.py <-> compiler/jupyter.py` asset helper handoff) and `2` minor sibling helper cycles inside `src/drawlib/_diagrams/{architecture,flow}` (`_edge.py <-> _junction.py`). Extracting `parallel.py` above `_builder/_common` and moving shared favicon/logo helpers to `compiler/base.py` yields a strictly acyclic dependency graph.
 
-```drawlib align=center code=hide file=ch02_layer_dependency_heatmap.png caption="Figure 2.2 — 6-Tier Architectural Dependency DAG with PNI Module Hotspot Risk Overlay (Post-Hardening Peak: exporter_docx.py = 0.38)"
+```drawlib align=center code=hide file=ch02_layer_dependency_heatmap.png caption="Figure 2.2 — 6-Layer Architecture Dependency Graph with PNI Thermal Risk Overlay (8 Peak Modules at risk_score = 1.00)"
 from drawlib.canvas import save, setup
 from drawlib.charts.heatmap import HeatmapOverlay
 from drawlib.diagrams.class_diagram import ClassDiagram, ClassNode
 from drawlib.styles import Colors, Styles
 
-setup(width=168, height=92)
+setup(width=168, height=96)
 
 cd = ClassDiagram(
     node_style=Styles.Neutral.patch(text_size=10.0),
-    header_style=Styles.PrimaryNeutral.patch(text_color=Colors.Dark, text_size=10.5),
+    header_style=Styles.PrimaryNeutral.patch(text_color=Colors.Dark, text_size=10.2),
     edge_style=Styles.DarkBold,
     edge_text_style=Styles.Dark.patch(text_size=10.0),
-    title="6-Tier Architecture Dependency DAG & PNI Thermal Risk Overlay",
-    title_style=Styles.DarkBold.patch(text_size=13.0),
+    title="6-Layer Architecture Dependency Graph & PNI Thermal Risk Overlay",
+    title_style=Styles.DarkBold.patch(text_size=12.8),
 )
 
-# Row 1: Tier 6 Public Facades, Tier 5 CLI/DocProcessor, and Container Packaging
-t6_facades = cd.add(
+# Row 1: L7 Public Facades & CLI, L6 Compilers (Hotspot), L6 Exporters & Parallel (Hotspot)
+l7_facades = cd.add(
     ClassNode(
-        "Tier 6: Public Facades",
-        width=46.0,
-        header_style=Styles.PrimaryFlat.patch(text_color=Colors.White, text_size=10.5),
+        "L7: Public Facades & CLI",
+        width=47.0,
+        header_style=Styles.PrimaryFlat.patch(text_color=Colors.White, text_size=10.2),
     )
-    .add_attribute("modules", "drawlib/*.py (36 files)")
-    .add_method("__getattr__", "PEP 562 lazy", "Module"),
-    xy=(30.0, 74.5),
+    .add_attribute("facades", "drawlib/*.py (38 files)")
+    .add_attribute("_cli", "9 Typer cmds, tools.py"),
+    xy=(29.5, 78.0),
 )
-t5_doc_cli = cd.add(
-    ClassNode("Tier 5: CLI & Doc Builder", width=46.0)
-    .add_attribute("exporter_docx.py", "risk = 0.38 (cog=174)")
-    .add_attribute("options.py", "risk = 0.34 (cog=106)"),
-    xy=(84.0, 74.5),
-)
-infra_docker = cd.add(
+l6_compilers = cd.add(
     ClassNode(
-        "Infra: Docker Packaging",
-        width=46.0,
-        header_style=Styles.SecondaryNeutral.patch(text_color=Colors.Dark, text_size=10.5),
+        "L6: HTML & Image Builders",
+        width=47.0,
+        header_style=Styles.SecondaryNeutral.patch(text_color=Colors.Dark, text_size=10.2),
     )
-    .add_attribute("Dockerfile.prod", "risk = 0.08 (UID 10001)")
-    .add_attribute("Dockerfile.test_*", "risk = 0.08 (0 DS-0002)"),
-    xy=(138.0, 74.5),
+    .add_attribute("compiler/html.py", "1,989 LOC · risk=1.00")
+    .add_attribute("image_builder.py", "1,304 LOC · risk=1.00"),
+    xy=(84.0, 78.0),
+)
+l6_exporters = cd.add(
+    ClassNode(
+        "L6: Exporters & Parallel",
+        width=47.0,
+        header_style=Styles.SecondaryNeutral.patch(text_color=Colors.Dark, text_size=10.2),
+    )
+    .add_attribute("docx & jupyter", "988/908 LOC · risk=1.00")
+    .add_attribute("parallel.py", "851 LOC · risk=1.00 (5 cyc)"),
+    xy=(138.5, 78.0),
 )
 
-# Row 2: Tier 4 Visual Domains, Tier 5 Browser/Slide Compilers, and Supply-Chain Lockfile
-t4_domains = cd.add(
-    ClassNode("Tier 4: Visual Domains", width=46.0)
-    .add_attribute("packages", "_diagrams, _smartarts, _charts")
-    .add_attribute("solvers", "_graph, _icons, _anim"),
-    xy=(30.0, 49.0),
+# Row 2: L5 Visual Domains, L5 Graph/Anim & L6 Support, L5 Slide Compiler (Hotspot)
+l5_domains = cd.add(
+    ClassNode("L5: Visual Domains", width=47.0)
+    .add_attribute("engines", "_diagrams (6), _charts (10)")
+    .add_attribute("catalogs", "_smartarts (18), _icons (34)"),
+    xy=(29.5, 51.5),
 )
-t5_browser_slide = cd.add(
-    ClassNode("Tier 5: Browser & Slide", width=46.0)
-    .add_attribute("browser.py", "risk = 0.35 (Chromium)")
-    .add_attribute("_pptx_writer.py", "risk = 0.28 (11% cov)"),
-    xy=(84.0, 49.0),
+l5_support = cd.add(
+    ClassNode("L5/L6: Graph, Anim & Server", width=47.0)
+    .add_attribute("solvers", "_graph (5), _anim (WebP)")
+    .add_attribute("delivery", "_templates (6), _http_server"),
+    xy=(84.0, 51.5),
 )
-infra_lock = cd.add(
+l5_slide = cd.add(
     ClassNode(
-        "Infra: Supply-Chain Lock",
-        width=46.0,
-        header_style=Styles.SecondaryNeutral.patch(text_color=Colors.Dark, text_size=10.5),
+        "L5: 16:9 Slide Compiler",
+        width=47.0,
+        header_style=Styles.SecondaryNeutral.patch(text_color=Colors.Dark, text_size=10.2),
     )
-    .add_attribute("uv.lock", "risk = 0.06 (0 CVEs)")
-    .add_attribute("pyproject.toml", "risk = 0.18 (13 deps)"),
-    xy=(138.0, 49.0),
+    .add_attribute("_slide/compiler.py", "957 LOC · risk=1.00")
+    .add_attribute("outputs", "HTML/PDF/.pptx (Chromium)"),
+    xy=(138.5, 51.5),
 )
 
-# Row 3: Core Rendering Engine Tiers 3, 2, and 1
-t3_canvas = cd.add(
-    ClassNode("Tier 3: L4 Canvas Engine", width=46.0)
-    .add_attribute("_canvas.py", "Cartesian (0,0) engine")
-    .add_method("shapes_lines_text", "43 shapes", "None"),
-    xy=(30.0, 23.5),
+# Row 3: L4 Canvas & Shape Builders (Hotspot), L3 Core Subsystems, L1-L2 Foundation
+l4_canvas = cd.add(
+    ClassNode("L4: Canvas & Shape Builders", width=47.0)
+    .add_attribute("_symbol_builders", "1,299 LOC · risk=1.00")
+    .add_attribute("_container_builders", "982 LOC · risk=1.00"),
+    xy=(29.5, 25.0),
 )
-t2_l3 = cd.add(
-    ClassNode("Tier 2: L3 Core Subsystems", width=46.0)
+l3_core = cd.add(
+    ClassNode("L3: Core Subsystems & Assets", width=47.0)
     .add_attribute("subsystems", "colors, fonts, Dimage, math")
-    .add_attribute("_release_assets.py", "pkg.files pre-checked"),
-    xy=(84.0, 23.5),
+    .add_attribute("_release_assets", "83 SHA-256 asset zips"),
+    xy=(84.0, 25.0),
 )
-t1_l1l2 = cd.add(
-    ClassNode("Tier 1: L1–L2 Foundation", width=46.0)
-    .add_attribute("l1_core", "DrawlibSettings, @validate_call")
-    .add_attribute("l2_types", "Canonical geometry/style types"),
-    xy=(138.0, 23.5),
+l1_l2 = cd.add(
+    ClassNode("L1–L2: Foundation & Types", width=47.0)
+    .add_attribute("l1_core", "settings, logging, paths")
+    .add_attribute("l2_types", "Pydantic v2 strict models"),
+    xy=(138.5, 25.0),
 )
 
-# Downward & Cross-Tier UML Dependency Edges
-cd.connect(t6_facades, t4_domains, "dependency", start_side="bottom", end_side="top")
-cd.connect(t5_doc_cli, t6_facades, "dependency", start_side="left", end_side="right")
-cd.connect(t5_doc_cli, t5_browser_slide, "dependency", start_side="bottom", end_side="top")
-cd.connect(infra_docker, t5_doc_cli, "dependency", start_side="left", end_side="right")
-cd.connect(t4_domains, t3_canvas, "dependency", start_side="bottom", end_side="top")
-cd.connect(t5_browser_slide, t4_domains, "dependency", start_side="left", end_side="right")
-cd.connect(infra_lock, t2_l3, "dependency", start_side="bottom", end_side="top")
-cd.connect(t3_canvas, t2_l3, "dependency", start_side="right", end_side="left")
-cd.connect(t2_l3, t1_l1l2, "dependency", start_side="right", end_side="left")
+# Downward & Orchestration Dependency Edges
+cd.connect(l7_facades, l6_compilers, "dependency", start_side="right", end_side="left")
+cd.connect(l7_facades, l5_domains, "dependency", start_side="bottom", end_side="top")
+cd.connect(l6_compilers, l6_exporters, "dependency", start_side="right", end_side="left")
+cd.connect(l6_compilers, l5_support, "dependency", start_side="bottom", end_side="top")
+cd.connect(l6_exporters, l5_slide, "dependency", start_side="bottom", end_side="top")
+cd.connect(l5_slide, l5_support, "dependency", start_side="left", end_side="right")
+cd.connect(l5_support, l5_domains, "dependency", start_side="left", end_side="right")
+cd.connect(l5_domains, l4_canvas, "dependency", start_side="bottom", end_side="top")
+cd.connect(l4_canvas, l3_core, "dependency", start_side="right", end_side="left")
+cd.connect(l3_core, l1_l2, "dependency", start_side="right", end_side="left")
 
 cd.draw(xy=(0.0, 0.0))
 
-# Thermal Risk HeatmapOverlay (show_contour_lines=False mandatory)
+# Thermal Risk HeatmapOverlay (exact blueprint risk_score = 1.00 hotspots)
 overlay = HeatmapOverlay(
     styles=[Styles.PrimaryNeutral, Styles.WarningFlat, Styles.DangerFlat],
     mode="smooth",
     blend_mode="max",
     min_value=0.0,
-    max_value=0.60,
-    max_alpha=0.45,
+    max_value=1.0,
+    max_alpha=0.40,
     show_contour_lines=False,
 )
-overlay.add_spot((76.0, 75.5), value=0.38, radius=16.5)   # exporter_docx.py = 0.38
-overlay.add_spot((93.0, 72.5), value=0.34, radius=14.5)   # options.py = 0.34
-overlay.add_spot((76.0, 50.0), value=0.35, radius=14.5)   # browser.py = 0.35
-overlay.add_spot((93.0, 47.0), value=0.28, radius=13.5)   # _pptx_writer.py = 0.28
-overlay.add_spot((138.0, 49.0), value=0.18, radius=14.0)  # pyproject.toml = 0.18
+overlay.add_spot((84.0, 78.0), value=1.00, radius=18.5)    # compiler/html.py & image_builder.py
+overlay.add_spot((138.5, 78.0), value=1.00, radius=18.5)   # exporter_docx, exporter_jupyter, parallel.py
+overlay.add_spot((138.5, 51.5), value=1.00, radius=16.5)   # _slide/compiler.py
+overlay.add_spot((29.5, 25.0), value=1.00, radius=17.0)    # _symbol_builders & _container_builders
 overlay.draw(xy=(0.0, 0.0))
 overlay.draw_colorbar(
-    xy=(44.0, 5.5),
+    xy=(44.0, 5.8),
     text_style=Styles.Dark.patch(text_size=10.0),
     length=80.0,
     thickness=2.2,
     num_ticks=5,
     value_format="{:.2f}",
-    label="PNI Module Hotspot Risk Score (Post-Hardening Peak: exporter_docx.py = 0.38)",
+    label="PNI Module Hotspot Risk Score (8 Peak Modules at 1.00: L6 Builders, L5 Slide & L4 Shapes)",
 )
 
 save()
 ```
 
-| Tier | Architectural Layer | Physical Paths | Allowed Downward Dependencies |
+### Architectural Layer Contract (`L7 -> L1-L2`)
+
+| Layer | Architectural Group | Physical Paths | Allowed Dependencies |
 | :---: | :--- | :--- | :--- |
-| **Tier 6** | **Public User-Facing Facades** | `src/drawlib/__init__.py`, `canvas.py`, `styles.py`, `shapes.py`, `lines.py`, `text.py`, `charts/`, `diagrams/`, `smartarts.py`, `graph.py`, `icons.py`, `anim.py`, `slide.py` | Tiers 4, 3, 2, 1 (`_charts`..`_preset_styles`, `_core/l1..l4`) |
-| **Tier 5** | **Document, Slide & CLI Builders** | `src/drawlib/_builder`, `_slide`, `_templates`, `_cli` | Tiers 4, 3, 2, 1 (`_charts`..`_preset_styles`, `_core/l1..l4`) |
-| **Tier 4** | **High-Level Visual Domains** | `src/drawlib/_charts`, `_diagrams`, `_smartarts`, `_graph`, `_icons`, `_anim`, `_preset_styles` | Tiers 3, 2, 1 (`_core/l4_canvas`, `_core/l3_*`, `_core/l1..l2`) |
-| **Tier 3** | **L4 Canvas Rendering Engine** | `src/drawlib/_core/l4_canvas` | Tiers 2, 1 (`_core/l3_*`, `_core/l1_core`, `_core/l2_types`) |
-| **Tier 2** | **L3 Core Subsystems** | `src/drawlib/_core/l3_colors`, `l3_fonts`, `l3_images`, `l3_math`, `l3_styles`, `l3_external` | Tier 1 (`_core/l1_core`, `_core/l2_types`) |
-| **Tier 1** | **L1–L2 Core Foundation & Types** | `src/drawlib/_core/l1_core`, `_core/l2_types` | Python `stdlib` & `pydantic` validation only |
+| **L7** | **Public Facades & CLI Delivery** | `src/drawlib/__init__.py`, `__main__.py`, `tools.py`, `charts/`, `diagrams/`, `_cli` | `L1–L6`, `typer`, `rich` |
+| **L6** | **Multi-Target Document Builder & Asset Pipeline** | `src/drawlib/_builder`, `_templates`, `_http_server`, `_rules` | `L1–L5`, `markdown-it-py`, `jinja2`, `playwright`, `python-docx` |
+| **L5** | **Domain Visual Components** | `src/drawlib/_icons`, `_smartarts`, `_charts`, `_diagrams`, `_graph`, `_anim`, `_slide` | `L1–L4`, `python-pptx` |
+| **L4** | **Canvas Rendering Engine** | `src/drawlib/_core/l4_canvas` | `L1–L3`, `matplotlib` |
+| **L3** | **Core Subsystems & Asset Engine** | `src/drawlib/_core/l3_*`, `_preset_colors`, `_preset_styles`, `_release_assets.py` | `L1–L2`, `pillow>=13.0.0`, `numpy` |
+| **L1–L2** | **Core Foundation & Types** | `src/drawlib/_core/l1_core`, `_core/l2_types` | Python `stdlib` & `pydantic` only |
+
+### Pre-Sorted Module Risk Hotspots (`risk_score = 1.00`)
+
+| Rank | Module Path | Layer | LOC | Risk Score | Findings | Triggered Rules |
+| :---: | :--- | :---: | :---: | :---: | :--- | :--- |
+| **1** | `src/drawlib/_builder/doc_builder/compiler/html.py` | L6 | 1,989 | `1.00` | 18 medium | `common/architecture`, `common/maintainability` |
+| **2** | `src/drawlib/_builder/image_builder.py` | L6 | 1,304 | `1.00` | 15 medium | `common/maintainability` |
+| **3** | `src/drawlib/_core/l4_canvas/_shapes/_symbol_builders.py` | L4 | 1,299 | `1.00` | 9 medium | `common/maintainability` |
+| **4** | `src/drawlib/_builder/doc_builder/exporter_docx.py` | L6 | 988 | `1.00` | 7 medium | `common/maintainability` |
+| **5** | `src/drawlib/_core/l4_canvas/_shapes/_container_builders.py` | L4 | 982 | `1.00` | 9 medium | `common/maintainability` |
+| **6** | `src/drawlib/_slide/compiler.py` | L5 | 957 | `1.00` | 11 medium | `common/maintainability` |
+| **7** | `src/drawlib/_builder/doc_builder/exporter_jupyter.py` | L6 | 908 | `1.00` | 7 medium | `common/maintainability` |
+| **8** | `src/drawlib/_builder/_common/parallel.py` | L6 | 851 | `1.00` | 8 medium, 1 low | `common/architecture`, `common/maintainability`, `common/runtime_verification` |
 
 ---
 
 ## 2.3 Runtime Execution Flows, State & Concurrency Model
 
-```drawlib align=center code=hide file=ch02_execution_flows_roadmap.png caption="Figure 2.3 — Recorded Runtime Execution Pipelines & Stateful/Persistent Storage Architecture"
+```drawlib align=center code=hide file=ch02_execution_flows_roadmap.png caption="Figure 2.3 — Recorded Runtime Execution Pipelines & Stateful/Persistent Storage Architecture (v0.3.15)"
 from drawlib.canvas import save, setup
 from drawlib.icons import phosphor
 from drawlib.smartarts import CardList, Panel, Roadmap
 from drawlib.styles import Styles
 
-setup(width=168, height=84)
+setup(width=168, height=86)
 
 # Left Panel: 3 Runtime Execution Flows Roadmap
 flows_panel = Panel(
     "Runtime Execution Flows",
-    "Library & CLI Lifecycles",
+    "3 Verified v0.3.15 Lifecycles",
     style=Styles.Neutral,
     header_style=Styles.PrimaryNeutral.patch(shape_line_width=1.2),
     text_style=Styles.DarkBold.patch(text_size=11.5),
@@ -330,18 +365,18 @@ flows_panel = Panel(
     header_variant="filled",
     header_height=8.5,
 )
-flows_panel.draw((5.0, 5.0), width=97.0, height=74.0, align="bottom_left")
+flows_panel.draw((5.0, 5.0), width=97.0, height=76.0, align="bottom_left")
 f_xy, f_w, f_h = flows_panel.get_content_box(
     (5.0, 5.0),
     width=97.0,
-    height=74.0,
+    height=76.0,
     padding=(3.0, 2.8),
 )
 
 rm = Roadmap(
     style=Styles.White,
     text_style=Styles.DarkBold.patch(text_size=10.5),
-    description_style=Styles.Dark.patch(text_size=10.0),
+    description_style=Styles.Dark.patch(text_size=9.8),
     spine_style=Styles.DarkBold,
     badge_style=Styles.SecondaryNeutral,
     badge_text_style=Styles.DarkBold.patch(text_size=10.0),
@@ -352,31 +387,31 @@ rm = Roadmap(
     spacing=2.6,
 )
 rm.add(
-    "1. Declarative Python Canvas (setup -> draw -> save)",
-    "canvas.setup() -> @validate_call domains -> L4 Canvas;\npkg.files check + lazy SHA-256 zip -> PNG/WEBP/SVG/PDF",
+    "1. Standalone Python Drawing Lifecycle",
+    "PEP 562 lazy -> setup() Cartesian (0,0) -> Pydantic;\nSHA-256 _release_assets.py -> save() PNG/WebP & clear()",
     badge_text="F1",
     icon=phosphor.code,
     badge_style=Styles.PrimaryFlat,
     badge_text_style=Styles.WhiteBold.patch(text_size=10.0),
 )
 rm.add(
-    "2. Illustrated Doc Build (MD -> HTML / PDF / DOCX)",
-    "drawlib.toml -> processor.py + SQLite BuildImageCache;\ncompiles HTML sites, Chromium A4 PDF & OpenXML DOCX",
+    "2. Multi-Target Doc / Slide / Jupyter Build Pipeline",
+    "build.py -> drawlib.toml -> parallel.py + SQLite WAL;\nHTML/PDF/DOCX/PPTX/.ipynb (Chromium & Dry-Run)",
     badge_text="F2",
     icon=phosphor.book_open,
 )
 rm.add(
-    "3. 16:9 Slide Deck & Interactive Grid Preview (-g)",
-    "::: block/note -> HTML/PDF/.pptx (_pptx_writer.py);\ndrawlib show -g renders 10/5u AI self-repair grid",
+    "3. AI Multimodal Review & Local Preview Loop",
+    "drawlib show -g overlays 10/5u grid + [Geometry Warning];\ndrawlib serve --check validates internal relative links & assets",
     badge_text="F3",
-    icon=phosphor.presentation_chart,
+    icon=phosphor.eye,
 )
 rm.draw(f_xy, width=f_w, height=f_h)
 
 # Right Panel: State, Storage & Concurrency Architecture
 state_panel = Panel(
     "State & Storage",
-    "Locks & WAL",
+    "WAL · Locks",
     style=Styles.Neutral,
     header_style=Styles.PrimaryNeutral.patch(shape_line_width=1.2),
     text_style=Styles.DarkBold.patch(text_size=11.5),
@@ -386,11 +421,11 @@ state_panel = Panel(
     header_variant="filled",
     header_height=8.5,
 )
-state_panel.draw((106.0, 5.0), width=57.0, height=74.0, align="bottom_left")
+state_panel.draw((106.0, 5.0), width=57.0, height=76.0, align="bottom_left")
 s_xy, s_w, s_h = state_panel.get_content_box(
     (106.0, 5.0),
     width=57.0,
-    height=74.0,
+    height=76.0,
     padding=(2.8, 2.6),
 )
 
@@ -406,28 +441,33 @@ state_cards = CardList(
 )
 state_cards.add(
     "Active Canvas Singleton",
-    "l4_canvas/_base.py; reset on\nsetup() / clear() lifecycle",
+    "l4_canvas/_canvas.py; reset on\nsetup()/clear() + Styles proxy",
     badge_text="M1",
 )
 state_cards.add(
-    "DrawlibSettings",
-    "l1_core/_settings.py; verbosity\n& nested save suppression",
-    badge_text="M2",
-)
-state_cards.add(
-    ".drawlib/cache.db",
-    "SQLite WAL BuildImageCache;\nhashes code, styles & assets",
+    "SQLite WAL Cache",
+    ".drawlib/cache.db; SHA-256\nPNG/WebP blobs & eviction",
     badge_text="D1",
 )
 state_cards.add(
-    "~/.cache/drawlib",
-    "SHA-256 font/icon zips &\nfcntl Chromium browser locks",
+    "Atomic Asset Cache",
+    "_cached_assets/ (83 zips);\ntemp + os.replace() + locks",
     badge_text="D2",
+)
+state_cards.add(
+    "Parallel & Browser Locks",
+    "ProcessPoolExecutor fallback;\nfcntl/msvcrt Chromium locks",
+    badge_text="C1",
 )
 state_cards.draw(s_xy, width=s_w, height=s_h)
 
 save()
 ```
 
-- **Execution & Entrypoints**: Public programmatic callers enter via `src/drawlib/canvas.py` and `src/drawlib/tools.py`, while CLI automation enters through `src/drawlib/__main__.py:main` -> `src/drawlib/_cli/main.py:main` -> `src/drawlib/_cli/_drawlib.py:call_command` across 9 subcommands (`build`, `show`, `init`, `serve`, `cache`, `rules`, `styles`, `colors`, `css`).
-- **Error & Concurrency Model**: Each CLI invocation runs synchronously in a single Python process, translating Pydantic `@validate_call` `ValidationError` and `ValueError` exceptions into clean exit codes inside `call_command()`. Cross-process Chromium downloads synchronize via `fcntl` locks in `src/drawlib/_builder/_common/browser.py`, and `.drawlib/cache.db` commits per-operation SQLite transactions (parallel callers targeting the same workspace should serialize `build.sh` runs to avoid SQLite write contention).
+- **Execution Entrypoints**: Programmatic callers enter through `src/drawlib/__init__.py`, `src/drawlib/canvas.py`, and `src/drawlib/tools.py`, while CLI automation enters through `src/drawlib/__main__.py:main` -> `src/drawlib/_cli/_drawlib.py:app` and `src/drawlib/_cli/commands/build.py:build_app` across 9 Typer command groups (`init`, `build`, `show`, `serve`, `cache`, `css`, `styles`, `colors`, `rules`).
+- **State, Storage & Persistence**:
+  1. **Active Canvas & Theme Proxies**: In-process active canvas singleton managed via `setup()`/`save()`/`clear()` in `src/drawlib/_core/l4_canvas/_canvas.py`, paired with active `Styles`/`Colors` proxies in `src/drawlib/_core/l3_styles`.
+  2. **Content-Addressed SQLite WAL Cache**: `.drawlib/cache.db` (`BuildImageCache` and `CliImageCache` in `src/drawlib/_builder/_common/cache.py`) stores SHA-256-keyed rendered PNG/WebP blobs with bounded eviction.
+  3. **Atomic Local Asset Cache**: `src/drawlib/_cached_assets/{fonts,fonticons,icons,maps,rules}` populates assets atomically using temporary files plus `os.replace()` and OS-level file locks.
+  4. **Headless Chromium Coordination**: Playwright Chromium binary management uses cross-platform `fcntl`/`msvcrt` OS locks in `src/drawlib/_builder/_common/browser.py`.
+- **Error & Concurrency Model**: Public drawing and builder APIs validate inputs eagerly via Pydantic (`@validate_call` and immutable `BaseModel` configs) and raise explicit `ValueError`/`FileNotFoundError`/`RuntimeError` exceptions (including explicit `ValueError` guards for unsupported targets on `jupyter` projects). Multi-block document compilation parallelizes across isolated worker processes (`ProcessPoolExecutor` in `src/drawlib/_builder/_common/parallel.py`) with deterministic single-process fallback, SQLite WAL concurrency, and atomic temp-file + OS lock guards preventing multi-worker corruption.

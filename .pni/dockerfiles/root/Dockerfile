@@ -13,6 +13,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
+       libatomic1 \
        libgl1 \
        libglx-mesa0 \
        libglib2.0-0 \

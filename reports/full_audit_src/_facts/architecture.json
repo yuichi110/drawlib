@@ -1,0 +1,345 @@
+{
+  "workflow_id": "full_audit",
+  "workflow_run_id": "wf-0c8d30b2",
+  "recorded_at": "2026-11-22T15:38:57.452155+00:00",
+  "target_root": ".",
+  "system_profile": {
+    "system_purpose": "Pure-Python library and CLI for 'Illustration as Code' and 'Illustrated Documentation as Code', enabling developers and AI coding agents to author declarative diagrams, charts, SmartArts, icons, animations, 16:9 slide decks, Jupyter/Colab notebooks, and multi-target technical documentation (HTML, A4 PDF, DOCX, PPTX, .ipynb, Markdown, PNG/WebP) from a single Git-versioned source of truth.",
+    "domain_context": "Technical diagramming, quantitative visualization, automated documentation publishing, and AI-assisted multimodal illustration engineering across Python 3.11-3.14.",
+    "runtime_types": [
+      "library",
+      "cli"
+    ],
+    "tech_stack": [
+      "Python >=3.11 (3.11-3.14)",
+      "uv / uv_build (PEP 621)",
+      "Matplotlib >=3.8 & Pillow >=13.0.0 & NumPy >=1.26 (2D vector/raster rendering)",
+      "Pydantic >=2.8 (runtime validation & typed models)",
+      "Typer >=0.12.0 & Rich >=13.0.0 (CLI interface)",
+      "markdown-it-py >=3.0 & Jinja2 >=3.1 & Pygments >=2.18 & MarkupSafe >=2.1 (documentation compiler)",
+      "Playwright >=1.49.0 (headless Chromium for A4 PDF and slide PPTX export)",
+      "python-docx >=1.2.0 & python-pptx >=1.0.2 (MS Office export)",
+      "SQLite3 stdlib (.drawlib/cache.db incremental SHA-256 build cache)",
+      "Ruff, Ty, Pyright, Pytest + pytest-cov + pytest-xdist"
+    ],
+    "external_integrations": [
+      "GitHub Releases (on-demand SHA-256-verified download of 83 font, icon, and GeoJSON map asset packages from yuichi110/drawlib)",
+      "Playwright Headless Chromium (local browser binary for HTML-to-PDF print and slide rasterization)",
+      "Google Fonts & Google Colaboratory (optional HTML stylesheet links and Colab launch links in generated docs/notebooks)",
+      "PyPI & TestPyPI (package distribution via uv publish)"
+    ]
+  },
+  "structure_map": {
+    "architecture_pattern": "Strict Layered Core + Domain Component Subsystems + Multi-Target Compilation Pipeline behind PEP 562 Public Facades",
+    "layers": [
+      {
+        "name": "L1-L2 Core Foundation & Types",
+        "responsibility": "Constants, settings, logging, script-relative/cwd path resolution, and Pydantic validated primitive/style/color/geometry type definitions.",
+        "paths": [
+          "src/drawlib/_core/l1_core",
+          "src/drawlib/_core/l2_types"
+        ],
+        "allowed_dependencies": [
+          "Python stdlib",
+          "pydantic"
+        ]
+      },
+      {
+        "name": "L3 Core Subsystems & Asset Engine",
+        "responsibility": "Immutable Color/Style tokens, cross-platform font loading, Pillow Dimage transforms, 2D math utilities, SHA-256-verified release asset downloads, and preset color/style catalogs.",
+        "paths": [
+          "src/drawlib/_core/l3_colors",
+          "src/drawlib/_core/l3_external",
+          "src/drawlib/_core/l3_fonts",
+          "src/drawlib/_core/l3_images",
+          "src/drawlib/_core/l3_math",
+          "src/drawlib/_core/l3_styles",
+          "src/drawlib/_preset_colors",
+          "src/drawlib/_preset_styles",
+          "src/drawlib/_release_assets.py"
+        ],
+        "allowed_dependencies": [
+          "L1-L2 Core Foundation & Types",
+          "pillow",
+          "numpy"
+        ]
+      },
+      {
+        "name": "L4 Canvas Rendering Engine",
+        "responsibility": "Bottom-left Cartesian (0,0) canvas lifecycle (setup/save/clear/show/get_dimage), 43 shapes, straight/curved/Bezier lines, horizontal/vertical text, raster images, and subprocess code-to-Dimage rendering.",
+        "paths": [
+          "src/drawlib/_core/l4_canvas"
+        ],
+        "allowed_dependencies": [
+          "L1-L2 Core Foundation & Types",
+          "L3 Core Subsystems & Asset Engine",
+          "matplotlib"
+        ]
+      },
+      {
+        "name": "L5 Domain Visual Components",
+        "responsibility": "High-level declarative visual engines: 34 icon suites (Phosphor/GCP/AWS/Azure/domain), 18 SmartArts, 10 quantitative Charts, 6 software Diagrams, 5 deterministic Graph layout solvers, multi-frame WebP Animations, and 16:9 SlideDeck/PPTX engine.",
+        "paths": [
+          "src/drawlib/_icons",
+          "src/drawlib/_smartarts",
+          "src/drawlib/_charts",
+          "src/drawlib/_diagrams",
+          "src/drawlib/_graph",
+          "src/drawlib/_anim",
+          "src/drawlib/_slide"
+        ],
+        "allowed_dependencies": [
+          "L1-L2 Core Foundation & Types",
+          "L3 Core Subsystems & Asset Engine",
+          "L4 Canvas Rendering Engine",
+          "python-pptx"
+        ]
+      },
+      {
+        "name": "L6 Multi-Target Document Builder & Asset Pipeline",
+        "responsibility": "Project manifest (drawlib.toml), SQLite SHA-256 build cache, multiprocessing block prerendering, Markdown/Jupyter/HTML/PDF/DOCX/PPTX/Image compilers, SEO/i18n generation, starter templates, embedded AI rules, and preview HTTP server with link checker.",
+        "paths": [
+          "src/drawlib/_builder",
+          "src/drawlib/_templates",
+          "src/drawlib/_http_server",
+          "src/drawlib/_rules"
+        ],
+        "allowed_dependencies": [
+          "L1-L2 Core Foundation & Types",
+          "L3 Core Subsystems & Asset Engine",
+          "L4 Canvas Rendering Engine",
+          "L5 Domain Visual Components",
+          "markdown-it-py",
+          "jinja2",
+          "playwright",
+          "python-docx"
+        ]
+      },
+      {
+        "name": "L7 Public Facades & CLI Delivery",
+        "responsibility": "PEP 562 lazy public module exports (drawlib.*, drawlib.charts.*, drawlib.diagrams.*, drawlib.tools) and Typer CLI commands (init, build, show, serve, cache, css, styles, colors, rules).",
+        "paths": [
+          "src/drawlib/__init__.py",
+          "src/drawlib/__main__.py",
+          "src/drawlib/tools.py",
+          "src/drawlib/charts",
+          "src/drawlib/diagrams",
+          "src/drawlib/_cli"
+        ],
+        "allowed_dependencies": [
+          "L1-L2 Core Foundation & Types",
+          "L3 Core Subsystems & Asset Engine",
+          "L4 Canvas Rendering Engine",
+          "L5 Domain Visual Components",
+          "L6 Multi-Target Document Builder & Asset Pipeline",
+          "typer",
+          "rich"
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "path": "src/drawlib/_core/l4_canvas",
+        "role": "Matplotlib-backed Cartesian (0,0) canvas, 43 primitive shapes, lines, text, images, and grid overlay.",
+        "key_symbols": [
+          "setup",
+          "save",
+          "clear",
+          "show",
+          "get_dimage"
+        ],
+        "depends_on": [
+          "src/drawlib/_core/l1_core",
+          "src/drawlib/_core/l2_types",
+          "src/drawlib/_core/l3_styles"
+        ],
+        "health_note": "Clean layered engine with 0 circular dependencies and strong visual regression test coverage."
+      },
+      {
+        "path": "src/drawlib/_charts",
+        "role": "10 quantitative data visualization charts (Bar, Box, Line, Area, Pie, Radar, Scatter, Gantt, Heatmap, HeatmapOverlay).",
+        "key_symbols": [
+          "BarChart",
+          "LineChart",
+          "RadarChart",
+          "HeatmapChart",
+          "BoxChart"
+        ],
+        "depends_on": [
+          "src/drawlib/_core/l4_canvas",
+          "src/drawlib/_core/l3_styles"
+        ],
+        "health_note": "Zero runtime cycles (only TYPE_CHECKING cycles between chart facades and renderers)."
+      },
+      {
+        "path": "src/drawlib/_diagrams",
+        "role": "6 technical diagram engines (Architecture, Flow, Sequence, Class, ER, State) with icon integration and orthogonal edge routing.",
+        "key_symbols": [
+          "ArchitectureDiagram",
+          "FlowDiagram",
+          "SequenceDiagram",
+          "ClassDiagram",
+          "ERDiagram",
+          "StateDiagram"
+        ],
+        "depends_on": [
+          "src/drawlib/_core/l4_canvas",
+          "src/drawlib/_icons"
+        ],
+        "health_note": "Well-structured domain separation; 2 minor helper cycles between _edge and _junction modules."
+      },
+      {
+        "path": "src/drawlib/_smartarts",
+        "role": "18 executive and technical SmartArt layout components (Table, KpiCards, Roadmap, Panel, TreeNode, MindMapNode, GeoMap, Calendar, etc.).",
+        "key_symbols": [
+          "Table",
+          "KpiCards",
+          "Roadmap",
+          "Panel",
+          "TreeNode",
+          "GeoMap"
+        ],
+        "depends_on": [
+          "src/drawlib/_core/l4_canvas",
+          "src/drawlib/_core/l3_styles"
+        ],
+        "health_note": "Clean decoupled SmartArt components; 12 @property setters omit redundant docstrings."
+      },
+      {
+        "path": "src/drawlib/_builder/doc_builder",
+        "role": "Multi-target documentation compiler turning Markdown + drawlib fences into HTML, A4 PDF, DOCX, standalone .ipynb, bundled Jupyter HTML, and Markdown.",
+        "key_symbols": [
+          "build_document",
+          "build_html",
+          "build_pdf",
+          "build_docx",
+          "build_jupyter"
+        ],
+        "depends_on": [
+          "src/drawlib/_builder/_common",
+          "src/drawlib/_templates",
+          "src/drawlib/_core/l4_canvas"
+        ],
+        "health_note": "compiler/html.py (1,989 LOC) and html<->jupyter lazy import cycle are primary P1 refactoring targets."
+      },
+      {
+        "path": "src/drawlib/_builder/_common",
+        "role": "Shared build infrastructure: drawlib.toml manifest loader, SQLite SHA-256 BuildImageCache, Playwright browser launcher, SEO/Office utilities, and multiprocessing parallel prerenderer.",
+        "key_symbols": [
+          "load_project_manifest",
+          "BuildImageCache",
+          "prerender_document_blocks",
+          "launch_headless_chromium"
+        ],
+        "depends_on": [
+          "src/drawlib/_core/l1_core",
+          "src/drawlib/_core/l4_canvas"
+        ],
+        "health_note": "parallel.py introduces 5 deferred worker import cycles and high cognitive complexity (68) plus 61.1% line coverage."
+      },
+      {
+        "path": "src/drawlib/_slide",
+        "role": "16:9 presentation slide deck engine supporting interactive HTML canvas animations, range looping, Presenter View, PDF print frames, and editable .pptx export.",
+        "key_symbols": [
+          "SlideDeck",
+          "build_slide",
+          "build_pptx"
+        ],
+        "depends_on": [
+          "src/drawlib/_builder/_common",
+          "src/drawlib/_builder/doc_builder",
+          "src/drawlib/_anim"
+        ],
+        "health_note": "Clean multi-format presentation pipeline; shares block compilation helpers with doc_builder."
+      },
+      {
+        "path": "src/drawlib/_cli",
+        "role": "Typer CLI entrypoint, 9 command sub-apps (init, build, show, serve, cache, css, styles, colors, rules), and catalog visualizers.",
+        "key_symbols": [
+          "app",
+          "main",
+          "build_app",
+          "init_app",
+          "rules_app"
+        ],
+        "depends_on": [
+          "src/drawlib/_builder",
+          "src/drawlib/_slide",
+          "src/drawlib/_http_server"
+        ],
+        "health_note": "High CLI ergonomics and 100% documented commands; cache.py has 61.2% line / 30.0% branch coverage."
+      }
+    ],
+    "boundary_assessment": "Core layers (l1_core -> l2_types -> l3_* -> l4_canvas) and domain modules (_charts, _smartarts, _icons, _graph, _anim) exhibit zero boundary violations and clean downward dependencies behind PEP 562 public facades. The only structural boundary leak is concentrated in L6 builder orchestration: _builder/_common/parallel.py imports higher-level builder modules lazily inside worker functions (5 cycles), compiler/html.py and compiler/jupyter.py mutually import each other (1 cycle), and _diagrams/{architecture,flow} have 2 local _edge<->_junction helper cycles. Extracting parallel.py above _common and moving shared asset helpers to compiler/base.py will yield a strictly acyclic graph."
+  },
+  "execution_flow_map": {
+    "entry_points": [
+      "src/drawlib/__init__.py",
+      "src/drawlib/__main__.py:main",
+      "src/drawlib/_cli/_drawlib.py:app",
+      "src/drawlib/_cli/commands/build.py:build_app",
+      "src/drawlib/tools.py",
+      "src/drawlib/canvas.py"
+    ],
+    "execution_flows": [
+      {
+        "name": "Standalone Python Drawing Lifecycle",
+        "trigger": "User script imports drawlib.canvas/shapes/charts/diagrams and calls setup() -> draw -> save()",
+        "steps": [
+          "PEP 562 lazy import in src/drawlib/__init__.py loads only requested domain modules.",
+          "setup() initializes bottom-left Cartesian (0,0) Matplotlib canvas and resets cwd/style state.",
+          "Domain components (Charts, SmartArts, Diagrams, Icons, Shapes) validate inputs via Pydantic and render onto the active canvas.",
+          "On-demand release asset loader (src/drawlib/_release_assets.py) verifies SHA-256 checksums for fonts/icons/maps.",
+          "save() writes PNG/WebP relative to caller script (or os.getcwd() when cwd=True) and clear() resets canvas state."
+        ],
+        "involved_files": [
+          "src/drawlib/__init__.py",
+          "src/drawlib/canvas.py",
+          "src/drawlib/_core/l1_core/_path_utils.py",
+          "src/drawlib/_core/l4_canvas/_canvas.py",
+          "src/drawlib/_release_assets.py"
+        ]
+      },
+      {
+        "name": "Multi-Target Illustrated Documentation Build Pipeline",
+        "trigger": "CLI 'drawlib build <html|pdf|docx|slide|pptx|jupyter|markdown|image>' or drawlib.tools.build_*()",
+        "steps": [
+          "src/drawlib/_cli/commands/build.py dispatches target compiler and loads project drawlib.toml via src/drawlib/_builder/_common/manifest.py.",
+          "src/drawlib/_builder/_common/parallel.py computes SHA-256 content hashes against .drawlib/cache.db (BuildImageCache) and prerenders uncached ```drawlib blocks across multiprocessing workers.",
+          "Target compiler (html.py, pdf.py, docx.py, jupyter.py, markdown.py, _slide/compiler.py, or image_builder.py) assembles localized output, SEO metadata (sitemap/robots/llms.txt), and Base64 or external images.",
+          "PDF and PPTX targets invoke Playwright headless Chromium (src/drawlib/_builder/_common/browser.py) with OS file locks and deterministic static-frame selection (--static-frame).",
+          "Jupyter targets emit standalone Base64 .ipynb files via build_jupyter() or 2-column HTML + bundled .ipynb via build_html(), optionally dry-running Python cells in-process."
+        ],
+        "involved_files": [
+          "src/drawlib/_cli/commands/build.py",
+          "src/drawlib/_builder/_common/manifest.py",
+          "src/drawlib/_builder/_common/cache.py",
+          "src/drawlib/_builder/_common/parallel.py",
+          "src/drawlib/_builder/doc_builder/compiler/html.py",
+          "src/drawlib/_builder/doc_builder/compiler/jupyter.py",
+          "src/drawlib/_builder/_common/browser.py"
+        ]
+      },
+      {
+        "name": "AI Multimodal Review & Local Preview Loop",
+        "trigger": "CLI 'drawlib show <file> [target] -g -o <png>' and 'drawlib serve <dir> --check'",
+        "steps": [
+          "cmd_show parses a Python script or Markdown drawlib fence, injects styles.py/utils.py, overlays 10/5-unit coordinate grid (-g), and emits non-fatal [Geometry Warning] diagnostics.",
+          "cmd_serve validates every internal relative HTML link and asset reference (--check) or serves static HTML via src/drawlib/_http_server."
+        ],
+        "involved_files": [
+          "src/drawlib/_cli/commands/show.py",
+          "src/drawlib/_cli/commands/serve.py",
+          "src/drawlib/_builder/doc_builder/processor/processor.py"
+        ]
+      }
+    ],
+    "state_and_storage": [
+      "In-process active canvas singleton managed via setup()/save()/clear() in src/drawlib/_core/l4_canvas/_canvas.py and active Styles/Colors proxies in src/drawlib/_core/l3_styles.",
+      "SQLite WAL build image cache at .drawlib/cache.db (BuildImageCache / CliImageCache in src/drawlib/_builder/_common/cache.py) storing SHA-256 keyed rendered PNG/WebP blobs with bounded eviction.",
+      "Local asset cache under src/drawlib/_cached_assets/{fonts,fonticons,icons,maps,rules} populated atomically via temporary files + os.replace() and OS file locks.",
+      "Headless Chromium browser cache managed via Playwright with cross-platform fcntl/msvcrt lock coordination in src/drawlib/_builder/_common/browser.py."
+    ],
+    "error_and_concurrency_model": "Public drawing and builder APIs validate parameters eagerly via Pydantic (@validate_call and immutable BaseModel configs) and raise explicit ValueError/FileNotFoundError/RuntimeError exceptions on contract violations (including explicit ValueError guards for unsupported targets on jupyter projects). Document block rendering parallelizes across isolated multiprocessing worker processes (ProcessPoolExecutor in src/drawlib/_builder/_common/parallel.py) with clean single-process fallback and SQLite WAL concurrency; browser downloads and asset extraction use atomic temp-file replacement plus OS-level file locks (fcntl/msvcrt) to prevent multi-worker corruption."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0",
+  "project_name": "drawlib",
+  "workflow_id": "full_audit",
+  "workflow_run_id": "wf-0c8d30b2",
+  "evaluated_at": "2026-11-22T15:42:03.876542+00:00",
+  "language": "python",
+  "target_root": ".",
+  "overall_score": 86,
+  "grade": "A",
+  "category_scores": {
+    "architecture": 80,
+    "code_quality": 50,
+    "typing": 90,
+    "testing": 96,
+    "dependencies": 96,
+    "security": 94,
+    "documentation": 98
+  },
+  "baseline_scores": {
+    "architecture": 70,
+    "code_quality": 40,
+    "typing": 80,
+    "testing": 100,
+    "dependencies": 100,
+    "security": 85,
+    "documentation": 100
+  },
+  "total_loc": 91212,
+  "measured_line_coverage_pct": 86.8,
+  "passed_rules": 12,
+  "applicable_rules": 16,
+  "finding_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 446,
+    "low": 14,
+    "info": 2
+  },
+  "components": [],
+  "score_file": "reports/full_audit_score.json",
+  "sarif_file": "reports/full_audit_findings.sarif",
+  "summary": "Drawlib v0.3.15 achieves an Overall Score of 86/100 (Grade A) under PNI501 v0.2.0 anchored full-audit methodology across 434 Python source modules (91,212 LOC, 2,089 functions) and 155 test files. Verification confirms production-grade engineering across testing (96), dependencies (96), security (94), documentation (98), typing (90), and layered architecture (80): hermetic --network=none Docker testing passed 1,480/1,485 tests (0 failed, 86.8% line / 75.8% branch coverage), Trivy 0.69.3 found 0 CRITICAL/HIGH CVEs and 0 CVEs in Drawlib's own dependency tree, AST analysis verified 100.0% function typing, 99.3% docstrings, 0 boundary violations, 0 hardcoded secrets, and 0 bug-risk idioms, and automated tests guarantee 100% EN/JA API & CLI documentation completeness. The primary improvement area is code_quality (50/100, +10 above the strict 40 deterministic baseline), driven by 442 functions exceeding SIG unit-size/cognitive-complexity thresholds in builder/renderer orchestrators (compiler/html.py, compiler/jupyter.py, exporter_docx.py, parallel.py, manifest.py), alongside 8 static import cycles (5 deferred worker imports in parallel.py), 34 non-CLI stdout print() calls, and 6 base-image system pip 25.0.1 CVEs."
+}

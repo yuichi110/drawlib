@@ -1,13 +1,21 @@
 [project]
 name = "full_audit"
 type = "doc"
-title = "Drawlib v0.3.5 — Engineering & Architecture Audit Report"
-description = "Comprehensive PNI501 static AST, architectural boundary, air-gapped container runtime, and Trivy supply-chain security audit of Drawlib v0.3.5."
+title = "Drawlib v0.3.15 — PNI501 Engineering & Architecture Audit Report"
+description = "Comprehensive PNI501 v0.2.0 static AST, architectural boundary, air-gapped container runtime, and Trivy supply-chain security audit of Drawlib v0.3.15."
 style = "google"
 
 [i18n]
 default_lang = "en"
-langs = ["en"]
+langs = ["en", "ja"]
+
+[i18n.labels]
+en = "English"
+ja = "日本語"
+
+[i18n.descriptions]
+en = "Comprehensive PNI501 v0.2.0 static AST, architectural boundary, air-gapped container runtime, and Trivy supply-chain security audit of Drawlib v0.3.15 (Score 86/100, Grade A)."
+ja = "PNI501 v0.2.0 による Drawlib v0.3.15 の静的 AST・アーキテクチャ境界・オフラインコンテナ実行テスト・Trivy サプライチェーンセキュリティ総合診断レポート（総合スコア 86/100・Grade A）。"
 
 [seo]
 site_url = "https://www.drawlib.com/reports/pni-full-audit"

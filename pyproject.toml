@@ -100,7 +100,7 @@ dev = [
     "pytest-xdist==3.8.0",
 ]
 audit = [
-    "pni501>=0.1.1",
+    "pni501>=0.2.0",
 ]
 
 [tool.ruff]
@@ -206,7 +206,6 @@ markers = [
 [[tool.uv.index]]
 name = "pypi"
 url = "https://pypi.org/simple"
-explicit = true
 
 [tool.uv.sources]
 pni501 = { index = "pypi" }
