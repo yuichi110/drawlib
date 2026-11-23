@@ -85,6 +85,12 @@ save()
 
 ## 1. 概要とこの方式のメリット
 
+> [!NOTE] なぜ OneDrive や他のクラウドストレージではなく Google Drive なのか？
+> - **Google Drive + Google Colab**: Google Colaboratory（無料のブラウザ実行型 Jupyter SaaS）とネイティブに連携しており、受取人は共有フォルダから「アプリで開く → Google Colaboratory」を選択するだけで、**Python やツールのローカル環境構築が一切不要**でブラウザ上ですぐにコードを実行できます。
+> - **Microsoft OneDrive / SharePoint や一般的なクラウドストレージ**: 基本的に単なる「ファイル置き場（ストレージ）」にしかなりません。受取人側でローカルの Python / VS Code 環境を用意するか、ファイルをローカルへダウンロードして別環境へ手動アップロードし直す必要があります。
+> 
+> そのため、本ガイドでは「受取人の環境構築ゼロ・ブラウザ完結での実行」を実現できる **Google Drive + Google Colaboratory** の組み合わせにフォーカスして解説します。
+
 顧客向けの分析プレイブック・社内研修教材・検証手順書などを配布する際、機密保持やセキュリティポリシーの都合で GitHub の公開リポジトリを利用できないケースは多くあります。環境依存の FUSE マウントではなく、OS・CI を問わず動作する **`rclone`** と Drawlib の `jupyter` プロジェクトを組み合わせることで、安全かつ再現性の高いクローズド配布フローを実現できます。
 
 - **`.ipynb` のみのクリーンな出力（`drawlib build jupyter`）**: Drawlib は単一の `drawlib.toml` から、`drawlib build jupyter`（**`.ipynb` のみ**を `jupyter_jupyter/<lang>/**/*.ipynb` に出力、HTML/CSS/外部画像なし）、`drawlib build html`（2 カラム HTML プレビュー＋同梱 `.ipynb` を `jupyter_html/` に出力）、`drawlib build image`（図解 PNG を `jupyter_images/` に抽出）を明確に使い分けられます。Google Drive 共有時は `build_jupyter.sh` を使うだけで `.ipynb` のみのクリーンな出力フォルダが得られます。
@@ -97,6 +103,8 @@ save()
 ---
 
 ## 2. Step 1: `rclone` のインストールと Google Drive リモート設定
+
+### 2.1. `rclone` のインストール
 
 作業端末（または CI ランナー）へ [`rclone`](https://rclone.org/) をインストールします。
 
@@ -111,34 +119,57 @@ curl https://rclone.org/install.sh | sudo bash
 winget install Rclone.Rclone
 ```
 
-次に `rclone config` を実行し、Google Drive 用のリモート（例: `gdrive`）を作成します。
+### 2.2. Google Cloud で専用の OAuth クライアント ID を作成する（強く推奨）
 
-1. **新規リモート作成**: `n` を選択し、リモート名に `gdrive`、Storage に `drive`（Google Drive）を選択します。
-2. **独自 OAuth 認証情報の設定（継続運用で強く推奨）**: `client_id` / `client_secret` は空欄のままでも試せますが、rclone 共有の既定クライアントはレート制限に掛かりやすいため、継続運用やチーム共有では自身の Google Cloud プロジェクトで Google Drive API を有効化して取得した OAuth `client_id` / `client_secret` の設定を推奨します。
-3. **スコープ設定**: 既存の共有フォルダへ書き込むため、`1`（`scope = drive`）を選択します。
-4. **認証の完了**:
-   - ブラウザが開けるローカル環境では `auto config = y` を選択し、ブラウザで認証します。
-   - SSH 先や devcontainer などのヘッドレス環境では `auto config = n` を選び、ブラウザのある手元端末で `rclone authorize "drive"` を実行して出力されたトークン JSON を貼り付けます。
-5. **公開先フォルダ種別ごとの設定（マイドライブ / 共有アイテム / 共有ドライブ）**: 公開先 Google Drive フォルダの URL（`https://drive.google.com/drive/folders/<FOLDER_ID>`）から `<FOLDER_ID>` を取得し、配置場所に応じて以下のように設定します。
+> [!IMPORTANT]
+> `rclone` 組み込みの共有 `client_id` は 2026 年中に廃止予定であり、現在は利用集中により `403 rateLimitExceeded`（クォータ超過）エラーが高確率で発生します。自分の Google Cloud プロジェクトで無料の OAuth クライアントを作成して設定することを強く推奨します（※課金設定・クレジットカード登録は不要です）。
 
-| Google Drive 上の配置先 | `rclone config`（`team_drive`） | CLI フラグ・挙動 |
-| :--- | :--- | :--- |
-| **マイドライブ配下のフォルダ** | `team_drive` は **空**（Shared Drive 質問は `n`） | `--drive-root-folder-id="<FOLDER_ID>"` を指定。 |
-| **共有アイテム（他者所有の共有フォルダ）** | `team_drive` は **空** | `--drive-root-folder-id="<FOLDER_ID>"` を指定（対象フォルダに対する **編集者** 権限が必要）。 |
-| **Google Workspace 共有ドライブ直下** | *"Configure this as a Shared Drive?"* で `y` を選び対象ドライブを指定（`team_drive = <DRIVE_ID>`） | `--drive-root-folder-id` は省略可（リモート直下が共有ドライブになる）、または `--drive-team-drive="<DRIVE_ID>"` を使用。 |
-| **共有ドライブ内のサブフォルダ** | `--drive-root-folder-id` 指定時は `team_drive` を **空** にする | `--drive-root-folder-id="<SUBFOLDER_ID>"` を指定（`rclone` では非空の `team_drive` と `root_folder_id` の併用で `404` や権限不整合になる場合があるため、下の `rclone lsf` で必ず疎通確認してください）。 |
+1. [Google Cloud Console](https://console.cloud.google.com/) でプロジェクトを作成（または既存の個人用・社内プロジェクトを選択）します。
+2. 左メニュー **「API とサービス」→「ライブラリ」** から **Google Drive API** を検索し、**「有効にする」** をクリックします。
+3. 左メニュー **「Google Auth Platform」（または「OAuth 同意画面」）** で初期設定を行います：
+   - **対象（User Type）**: **外部** を選択し、アプリ名（例: `rclone-sync`）と連絡先メールアドレスを入力して **「作成」** を完了します。
+   - 作成完了後、左メニュー **「対象（Audience）」**（または OAuth 同意画面の下部）を開き、**「テストユーザー」→「+ ADD USERS」** から同期作業で使用する自身の Google アカウントのメールアドレスを追加します（※これを行わないと認証時に `403 Access Blocked` になります）。
+4. 左メニュー **「クライアント」（または「認証情報」）→「クライアントを作成」** を開きます：
+   - アプリケーションの種類: **デスクトップ アプリ**
+   - 作成後に表示される **クライアント ID** と **クライアント シークレット** を控えます。
+
+### 2.3. Google Drive の公開用フォルダと `rclone config` の設定
+
+1. Google Drive 上に共有用の親フォルダ（例: `rclone-root`）を作成し、URL 末尾のフォルダ ID（`https://drive.google.com/drive/folders/<FOLDER_ID>`）を控えます。
+2. ターミナルで `rclone config` を実行し、対話形式でリモート（例: `gdrive`）を作成します：
+
+```bash
+rclone config
+```
+
+| プロンプト | 入力値・ポイント |
+| :--- | :--- |
+| `n/s/q>` | `n`（New remote） |
+| `name>` | `gdrive`（任意の名前） |
+| `Storage>` | `drive`（Google Drive） |
+| `client_id>` | 手順 2.2 で作成した **クライアント ID** |
+| `client_secret>` | 手順 2.2 で作成した **クライアント シークレット** |
+| `scope>` | `1`（Full access all files — 既存共有フォルダへの書き込みに必要） |
+| `service_account_file>` | `<Enter>`（空欄） |
+| `Edit advanced config?` | `y`（`root_folder_id>` に手順 1 の `<FOLDER_ID>` を入力して誤操作を防止。残りは `<Enter>`。※後述の `sync_gdrive.sh` スクリプトで動的に `--drive-root-folder-id` を渡す運用の場合は空欄のままでも可） |
+| `Use web browser to automatically authenticate...` | `y`（ブラウザが開いたら Google アカウントでログインして許可。「このアプリは確認されていません」が出た場合は「詳細」→「移動」で許可） |
+| `Configure this as a Shared Drive (Team Drive)?` | `n`（※Google Workspace 共有ドライブ直下をリモートルートにする場合のみ `y`） |
+| `Keep this "gdrive" remote?` | `y` → `q` で終了 |
+
+3. 接続確認を行います：
+
+```bash
+# 接続確認:
+rclone lsd gdrive: -v --retries 1 --low-level-retries 1
+
+# 公開先 Google Drive フォルダ内のファイル一覧を取得（終了コード 0 になれば OK）:
+rclone lsf gdrive: --drive-root-folder-id="<FOLDER_ID>"
+```
 
 **パス指定（`gdrive:Client/Notebooks`）ではなく `--drive-root-folder-id="<FOLDER_ID>"` を使う理由**:
 - **フォルダ名変更に強い**: Google Drive 側でフォルダ名を変更・移動しても同期が壊れません。
 - **親フォルダへの誤書き込み防止**: 書き込みスコープを対象 `<FOLDER_ID>` 配下に厳密に閉じ込められます。
-- **配置場所を問わず統一運用可能**: マイドライブ配下・共有フォルダ・共有ドライブ配下のいずれでも同じインターフェースで扱えます。
-
-スクリプト組み込み前に接続確認を行います。
-
-```bash
-# 公開先 Google Drive フォルダ内の既存ファイル一覧を取得（終了コード 0 になれば OK）:
-rclone lsf gdrive: --drive-root-folder-id="<FOLDER_ID>"
-```
+- **配置場所を問わず統一運用可能**: マイドライブ配下・共有アイテム・共有ドライブ配下のいずれでも同じインターフェースで扱えます。
 
 > **補足 — Google Drive 上の同名ファイル重複への対処:** Google Drive は同一フォルダ内に同名ファイルを複数置ける仕様です。過去に手動アップロードした `.ipynb` が重複している場合は、自動同期前に `rclone dedupe gdrive: --drive-root-folder-id="<FOLDER_ID>" --dry-run` で重複がないか確認しておくと安全です。
 
@@ -237,6 +268,11 @@ rclone.conf
 
 ## 4. Step 3: `sync_gdrive.sh` と `build.sh` の自動連携
 
+> [!WARNING] macOS / Linux からの必須設定: `-M --metadata-set Content-Type=application/vnd.google.colaboratory`
+> macOS や Linux からオプションなしで `rclone copy` / `rclone sync` を行うと、`.ipynb` が `application/octet-stream` または `application/json` としてアップロードされ、Google Drive の「アプリで開く」候補や Google Colab の「Google ドライブ」ファイル選択ダイアログに表示されません（`No results` になります）。
+> 必ず **`-M --metadata-set Content-Type=application/vnd.google.colaboratory`** を指定して Google Colab 形式の MIME タイプを明示してください。
+> *(※ すでに通常アップロード済みのファイルへ MIME タイプを上書き反映したい場合は `--ignore-times` を付けて再実行してください。)*
+
 フォルダ ID をリポジトリへハードコードせず環境変数（または Git 管理外の `.env`）から読み込む `jupyter_src/sync_gdrive.sh` を作成します。
 
 ```bash
@@ -286,6 +322,7 @@ rclone "$GDRIVE_SYNC_MODE" \
     "${RCLONE_REMOTE}:" \
     --drive-root-folder-id="${GDRIVE_FOLDER_ID}" \
     --include "*.ipynb" \
+    -M --metadata-set Content-Type=application/vnd.google.colaboratory \
     --stats-one-line \
     -v \
     "$@"
@@ -419,12 +456,12 @@ save()
 
 配布先の利用者には、以下の 5 ステップを案内します。
 
-1. **Google Drive の共有フォルダを開く**: `.ipynb` ファイルのみが連番（`01_...`、`02_...`）で並んだクリーンなフォルダが表示されます。
+1. **Google Drive の共有フォルダを開く**: `.ipynb` ファイルが **Colab アイコン**（橙黄色のインフィニティマーク）で連番（`01_...`、`02_...`）通り並んでいることを確認します。
 2. **Google Colaboratory で開く**: 対象の `.ipynb` をダブルクリック、または右クリック → **「アプリで開く」→「Google Colaboratory」** を選択します。
-   - *初回未連携の場合*: メニューに Colaboratory が表示されないときは **「アプリを追加」** を開き、Google Workspace Marketplace で `Colaboratory` を検索してインストールします。
+   - *メニューに Colaboratory が出ない場合*: 右クリック → **「アプリで開く」→「+ その他のアプリを接続」** から `Colaboratory` を検索し、インストール済みになっているか確認して追加してください。
 3. **閲覧者（Viewer）権限で一時実行、またはマイドライブへコピー保存**:
-   - 共有フォルダの権限は原則 **「閲覧者（Viewer）」** を推奨します（機密保持のため「リンクを知っている全員」ではなく対象アカウントまたは Google グループを指定してください）。閲覧者でも Colab 上でそのまま一時実行でき、共有元の原本を誤って壊される心配がありません。
-   - 実行結果を残したりパラメータを改造して保存したい場合は、メニューの **「ファイル」→「ドライブにコピーを保存」** を使用します。
+   - 共有フォルダの権限は原則 **「閲覧者（Viewer）」**（「リンクを知っている全員（閲覧者）」または個別アカウントへの閲覧権限）を推奨します。閲覧者権限でも Colab 上でそのまま対話的にセルを実行でき、原本が不用意に上書きされる心配がありません。
+   - 実行結果を残したり独自にコードを編集したい場合は、Colab メニューの **「ファイル」→「ドライブにコピーを保存」** を使用します。
    - *編集者（Editor）向けの注意*: 編集の正本（Single Source of Truth）はあくまで Git 管理下の Markdown ソース（`jupyter_src/`）です。Colab 上で共有フォルダ内の `.ipynb` を直接編集しても、次回の `rclone copy` で上書きされる点に注意してください。
 4. **シークレット設定（クラウド認証や API キーを使うノートブックの場合）**:
    - Colab 左サイドバーの **鍵アイコン（シークレット）** を開きます。
@@ -477,6 +514,7 @@ jobs:
           rclone copy jupyter_jupyter/ja gdrive: \
             --drive-root-folder-id="${GDRIVE_FOLDER_ID}" \
             --include "*.ipynb" \
+            -M --metadata-set Content-Type=application/vnd.google.colaboratory \
             -v
 ```
 

@@ -85,6 +85,12 @@ save()
 
 ## 1. Overview & Why This Workflow Works
 
+> [!NOTE] Why Google Drive Instead of OneDrive or Other Cloud Storage?
+> - **Google Drive + Google Colab**: Deeply integrated with Google Colaboratory (a free, browser-based Jupyter SaaS). Recipients can simply open the shared folder, select **Open with → Google Colaboratory**, and run code immediately in their browser with **zero local Python or tool installation**.
+> - **Microsoft OneDrive / SharePoint & Generic Cloud Storage**: Essentially serve merely as static file repositories. Recipients must either set up a local Python / VS Code environment on their PC or manually download and re-upload the `.ipynb` file to a separate execution environment.
+> 
+> Therefore, this guide focuses specifically on the **Google Drive + Google Colab** pairing to achieve a truly frictionless, zero-install interactive notebook publishing workflow.
+
 In enterprise consulting, customer workshops, and internal engineering onboarding, publishing `.ipynb` notebooks to a public GitHub repository is often impossible due to confidentiality or network policies. Pairing Drawlib's `jupyter` project with `rclone` and Google Drive solves this cleanly across macOS, Linux, Windows, and CI/CD pipelines—without brittle OS-dependent FUSE mounts.
 
 - **Clean `.ipynb`-Only Output (`drawlib build jupyter`)**: Drawlib separates `drawlib build jupyter` (outputs **only** `jupyter_jupyter/<lang>/**/*.ipynb` with zero HTML, CSS, or external `images/` files) from `drawlib build html` (outputs the 2-column HTML preview bundled with `.ipynb` in `jupyter_html/`) and `drawlib build image` (extracts standalone PNGs into `jupyter_images/`). For Google Drive sharing, run `build_jupyter.sh` so the build directory itself stays 100% `.ipynb`-only.
@@ -97,6 +103,8 @@ In enterprise consulting, customer workshops, and internal engineering onboardin
 ---
 
 ## 2. Step 1: Install `rclone` & Configure the Google Drive Remote
+
+### 2.1. Install `rclone`
 
 Install [`rclone`](https://rclone.org/) on your workstation (or CI runner):
 
@@ -111,34 +119,57 @@ curl https://rclone.org/install.sh | sudo bash
 winget install Rclone.Rclone
 ```
 
-Next, run `rclone config` to create a Google Drive remote (for example, named `gdrive`):
+### 2.2. Create Dedicated Google Cloud OAuth Credentials (Strongly Recommended)
 
-1. **New remote**: Choose `n`, enter `gdrive`, and select Storage type `drive` (Google Drive).
-2. **Custom OAuth Credentials (Recommended for ongoing use)**: Supply your own Google Cloud OAuth `client_id` and `client_secret` (with the Google Drive API enabled) instead of leaving them blank. rclone's shared default client ID hits global rate limits during frequent team or CI syncs.
-3. **Scope**: Select `1` (`scope = drive` — full access to files you have permission to edit, required to upload into existing shared folders).
-4. **Authentication**:
-   - On a local desktop with a browser, choose `auto config = y` to complete OAuth in one click.
-   - On a headless Linux server, SSH session, or devcontainer, choose `auto config = n`, run `rclone authorize "drive"` on a machine with a browser, and paste the resulting JSON token back into the terminal.
-5. **Target Folder Type (My Drive vs. Shared Folder vs. Shared Drive)**: Retrieve `<FOLDER_ID>` from the target Google Drive folder URL (`https://drive.google.com/drive/folders/<FOLDER_ID>`), and configure your remote according to where the folder lives:
+> [!IMPORTANT]
+> `rclone`'s built-in shared `client_id` is scheduled for deprecation in 2026, and heavy global usage frequently causes `403 rateLimitExceeded` errors. We strongly recommend creating your own free OAuth desktop credentials in Google Cloud Console (no billing or credit card required).
 
-| Target Location in Google Drive | `rclone config` (`team_drive`) | CLI Flag / Behavior |
-| :--- | :--- | :--- |
-| **My Drive subfolder** | Leave `team_drive` **empty** (`n` at Shared Drive prompt) | Pass `--drive-root-folder-id="<FOLDER_ID>"`. |
-| **Shared with me folder** (owned by another user) | Leave `team_drive` **empty** | Pass `--drive-root-folder-id="<FOLDER_ID>"` (you must have **Editor** permission on that folder). |
-| **Google Workspace Shared Drive root** | Choose `y` at *"Configure this as a Shared Drive?"* and select the drive (`team_drive = <DRIVE_ID>`) | Omit `--drive-root-folder-id` (the remote root is already the Shared Drive), or pass `--drive-team-drive="<DRIVE_ID>"`. |
-| **Subfolder inside a Shared Drive** | Leave `team_drive` **empty** when targeting by `--drive-root-folder-id` | Pass `--drive-root-folder-id="<SUBFOLDER_ID>"` (in `rclone`, combining a non-empty `team_drive` with a `root_folder_id` can fail with `404` or permission mismatches; test with `rclone lsf` below). |
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and create a project (or select an existing personal or organization project).
+2. Navigate to **APIs & Services → Library**, search for **Google Drive API**, and click **Enable**.
+3. Configure the consent screen under **Google Auth Platform** (or **OAuth consent screen**):
+   - **User Type**: Select **External**, enter an App name (e.g. `rclone-sync`) and contact email, and save.
+   - Under **Audience** (or bottom of OAuth consent screen), navigate to **Test users → + ADD USERS** and add the Google account email you will use to authenticate with `rclone` (this is required to prevent `403 Access Blocked` errors during OAuth).
+4. Navigate to **Clients** (or **Credentials**) → **Create Client**:
+   - Application type: **Desktop app**.
+   - Copy the generated **Client ID** and **Client Secret**.
+
+### 2.3. Google Drive Shared Folder & `rclone config` Setup
+
+1. Create a dedicated parent folder on Google Drive (e.g. `rclone-root`), and copy the folder ID from the URL (`https://drive.google.com/drive/folders/<FOLDER_ID>`).
+2. Run `rclone config` in your terminal to create an interactive remote (e.g. `gdrive`):
+
+```bash
+rclone config
+```
+
+| Prompt | Input / Recommended Setting |
+| :--- | :--- |
+| `n/s/q>` | `n` (New remote) |
+| `name>` | `gdrive` (or any custom name) |
+| `Storage>` | `drive` (Google Drive) |
+| `client_id>` | **Client ID** created in Step 2.2 |
+| `client_secret>` | **Client Secret** created in Step 2.2 |
+| `scope>` | `1` (Full access all files — required to write into existing shared folders) |
+| `service_account_file>` | `<Enter>` (leave blank) |
+| `Edit advanced config?` | `y` (Set `root_folder_id>` to your `<FOLDER_ID>` from Step 1 to prevent accidental writes outside this folder; press `<Enter>` for the rest. Leave blank if using `--drive-root-folder-id` dynamically via scripts) |
+| `Use web browser to automatically authenticate...` | `y` (Sign in with your Google account. If prompted with *"Google hasn't verified this app"*, click **Advanced** → **Go to rclone (unsafe)** to authorize) |
+| `Configure this as a Shared Drive (Team Drive)?` | `n` (Select `y` only if targeting the root of a Google Workspace Shared Drive) |
+| `Keep this "gdrive" remote?` | `y` → `q` to quit |
+
+3. Test remote connectivity:
+
+```bash
+# Verify connection and directory listing:
+rclone lsd gdrive: -v --retries 1 --low-level-retries 1
+
+# List files inside the target Google Drive folder (should exit 0):
+rclone lsf gdrive: --drive-root-folder-id="<FOLDER_ID>"
+```
 
 **Why `--drive-root-folder-id="<FOLDER_ID>"` is preferred over path names (`gdrive:Client/Notebooks`)**:
 - **Rename-proof**: Even if someone renames the folder in Google Drive's web UI, syncing continues without breaking.
 - **Scoped safety**: Locks `rclone` strictly inside `<FOLDER_ID>`, preventing accidental uploads to the root of your My Drive.
 - **Cross-location portability**: Works cleanly regardless of where the folder sits in your Drive hierarchy.
-
-Verify connectivity before wiring up build scripts:
-
-```bash
-# List existing files inside the target Google Drive folder (should exit 0):
-rclone lsf gdrive: --drive-root-folder-id="<FOLDER_ID>"
-```
 
 > **Tip — Duplicate Filenames on Google Drive:** Unlike POSIX filesystems, Google Drive permits multiple files with the exact same name in one folder. If teammates previously uploaded `.ipynb` files manually, run `rclone dedupe gdrive: --drive-root-folder-id="<FOLDER_ID>" --dry-run` once to verify there are no duplicate filenames before automating syncs.
 
@@ -237,6 +268,11 @@ rclone.conf
 
 ## 4. Step 3: Automate Sync with `sync_gdrive.sh` & `build.sh`
 
+> [!WARNING] Mandatory Setting on macOS & Linux: `-M --metadata-set Content-Type=application/vnd.google.colaboratory`
+> When syncing without options on macOS or Linux, `rclone` may upload `.ipynb` files with MIME type `application/octet-stream` or `application/json`. When this happens, Google Drive and Google Colab will not recognize them as native notebooks, causing them to be missing from "Open with" menus and Colab's file picker (`No results`).
+> Always pass **`-M --metadata-set Content-Type=application/vnd.google.colaboratory`** so files register with the official Colab MIME type.
+> *(※ If files were already uploaded with incorrect MIME types, re-run with `--ignore-times` to force-update remote metadata.)*
+
 Create `jupyter_src/sync_gdrive.sh` using environment variables so no Google Drive folder IDs are ever hardcoded in Git:
 
 ```bash
@@ -286,6 +322,7 @@ rclone "$GDRIVE_SYNC_MODE" \
     "${RCLONE_REMOTE}:" \
     --drive-root-folder-id="${GDRIVE_FOLDER_ID}" \
     --include "*.ipynb" \
+    -M --metadata-set Content-Type=application/vnd.google.colaboratory \
     --stats-one-line \
     -v \
     "$@"
@@ -419,12 +456,12 @@ save()
 
 Share these five concise steps with your notebook recipients:
 
-1. **Open the Shared Google Drive Folder**: Recipients see a clean directory containing only `.ipynb` notebooks (numbered `01_...`, `02_...` in reading order).
+1. **Open the Shared Google Drive Folder**: Verify that `.ipynb` files display with the **orange/yellow Colab infinity icon** and are ordered by numbering (`01_...`, `02_...`).
 2. **Launch in Google Colaboratory**: Double-click the target `.ipynb` file, or right-click -> **Open with** -> **Google Colaboratory**.
-   - *First-time setup*: If **Google Colaboratory** does not appear in the menu, click **Connect more apps**, search for `Colaboratory` in Google Workspace Marketplace, and click **Install**.
+   - *If Colaboratory is missing*: Right-click -> **Open with** -> **+ Connect more apps**, search for `Colaboratory` in Google Workspace Marketplace, and install it.
 3. **Run Safely with Viewer Access (or Save a Personal Copy)**:
-   - Grant recipients **Viewer** access (shared with specific accounts or a Google Group—avoid *"Anyone with the link"* for confidential work). Viewers can execute cells immediately in Colab's temporary session without modifying the shared master file.
-   - To keep outputs or experiment with edits, click **File** -> **Save a copy in Drive**.
+   - Grant recipients **Viewer** access (e.g. "Anyone with the link (Viewer)" or specific accounts). Viewers can execute cells interactively in a temporary session without risking master notebook corruption.
+   - To persist execution outputs or customize code, click **File** -> **Save a copy in Drive**.
    - *Important for Editors*: Treat the Git Markdown source (`jupyter_src/`) as the **Single Source of Truth**. Any manual edits saved directly onto a shared `.ipynb` by an Editor will be overwritten on the next `rclone copy`.
 4. **Configure Colab Secrets (When Using Cloud / API Credentials)**:
    - Open the **Key icon (Secrets)** in Google Colab's left sidebar.
@@ -477,6 +514,7 @@ jobs:
           rclone copy jupyter_jupyter/en gdrive: \
             --drive-root-folder-id="${GDRIVE_FOLDER_ID}" \
             --include "*.ipynb" \
+            -M --metadata-set Content-Type=application/vnd.google.colaboratory \
             -v
 ```
 
