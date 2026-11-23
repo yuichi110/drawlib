@@ -301,7 +301,7 @@ execute = true                             # ビルド時に全コードセル�
 
 > **100% 単一ファイル自己完結の `.ipynb` 出力 & ページごとの明示的な `!pip install`:**
 > - **画像参照切れゼロ**: `cell=markdown` の ```` ```drawlib ```` 図解・地の文のローカル Markdown 画像（`![alt](_assets/...)` や `<img src="...">`）・公式 `Open in Colab` バッジのすべてが、HTML の `<img src="data:..." />` タグによる Base64 Data URI として自動インライン化されます。Google Colab・VS Code Jupyter・JupyterLab・オフライン環境のいずれでも `.ipynb` 単体で確実に画像が表示され、HTML プレビューサイト側は通常の画像ファイル（`images/`）で高速配信されます。
-> - **ページ単位の明示的なパッケージ導入**: 必要なライブラリはノートブックごとに異なるため、各 `.md` ファイル冒頭の ```` ```python ```` コードブロック内に `!pip install -q drawlib ...`（または `%pip install ...`）を直接記述します。シェル・マジック行は `.ipynb` と HTML にそのまま出力されつつ、インプロセス AI Dry-Run 実行時には自動的にスキップされます。
+> - **ページ単位の明示的なパッケージ導入（Colab プリインストール済みも含む）**: 各 `.md` ノートブックの冒頭の ```` ```python ```` セルには、そのページの実行コードセルで `import` する **すべてのサードパーティ製パッケージ（標準ライブラリ以外）** を `!pip install -q <pkg1> <pkg2> ...`（または `%pip install ...`）で明示的に記述してください。`fastapi`・`httpx`・`pydantic`・`requests`・`numpy`・`pandas`・`matplotlib` など **Google Colab に標準プリインストールされているパッケージであっても省略しない** ことが推奨されます（Colab ではノートブックごとに別 VM ランタイムが割り当てられ前章の導入は引き継がれないため、またローカルの JupyterLab / VS Code や将来の Colab イメージ更新への耐性を確保するためです。既に導入済みなら数秒でスキップされ、AI Dry-Run 実行時にもシェル・マジック行は自動スキップされます。なお Python 標準ライブラリと、`cell=markdown` の図解生成のみに使う `drawlib` は記述不要です）。
 
 ### 4.1. `[jupyter]` 設定キー一覧
 

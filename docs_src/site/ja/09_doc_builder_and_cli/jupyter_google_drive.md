@@ -245,6 +245,7 @@ except ImportError:
     API_KEY = os.environ.get("MY_API_KEY", "dry-run-placeholder")
 ```
 
+- **各ノートブック冒頭で `!pip install` を毎回明示（Colab プリインストール済みも含む）**: Google Colab では `.ipynb` ファイルごとに独立した VM ランタイムが起動するため、前の章（例: 2 枚目）で導入したパッケージは別の章（3 枚目）へ引き継がれません。また、ローカル Jupyter / VS Code での実行互換性や将来の Colab 環境更新に備え、`fastapi`・`httpx`・`pydantic`・`pandas`・`numpy` 等のように Colab に標準プリインストールされているパッケージであっても、そのノートの実行セルで使う非標準ライブラリはすべて冒頭で `!pip install -q ...` を明記してください（Python 標準ライブラリと、`cell=markdown` 図解専用の `drawlib` は不要です）。
 - **図解が多い場合の軽量化（`-f webp`）**: PNG の Base64 埋め込みで `.ipynb` ファイルサイズが大きくなると Colab での読み込みが重くなることがあります。`drawlib build jupyter -f webp` を使うと画質を保ったままファイルサイズを大幅に削減できます。
 - **単一言語（フラット配置）vs 多言語（言語別フォルダ）**: `drawlib build jupyter` は常に `jupyter_jupyter/<lang>/*.ipynb` を出力します。単一言語（例: `langs = ["ja"]`）なら同期元を `jupyter_jupyter/ja` にすると Google Drive フォルダ直下に `.ipynb` がフラットに並び、多言語（`langs = ["en", "ja"]`）なら `jupyter_jupyter` を指定すると Drive 側で自動的に `en/`・`ja/` フォルダが切られます。
 - **リネーム・削除済みの古い `.ipynb` を残さない小技**: ソースの `.md` を削除・改名した際にローカル出力先へ古い `.ipynb` が残らないよう、`jupyter_src/build_jupyter.sh` で `--dry-run` およびカスタム `-o` 指定時以外に限り出力ディレクトリをクリーンにしてからビルドします。
