@@ -45,6 +45,7 @@ Drawlib は、ソフトウェア開発者・テクニカルライター・**自�
 - **ライブサンプル集 (`examples.drawlib.com`)**: [全サンプル一覧を見る（HTML / PDF / DOCX / PPTX）](https://examples.drawlib.com/) | [ソース (`drawlib-examples`)](https://github.com/yuichi110/drawlib-examples)
   - **16:9 プレゼンスライド**: [About Drawlib（HTML / PDF / PPTX）](https://www.drawlib.com/about-drawlib/ja/) · [DDoS 障害対応ポストモーテム（HTML / PDF / PPTX）](https://examples.drawlib.com/ddos-incident-response/ja/)
   - **ガイド & ハンドブック**: [クイックスタートガイド — 日本語版（HTML / PDF / DOCX）](https://www.drawlib.com/quickstart/ja/) / [English（HTML / PDF / DOCX）](https://www.drawlib.com/quickstart/en/)
+  - **対話型 Jupyter & Google Colab ノートブック**: [Drawlib チュートリアル（全6章・HTML / .ipynb）](https://www.drawlib.com/jupyter/ja/) · [FastAPI 入門（Google Drive / Colab 共有）](https://drive.google.com/drive/folders/1dPZ0bikr9EY2VXQX2OCHhL3He9jxX2kH?usp=drive_link)
 
 ---
 

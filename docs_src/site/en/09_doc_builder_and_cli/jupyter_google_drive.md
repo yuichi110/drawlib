@@ -98,6 +98,10 @@ In enterprise consulting, customer workshops, and internal engineering onboardin
 - **Zero Drawlib Runtime Dependency for Recipients**: With `drawlib_cell_mode = "markdown"` (the default), Drawlib is used strictly at authoring/build time to render architectural diagrams, while the executable Python cells recipients run in Colab can use pure Python, Pandas, PyTorch, or cloud SDKs with no `pip install drawlib` required.
 - **Stable Google Drive Share Links (`rclone copy`)**: Overwriting an existing `.ipynb` with `rclone copy` updates the file contents in place while **preserving its Google Drive File ID**, so bookmarks and shared URLs sent to clients never break when you publish updates.
 
+> [!TIP] Live Showcase Folder on Google Drive
+> Here is a real-world shared folder synced and hosted via the exact workflow documented in this guide. Open the link to test opening and running notebooks directly in Google Colaboratory:
+> - **FastAPI Getting Started (Google Drive / Colab)**: [Open Google Drive Shared Folder](https://drive.google.com/drive/folders/1dPZ0bikr9EY2VXQX2OCHhL3He9jxX2kH?usp=drive_link)
+
 *(For general `jupyter` project authoring, dual code-block routing, and `setup(..., cwd=True)`, see the [Jupyter & Colab Notebook Project Guide](./project_jupyter.md).)*
 
 ---

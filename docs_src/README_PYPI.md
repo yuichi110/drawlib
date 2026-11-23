@@ -30,6 +30,7 @@ Drawlib is a declarative drawing library and integrated multi-format documentati
 - **Live Examples Gallery**: [Browse All Showcase Projects (`examples.drawlib.com`)](https://examples.drawlib.com/) | [Source (`drawlib-examples`)](https://github.com/yuichi110/drawlib-examples)
   - **16:9 Slide Decks**: [About Drawlib (HTML / PDF / PPTX)](https://www.drawlib.com/about-drawlib/en/) · [DDoS Incident Postmortem (HTML / PDF / PPTX)](https://examples.drawlib.com/ddos-incident-response/en/)
   - **Guides & Handbooks**: [Quickstart Guide — English (HTML / PDF / DOCX)](https://www.drawlib.com/quickstart/en/) / [日本語版 (HTML / PDF / DOCX)](https://www.drawlib.com/quickstart/ja/)
+  - **Interactive Jupyter & Google Colab Notebooks**: [Drawlib Tutorial (6 Chapters · HTML / .ipynb)](https://www.drawlib.com/jupyter/en/) · [FastAPI Getting Started (Google Drive / Colab Shared)](https://drive.google.com/drive/folders/1dPZ0bikr9EY2VXQX2OCHhL3He9jxX2kH?usp=drive_link)
 
 ---
 

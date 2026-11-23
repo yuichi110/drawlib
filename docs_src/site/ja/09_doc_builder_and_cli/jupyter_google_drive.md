@@ -98,6 +98,10 @@ save()
 - **利用者の実行セルを Drawlib 非依存にできる**: `drawlib_cell_mode = "markdown"`（既定）により、アーキテクチャ解説図の生成にのみ Drawlib を使い、利用者が Colab 上で実行する Python セルは標準ライブラリ・Pandas・クラウド SDK 等だけで完結させられます（利用者側での `pip install drawlib` は不要）。
 - **共有リンクを壊さずに最新化（`rclone copy`）**: `rclone copy` による上書き更新では Google Drive 上の **File ID が維持** されるため、顧客やチームへ共有済みのリンク URL を変更することなく継続的に最新化できます。
 
+> [!TIP] 公開サンプル（ライブ共有フォルダ）
+> 本ガイドの手順で実際に Google Drive へ同期・公開されているサンプルフォルダです。リンクを開き、Google Colaboratory で実行する体験をお試しいただけます：
+> - **FastAPI 入門ハンズオン (Google Drive / Colab)**: [Google Drive 共有フォルダを開く](https://drive.google.com/drive/folders/1dPZ0bikr9EY2VXQX2OCHhL3He9jxX2kH?usp=drive_link)
+
 *（`jupyter` プロジェクトの基本構造・デュアルコードブロック構文・`setup(..., cwd=True)` については、[Jupyter ノートブックプロジェクトガイド](./project_jupyter.md) を参照してください。）*
 
 ---

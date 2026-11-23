@@ -86,7 +86,7 @@ save()
 | **Web ドキュメントとノートブックの二重管理**: ブラウザ閲覧用の記事と Colab 用の `.ipynb` を別々に保守する手間が発生する。 | **単一 `drawlib.toml` からのマルチターゲット出力**: Google Drive / Colab 配布向けの単体 `.ipynb`（`drawlib build jupyter` -> `jupyter_jupyter/`）、`.ipynb` 同梱の 2 カラム HTML プレビュー（`drawlib build html` -> `jupyter_html/`）、抽出図解 PNG（`drawlib build image` -> `jupyter_images/`）を自在に出し分け可能。 |
 | **多言語化の煩雑さ**: 日英などの複数言語で `.ipynb` ファイルを個別に同期・保守するのが難しい。 | **ネイティブ `[i18n]` 対応 (`-l en,ja`)**: 統一された `<src_dir>/<lang>/` 構造により、言語スイッチャー付き HTML とロケール別 `.ipynb` を一括生成。 |
 
-> **ライブショーケース & クローズド共有ガイド:** `type = "jupyter"` で構築された全 6 章の日英バイリンガル対話型ハンズオン教材を [`https://www.drawlib.com/jupyter/`](https://www.drawlib.com/jupyter/ja/) で実際に体験できます。公開 GitHub リポジトリを使えない顧客共有・社内チーム配布向けに `.ipynb` のみを Google Drive へ同期し Google Colab で実行したい場合は、**[Google Drive + Colab 共有ガイド (`rclone`)](./jupyter_google_drive.md)** を参照してください。
+> **ライブショーケース & クローズド共有ガイド:** `type = "jupyter"` で構築された全 6 章の日英バイリンガル対話型ハンズオン教材を [`https://www.drawlib.com/jupyter/`](https://www.drawlib.com/jupyter/ja/) で実際に体験できます。また、Google Drive 経由で共有されている実例として [FastAPI 入門ハンズオン (Google Drive / Colab)](https://drive.google.com/drive/folders/1dPZ0bikr9EY2VXQX2OCHhL3He9jxX2kH?usp=drive_link) も公開されています。公開 GitHub リポジトリを使えない顧客共有・社内チーム配布向けに `.ipynb` のみを Google Drive へ同期し Google Colab で実行したい場合は、**[Google Drive + Colab 共有ガイド (`rclone`)](./jupyter_google_drive.md)** を参照してください。
 
 ---
 
