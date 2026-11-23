@@ -730,7 +730,7 @@
 <p>機密性の高い顧客向け納品物・クローズド案件・社内チーム配布など、GitHub の公開リポジトリを使えないケースでは、Drawlib の <strong><code>.ipynb</code> 専用ビルド（<code>drawlib build jupyter</code>）</strong> と <strong><code>rclone</code></strong> を組み合わせることで、自己完結型の <code>.ipynb</code> ノートブックを <strong>Google Drive 共有フォルダへ自動公開し、利用者が Google Colab でそのまま実行するワークフロー</strong> を構築できます。</p>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/09_doc_builder_and_cli/jupyter_google_drive/jupyter_gdrive_colab_pipeline.png" alt="jupyter_google_drive_1" />
-  <figcaption class="drawlib-caption">Markdown ソースから .ipynb 専用ビルド・rclone copy・Google Drive 共有フォルダを経て Google Colab で実行するクローズド公開パイプライン</figcaption>
+  <figcaption class="drawlib-caption">Git Markdown ソースから .ipynb 専用ビルド・rclone copy（Colab MIME-Type 指定）・Google Drive 共有フォルダを経て Google Colab で実行するクローズド公開パイプライン</figcaption>
 </figure>
 <details class="drawlib-code-details">
 <summary>Source Code</summary>
@@ -741,71 +741,82 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.styles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Styles</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">text</span>
 
-<span class="n">setup</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">58</span><span class="p">)</span>
+<span class="n">setup</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">148</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">62</span><span class="p">)</span>
 
 <span class="c1"># Outer workflow container</span>
-<span class="n">rectangle</span><span class="p">((</span><span class="mi">64</span><span class="p">,</span> <span class="mf">32.5</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">122</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">MutedDashed</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">2.0</span><span class="p">))</span>
+<span class="n">rectangle</span><span class="p">((</span><span class="mi">74</span><span class="p">,</span> <span class="mf">35.5</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">142</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">MutedDashed</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">2.0</span><span class="p">))</span>
 <span class="n">text</span><span class="p">(</span>
-    <span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mf">51.0</span><span class="p">),</span>
-    <span class="s2">"Private Illustrated Notebook Publishing: Git Markdown -&gt; .ipynb Only -&gt; Google Drive -&gt; Colab"</span><span class="p">,</span>
-    <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.6</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">74</span><span class="p">,</span> <span class="mf">54.0</span><span class="p">),</span>
+    <span class="s2">"Illustrated Notebook as Code: Git Markdown -&gt; Drawlib -&gt; rclone -&gt; Google Drive -&gt; Colab"</span><span class="p">,</span>
+    <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.8</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="c1"># Stage 1: Markdown Source</span>
-<span class="n">rectangle</span><span class="p">((</span><span class="mf">18.5</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">34</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.8</span><span class="p">))</span>
-<span class="n">phosphor</span><span class="o">.</span><span class="n">file_code</span><span class="p">((</span><span class="mf">18.5</span><span class="p">,</span> <span class="mf">41.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.8</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="p">)</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">18.5</span><span class="p">,</span> <span class="mf">34.4</span><span class="p">),</span> <span class="s2">"1. Markdown Src"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.2</span><span class="p">))</span>
+<span class="c1"># Stage 1: Git Source</span>
+<span class="n">rectangle</span><span class="p">((</span><span class="mf">18.8</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">22.8</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">34.0</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.8</span><span class="p">))</span>
+<span class="n">phosphor</span><span class="o">.</span><span class="n">git_branch</span><span class="p">((</span><span class="mf">18.8</span><span class="p">,</span> <span class="mf">43.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.8</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="p">)</span>
+<span class="n">text</span><span class="p">((</span><span class="mf">18.8</span><span class="p">,</span> <span class="mf">36.0</span><span class="p">),</span> <span class="s2">"1. Git Source"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.4</span><span class="p">))</span>
 <span class="n">text</span><span class="p">(</span>
-    <span class="p">(</span><span class="mf">18.5</span><span class="p">,</span> <span class="mf">22.8</span><span class="p">),</span>
-    <span class="s2">"jupyter_src/&lt;lang&gt;/</span><span class="se">\n</span><span class="s2">• Prose + drawlib</span><span class="se">\n</span><span class="s2">• Executable python</span><span class="se">\n</span><span class="s2">• Git SSOT"</span><span class="p">,</span>
+    <span class="p">(</span><span class="mf">18.8</span><span class="p">,</span> <span class="mf">24.4</span><span class="p">),</span>
+    <span class="s2">"jupyter_src/&lt;lang&gt;/</span><span class="se">\n</span><span class="s2">• Pure Markdown</span><span class="se">\n</span><span class="s2">• drawlib code</span><span class="se">\n</span><span class="s2">• Git SSOT"</span><span class="p">,</span>
     <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">9.5</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="n">line</span><span class="p">((</span><span class="mf">31.5</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">36.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
+<span class="n">line</span><span class="p">((</span><span class="mf">30.4</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">34.8</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
 
 <span class="c1"># Stage 2: drawlib build jupyter (.ipynb only — Focal Hero)</span>
-<span class="n">rectangle</span><span class="p">((</span><span class="mf">49.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">34</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryFlat</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.8</span><span class="p">))</span>
-<span class="n">circle</span><span class="p">((</span><span class="mf">49.0</span><span class="p">,</span> <span class="mf">41.2</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="mf">3.5</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">White</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_line_width</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
-<span class="n">ai</span><span class="o">.</span><span class="n">jupyter</span><span class="p">((</span><span class="mf">49.0</span><span class="p">,</span> <span class="mf">41.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.6</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="p">)</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">49.0</span><span class="p">,</span> <span class="mf">34.0</span><span class="p">),</span> <span class="s2">"2. build jupyter"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">WhiteBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.2</span><span class="p">))</span>
+<span class="n">rectangle</span><span class="p">((</span><span class="mf">46.4</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">22.8</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">34.0</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryFlat</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.8</span><span class="p">))</span>
+<span class="n">circle</span><span class="p">((</span><span class="mf">46.4</span><span class="p">,</span> <span class="mf">43.2</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="mf">3.5</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">White</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_line_width</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">ai</span><span class="o">.</span><span class="n">jupyter</span><span class="p">((</span><span class="mf">46.4</span><span class="p">,</span> <span class="mf">43.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.6</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="p">)</span>
+<span class="n">text</span><span class="p">((</span><span class="mf">46.4</span><span class="p">,</span> <span class="mf">36.0</span><span class="p">),</span> <span class="s2">"2. drawlib build"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">WhiteBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.4</span><span class="p">))</span>
 <span class="n">text</span><span class="p">(</span>
-    <span class="p">(</span><span class="mf">49.0</span><span class="p">,</span> <span class="mf">22.8</span><span class="p">),</span>
-    <span class="s2">"jupyter_jupyter/</span><span class="se">\n</span><span class="s2">• .ipynb ONLY</span><span class="se">\n</span><span class="s2">• Base64 diagrams</span><span class="se">\n</span><span class="s2">• Zero HTML/CSS"</span><span class="p">,</span>
+    <span class="p">(</span><span class="mf">46.4</span><span class="p">,</span> <span class="mf">24.4</span><span class="p">),</span>
+    <span class="s2">"build jupyter</span><span class="se">\n</span><span class="s2">• Base64 diagrams</span><span class="se">\n</span><span class="s2">• Clean .ipynb</span><span class="se">\n</span><span class="s2">• Zero local HTML"</span><span class="p">,</span>
     <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">White</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">9.5</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="n">line</span><span class="p">((</span><span class="mf">62.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">66.5</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
+<span class="n">line</span><span class="p">((</span><span class="mf">58.0</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">62.4</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
 
 <span class="c1"># Stage 3: rclone copy</span>
-<span class="n">rectangle</span><span class="p">((</span><span class="mf">79.5</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">34</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryNeutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.8</span><span class="p">))</span>
-<span class="n">phosphor</span><span class="o">.</span><span class="n">arrows_clockwise</span><span class="p">((</span><span class="mf">79.5</span><span class="p">,</span> <span class="mf">41.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.8</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="p">)</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">79.5</span><span class="p">,</span> <span class="mf">34.0</span><span class="p">),</span> <span class="s2">"3. rclone copy"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.2</span><span class="p">))</span>
+<span class="n">rectangle</span><span class="p">((</span><span class="mf">74.0</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">22.8</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">34.0</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryNeutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.8</span><span class="p">))</span>
+<span class="n">phosphor</span><span class="o">.</span><span class="n">arrows_clockwise</span><span class="p">((</span><span class="mf">74.0</span><span class="p">,</span> <span class="mf">43.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.8</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="p">)</span>
+<span class="n">text</span><span class="p">((</span><span class="mf">74.0</span><span class="p">,</span> <span class="mf">36.0</span><span class="p">),</span> <span class="s2">"3. rclone copy"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.4</span><span class="p">))</span>
 <span class="n">text</span><span class="p">(</span>
-    <span class="p">(</span><span class="mf">79.5</span><span class="p">,</span> <span class="mf">22.8</span><span class="p">),</span>
-    <span class="s2">"Root Folder ID</span><span class="se">\n</span><span class="s2">• --include *.ipynb</span><span class="se">\n</span><span class="s2">• Keeps File IDs</span><span class="se">\n</span><span class="s2">• Non-destructive"</span><span class="p">,</span>
+    <span class="p">(</span><span class="mf">74.0</span><span class="p">,</span> <span class="mf">24.4</span><span class="p">),</span>
+    <span class="s2">"-M metadata-set</span><span class="se">\n</span><span class="s2">• Colab MIME type</span><span class="se">\n</span><span class="s2">• Preserves IDs</span><span class="se">\n</span><span class="s2">• Non-destructive"</span><span class="p">,</span>
     <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">9.5</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="n">line</span><span class="p">((</span><span class="mf">92.5</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">97.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
+<span class="n">line</span><span class="p">((</span><span class="mf">85.6</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">90.0</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
 
-<span class="c1"># Stage 4: Google Drive -&gt; Google Colab</span>
-<span class="n">rectangle</span><span class="p">((</span><span class="mf">110.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">34</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">SecondaryNeutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.8</span><span class="p">))</span>
-<span class="n">workspace</span><span class="o">.</span><span class="n">google_drive</span><span class="p">((</span><span class="mf">105.2</span><span class="p">,</span> <span class="mf">41.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.6</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="p">)</span>
-<span class="n">code_icons</span><span class="o">.</span><span class="n">colab</span><span class="p">((</span><span class="mf">114.8</span><span class="p">,</span> <span class="mf">41.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.6</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="p">)</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">110.0</span><span class="p">,</span> <span class="mf">34.4</span><span class="p">),</span> <span class="s2">"4. Drive &amp; Colab"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.2</span><span class="p">))</span>
+<span class="c1"># Stage 4: Google Drive</span>
+<span class="n">rectangle</span><span class="p">((</span><span class="mf">101.6</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">22.8</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">34.0</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">SecondaryNeutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.8</span><span class="p">))</span>
+<span class="n">workspace</span><span class="o">.</span><span class="n">google_drive</span><span class="p">((</span><span class="mf">101.6</span><span class="p">,</span> <span class="mf">43.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.8</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="p">)</span>
+<span class="n">text</span><span class="p">((</span><span class="mf">101.6</span><span class="p">,</span> <span class="mf">36.0</span><span class="p">),</span> <span class="s2">"4. Google Drive"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.4</span><span class="p">))</span>
 <span class="n">text</span><span class="p">(</span>
-    <span class="p">(</span><span class="mf">110.0</span><span class="p">,</span> <span class="mf">22.8</span><span class="p">),</span>
-    <span class="s2">"Shared Folder</span><span class="se">\n</span><span class="s2">• Viewer access</span><span class="se">\n</span><span class="s2">• Zero local setup</span><span class="se">\n</span><span class="s2">• Copy to Drive"</span><span class="p">,</span>
+    <span class="p">(</span><span class="mf">101.6</span><span class="p">,</span> <span class="mf">24.4</span><span class="p">),</span>
+    <span class="s2">"Shared Folder</span><span class="se">\n</span><span class="s2">• Viewer role</span><span class="se">\n</span><span class="s2">• Clean .ipynb</span><span class="se">\n</span><span class="s2">• Always updated"</span><span class="p">,</span>
+    <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">9.5</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">line</span><span class="p">((</span><span class="mf">113.2</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">117.6</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
+
+<span class="c1"># Stage 5: Google Colab</span>
+<span class="n">rectangle</span><span class="p">((</span><span class="mf">129.2</span><span class="p">,</span> <span class="mf">33.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">22.8</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">34.0</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.8</span><span class="p">))</span>
+<span class="n">code_icons</span><span class="o">.</span><span class="n">colab</span><span class="p">((</span><span class="mf">129.2</span><span class="p">,</span> <span class="mf">43.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.8</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="p">)</span>
+<span class="n">text</span><span class="p">((</span><span class="mf">129.2</span><span class="p">,</span> <span class="mf">36.0</span><span class="p">),</span> <span class="s2">"5. Colab"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.4</span><span class="p">))</span>
+<span class="n">text</span><span class="p">(</span>
+    <span class="p">(</span><span class="mf">129.2</span><span class="p">,</span> <span class="mf">24.4</span><span class="p">),</span>
+    <span class="s2">"Run in Cloud</span><span class="se">\n</span><span class="s2">• Colab Drive app</span><span class="se">\n</span><span class="s2">• No local Python</span><span class="se">\n</span><span class="s2">• Interactive"</span><span class="p">,</span>
     <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">9.5</span><span class="p">),</span>
 <span class="p">)</span>
 
 <span class="c1"># Bottom key-guarantees ribbon</span>
 <span class="n">rectangle</span><span class="p">(</span>
-    <span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">),</span>
-    <span class="n">width</span><span class="o">=</span><span class="mi">122</span><span class="p">,</span>
-    <span class="n">height</span><span class="o">=</span><span class="mf">6.4</span><span class="p">,</span>
-    <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.2</span><span class="p">),</span>
-    <span class="n">text</span><span class="o">=</span><span class="s2">"No Public GitHub Needed   •   Self-Contained Base64 .ipynb   •   Share Links Stay Valid Across Updates"</span><span class="p">,</span>
+    <span class="p">(</span><span class="mi">74</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">),</span>
+    <span class="n">width</span><span class="o">=</span><span class="mi">142</span><span class="p">,</span>
+    <span class="n">height</span><span class="o">=</span><span class="mf">6.8</span><span class="p">,</span>
+    <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.4</span><span class="p">),</span>
+    <span class="n">text</span><span class="o">=</span><span class="s2">"Illustration as Code   •   Self-Contained Base64 Diagrams   •   No Local Python Setup for Recipients"</span><span class="p">,</span>
     <span class="n">text_style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">9.8</span><span class="p">),</span>
 <span class="p">)</span>
 
@@ -814,6 +825,14 @@
 </details>
 <hr />
 <h2>1. 概要とこの方式のメリット</h2>
+<blockquote>
+<p><strong>補足 — なぜ OneDrive や他のクラウドストレージではなく Google Drive なのか？</strong></p>
+<ul>
+<li><strong>Google Drive + Google Colab</strong>: Google Colaboratory（無料のブラウザ実行型 Jupyter SaaS）とネイティブに連携しています。受取人側で <strong>Google Drive に Google Colaboratory アプリを初回接続（インストール）済み</strong> であれば、共有フォルダから「アプリで開く → Google Colaboratory」を選ぶだけで、<strong>ローカル PC への Python や VS Code の環境構築を一切行わずに</strong> ブラウザ上ですぐにコードを実行できます。</li>
+<li><strong>Microsoft OneDrive / SharePoint や一般的なクラウドストレージ</strong>: 基本的に単なる「ファイル置き場（ストレージ）」にしかなりません。受取人側でローカルの Python / VS Code 環境を用意するか、ファイルをローカルへダウンロードして別環境へ手動アップロードし直す必要があります。</li>
+</ul>
+<p>そのため、本ガイドでは「ローカル Python 環境構築ゼロ・ブラウザ完結での実行」を実現できる <strong>Google Drive + Google Colaboratory</strong> の組み合わせにフォーカスして解説します。</p>
+</blockquote>
 <p>顧客向けの分析プレイブック・社内研修教材・検証手順書などを配布する際、機密保持やセキュリティポリシーの都合で GitHub の公開リポジトリを利用できないケースは多くあります。環境依存の FUSE マウントではなく、OS・CI を問わず動作する <strong><code>rclone</code></strong> と Drawlib の <code>jupyter</code> プロジェクトを組み合わせることで、安全かつ再現性の高いクローズド配布フローを実現できます。</p>
 <ul>
 <li><strong><code>.ipynb</code> のみのクリーンな出力（<code>drawlib build jupyter</code>）</strong>: Drawlib は単一の <code>drawlib.toml</code> から、<code>drawlib build jupyter</code>（<strong><code>.ipynb</code> のみ</strong>を <code>jupyter_jupyter/&lt;lang&gt;/**/*.ipynb</code> に出力、HTML/CSS/外部画像なし）、<code>drawlib build html</code>（2 カラム HTML プレビュー＋同梱 <code>.ipynb</code> を <code>jupyter_html/</code> に出力）、<code>drawlib build image</code>（図解 PNG を <code>jupyter_images/</code> に抽出）を明確に使い分けられます。Google Drive 共有時は <code>build_jupyter.sh</code> を使うだけで <code>.ipynb</code> のみのクリーンな出力フォルダが得られます。</li>
@@ -821,9 +840,17 @@
 <li><strong>利用者の実行セルを Drawlib 非依存にできる</strong>: <code>drawlib_cell_mode = &quot;markdown&quot;</code>（既定）により、アーキテクチャ解説図の生成にのみ Drawlib を使い、利用者が Colab 上で実行する Python セルは標準ライブラリ・Pandas・クラウド SDK 等だけで完結させられます（利用者側での <code>pip install drawlib</code> は不要）。</li>
 <li><strong>共有リンクを壊さずに最新化（<code>rclone copy</code>）</strong>: <code>rclone copy</code> による上書き更新では Google Drive 上の <strong>File ID が維持</strong> されるため、顧客やチームへ共有済みのリンク URL を変更することなく継続的に最新化できます。</li>
 </ul>
+<blockquote>
+<p><strong>公開サンプル（ライブ共有フォルダ）:</strong>
+本ガイドの手順で実際に Google Drive へ同期・公開されているサンプルフォルダです。リンクを開き、Google Colaboratory で実行する体験をお試しいただけます（※ご利用の Google Drive に Google Colaboratory アプリがインストールされている必要があります）：</p>
+<ul>
+<li><strong>FastAPI 入門ハンズオン (Google Drive / Colab)</strong>: <a href="https://drive.google.com/drive/folders/1dPZ0bikr9EY2VXQX2OCHhL3He9jxX2kH?usp=drive_link">Google Drive 共有フォルダを開く</a></li>
+</ul>
+</blockquote>
 <p><em>（<code>jupyter</code> プロジェクトの基本構造・デュアルコードブロック構文・<code>setup(..., cwd=True)</code> については、<a href="./project_jupyter.html">Jupyter ノートブックプロジェクトガイド</a> を参照してください。）</em></p>
 <hr />
 <h2>2. Step 1: <code>rclone</code> のインストールと Google Drive リモート設定</h2>
+<h3>2.1. <code>rclone</code> のインストール</h3>
 <p>作業端末（または CI ランナー）へ <a href="https://rclone.org/"><code>rclone</code></a> をインストールします。</p>
 <pre><code class="language-bash"><span class="c1"># macOS (Homebrew):</span>
 brew<span class="w"> </span>install<span class="w"> </span>rclone
@@ -833,61 +860,106 @@ curl<span class="w"> </span>https://rclone.org/install.sh<span class="w"> </span
 
 <span class="c1"># Windows (winget):</span>
 winget<span class="w"> </span>install<span class="w"> </span>Rclone.Rclone
+<span class="c1"># バージョン確認（-M --metadata-set Content-Type 対応のため rclone v1.64 以上を推奨）:</span>
+rclone<span class="w"> </span>version
 </code></pre>
-<p>次に <code>rclone config</code> を実行し、Google Drive 用のリモート（例: <code>gdrive</code>）を作成します。</p>
+<h3>2.2. Google Cloud で専用の OAuth クライアント ID を作成する（強く推奨）</h3>
+<blockquote>
+<p><strong>重要 — 独自の無料 OAuth クライアント ID の作成を推奨:</strong>
+<code>rclone</code> 組み込みの共有 <code>client_id</code> は 2026 年中に廃止予定であり、現在は利用集中により <code>403 rateLimitExceeded</code>（クォータ超過）エラーが高確率で発生します。自分の Google Cloud プロジェクトで無料の OAuth クライアントを作成して設定することを強く推奨します（※課金設定・クレジットカード登録は不要です）。</p>
+</blockquote>
 <ol>
-<li><strong>新規リモート作成</strong>: <code>n</code> を選択し、リモート名に <code>gdrive</code>、Storage に <code>drive</code>（Google Drive）を選択します。</li>
-<li><strong>独自 OAuth 認証情報の設定（継続運用で強く推奨）</strong>: <code>client_id</code> / <code>client_secret</code> は空欄のままでも試せますが、rclone 共有の既定クライアントはレート制限に掛かりやすいため、継続運用やチーム共有では自身の Google Cloud プロジェクトで Google Drive API を有効化して取得した OAuth <code>client_id</code> / <code>client_secret</code> の設定を推奨します。</li>
-<li><strong>スコープ設定</strong>: 既存の共有フォルダへ書き込むため、<code>1</code>（<code>scope = drive</code>）を選択します。</li>
-<li><strong>認証の完了</strong>:
+<li><a href="https://console.cloud.google.com/">Google Cloud Console</a> でプロジェクトを作成（または既存の個人用・社内プロジェクトを選択）します。</li>
+<li>左メニュー <strong>「API とサービス」→「ライブラリ」</strong> から <strong>Google Drive API</strong> を検索し、<strong>「有効にする」</strong> をクリックします。</li>
+<li>左メニュー <strong>「Google Auth Platform」（または「OAuth 同意画面」）</strong> で初期設定を行います：
 <ul>
-<li>ブラウザが開けるローカル環境では <code>auto config = y</code> を選択し、ブラウザで認証します。</li>
-<li>SSH 先や devcontainer などのヘッドレス環境では <code>auto config = n</code> を選び、ブラウザのある手元端末で <code>rclone authorize &quot;drive&quot;</code> を実行して出力されたトークン JSON を貼り付けます。</li>
+<li><strong>対象（User Type）</strong>: <strong>外部</strong> を選択し、アプリ名（例: <code>rclone-sync</code>）と連絡先メールアドレスを入力して <strong>「作成」</strong> を完了します。</li>
+<li>作成完了後、左メニュー <strong>「対象（Audience）」</strong>（または OAuth 同意画面の下部）を開き、<strong>「テストユーザー」→「+ ADD USERS」</strong> から同期作業で使用する自身の Google アカウントのメールアドレスを追加します（※これを行わないと認証時に <code>403 Access Blocked</code> になります）。</li>
 </ul>
 </li>
-<li><strong>公開先フォルダ種別ごとの設定（マイドライブ / 共有アイテム / 共有ドライブ）</strong>: 公開先 Google Drive フォルダの URL（<code>https://drive.google.com/drive/folders/&lt;FOLDER_ID&gt;</code>）から <code>&lt;FOLDER_ID&gt;</code> を取得し、配置場所に応じて以下のように設定します。</li>
+<li>左メニュー <strong>「クライアント」（または「認証情報」）→「クライアントを作成」</strong> を開きます：
+<ul>
+<li>アプリケーションの種類: <strong>デスクトップ アプリ</strong></li>
+<li>作成後に表示される <strong>クライアント ID</strong> と <strong>クライアント シークレット</strong> を控えます。</li>
+</ul>
+</li>
 </ol>
+<h3>2.3. Google Drive の公開用フォルダと <code>rclone config</code> の設定</h3>
+<ol>
+<li>Google Drive 上に共有用の親フォルダ（例: <code>rclone-root</code>）を作成し、URL 末尾のフォルダ ID（<code>https://drive.google.com/drive/folders/&lt;FOLDER_ID&gt;</code>）を控えます。</li>
+<li>ターミナルで <code>rclone config</code> を実行し、対話形式でリモート（例: <code>gdrive</code>）を作成します：</li>
+</ol>
+<pre><code class="language-bash">rclone<span class="w"> </span>config
+</code></pre>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">Google Drive 上の配置先</th>
-<th style="text-align:left"><code>rclone config</code>（<code>team_drive</code>）</th>
-<th style="text-align:left">CLI フラグ・挙動</th>
+<th style="text-align:left">プロンプト</th>
+<th style="text-align:left">入力値・ポイント</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>マイドライブ配下のフォルダ</strong></td>
-<td style="text-align:left"><code>team_drive</code> は <strong>空</strong>（Shared Drive 質問は <code>n</code>）</td>
-<td style="text-align:left"><code>--drive-root-folder-id=&quot;&lt;FOLDER_ID&gt;&quot;</code> を指定。</td>
+<td style="text-align:left"><code>n/s/q&gt;</code></td>
+<td style="text-align:left"><code>n</code>（New remote）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>共有アイテム（他者所有の共有フォルダ）</strong></td>
-<td style="text-align:left"><code>team_drive</code> は <strong>空</strong></td>
-<td style="text-align:left"><code>--drive-root-folder-id=&quot;&lt;FOLDER_ID&gt;&quot;</code> を指定（対象フォルダに対する <strong>編集者</strong> 権限が必要）。</td>
+<td style="text-align:left"><code>name&gt;</code></td>
+<td style="text-align:left"><code>gdrive</code>（任意の名前）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Google Workspace 共有ドライブ直下</strong></td>
-<td style="text-align:left"><em>&quot;Configure this as a Shared Drive?&quot;</em> で <code>y</code> を選び対象ドライブを指定（<code>team_drive = &lt;DRIVE_ID&gt;</code>）</td>
-<td style="text-align:left"><code>--drive-root-folder-id</code> は省略可（リモート直下が共有ドライブになる）、または <code>--drive-team-drive=&quot;&lt;DRIVE_ID&gt;&quot;</code> を使用。</td>
+<td style="text-align:left"><code>Storage&gt;</code></td>
+<td style="text-align:left"><code>drive</code>（Google Drive）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>共有ドライブ内のサブフォルダ</strong></td>
-<td style="text-align:left"><code>--drive-root-folder-id</code> 指定時は <code>team_drive</code> を <strong>空</strong> にする</td>
-<td style="text-align:left"><code>--drive-root-folder-id=&quot;&lt;SUBFOLDER_ID&gt;&quot;</code> を指定（<code>rclone</code> では非空の <code>team_drive</code> と <code>root_folder_id</code> の併用で <code>404</code> や権限不整合になる場合があるため、下の <code>rclone lsf</code> で必ず疎通確認してください）。</td>
+<td style="text-align:left"><code>client_id&gt;</code></td>
+<td style="text-align:left">手順 2.2 で作成した <strong>クライアント ID</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>client_secret&gt;</code></td>
+<td style="text-align:left">手順 2.2 で作成した <strong>クライアント シークレット</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>scope&gt;</code></td>
+<td style="text-align:left"><code>1</code>（Full access all files — 既存共有フォルダへの書き込みに必要）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>service_account_file&gt;</code></td>
+<td style="text-align:left"><code>&lt;Enter&gt;</code>（空欄）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Edit advanced config?</code></td>
+<td style="text-align:left"><code>n</code>（後述の <code>sync_gdrive.sh</code> / <code>.env</code> でプロジェクトごとに <code>--drive-root-folder-id=&quot;&lt;FOLDER_ID&gt;&quot;</code> を渡す運用を推奨。これにより 1 つの <code>gdrive</code> リモートを複数案件で使い回せます。単一フォルダ専用に固定したい場合のみ <code>y</code> で <code>root_folder_id&gt;</code> を設定）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Use web browser to automatically authenticate...</code></td>
+<td style="text-align:left"><code>y</code>（ブラウザが開いたら Google アカウントでログインして許可。「このアプリは確認されていません」が出た場合は「詳細」→「移動」で許可）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Configure this as a Shared Drive (Team Drive)?</code></td>
+<td style="text-align:left"><code>n</code>（※Google Workspace 共有ドライブ直下をリモートルートにする場合のみ <code>y</code>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Keep this &quot;gdrive&quot; remote?</code></td>
+<td style="text-align:left"><code>y</code> → <code>q</code> で終了</td>
 </tr>
 </tbody>
 </table>
+<ol start="3">
+<li>接続確認を行います：</li>
+</ol>
+<pre><code class="language-bash"><span class="c1"># 接続確認:</span>
+rclone<span class="w"> </span>lsd<span class="w"> </span>gdrive:<span class="w"> </span>-v<span class="w"> </span>--retries<span class="w"> </span><span class="m">1</span><span class="w"> </span>--low-level-retries<span class="w"> </span><span class="m">1</span>
+
+<span class="c1"># 公開先 Google Drive フォルダ内のファイル一覧を取得（終了コード 0 になれば OK）:</span>
+rclone<span class="w"> </span>lsf<span class="w"> </span>gdrive:<span class="w"> </span>--drive-root-folder-id<span class="o">=</span><span class="s2">"&lt;FOLDER_ID&gt;"</span>
+</code></pre>
 <p><strong>パス指定（<code>gdrive:Client/Notebooks</code>）ではなく <code>--drive-root-folder-id=&quot;&lt;FOLDER_ID&gt;&quot;</code> を使う理由</strong>:</p>
 <ul>
 <li><strong>フォルダ名変更に強い</strong>: Google Drive 側でフォルダ名を変更・移動しても同期が壊れません。</li>
 <li><strong>親フォルダへの誤書き込み防止</strong>: 書き込みスコープを対象 <code>&lt;FOLDER_ID&gt;</code> 配下に厳密に閉じ込められます。</li>
-<li><strong>配置場所を問わず統一運用可能</strong>: マイドライブ配下・共有フォルダ・共有ドライブ配下のいずれでも同じインターフェースで扱えます。</li>
+<li><strong>配置場所を問わず統一運用可能</strong>: マイドライブ配下・共有アイテム・共有ドライブ配下のいずれでも同じインターフェースで扱えます。</li>
 </ul>
-<p>スクリプト組み込み前に接続確認を行います。</p>
-<pre><code class="language-bash"><span class="c1"># 公開先 Google Drive フォルダ内の既存ファイル一覧を取得（終了コード 0 になれば OK）:</span>
-rclone<span class="w"> </span>lsf<span class="w"> </span>gdrive:<span class="w"> </span>--drive-root-folder-id<span class="o">=</span><span class="s2">"&lt;FOLDER_ID&gt;"</span>
-</code></pre>
 <blockquote>
 <p><strong>補足 — Google Drive 上の同名ファイル重複への対処:</strong> Google Drive は同一フォルダ内に同名ファイルを複数置ける仕様です。過去に手動アップロードした <code>.ipynb</code> が重複している場合は、自動同期前に <code>rclone dedupe gdrive: --drive-root-folder-id=&quot;&lt;FOLDER_ID&gt;&quot; --dry-run</code> で重複がないか確認しておくと安全です。</p>
 </blockquote>
@@ -974,6 +1046,12 @@ rclone.conf
 </code></pre>
 <hr />
 <h2>4. Step 3: <code>sync_gdrive.sh</code> と <code>build.sh</code> の自動連携</h2>
+<blockquote>
+<p><strong>注意 — macOS / Linux からの必須設定（<code>-M --metadata-set Content-Type=application/vnd.google.colaboratory</code>）:</strong>
+macOS や Linux からオプションなしで <code>rclone copy</code> / <code>rclone sync</code> を行うと、<code>.ipynb</code> が <code>application/octet-stream</code> または <code>application/json</code> としてアップロードされ、Google Drive の「アプリで開く」候補や Google Colab の「Google ドライブ」ファイル選択ダイアログに表示されません（<code>No results</code> になります）。
+必ず <strong><code>-M --metadata-set Content-Type=application/vnd.google.colaboratory</code></strong>（<code>rclone &gt;= 1.64</code> 推奨）を指定して Google Colab 形式の MIME タイプを明示してください。
+<em>(※ すでに通常アップロード済みのファイルへ MIME タイプを上書き反映したい場合は <code>--ignore-times</code> を付けて再実行してください。)</em></p>
+</blockquote>
 <p>フォルダ ID をリポジトリへハードコードせず環境変数（または Git 管理外の <code>.env</code>）から読み込む <code>jupyter_src/sync_gdrive.sh</code> を作成します。</p>
 <pre><code class="language-bash"><span class="ch">#!/usr/bin/env bash</span>
 <span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
@@ -1021,6 +1099,7 @@ rclone<span class="w"> </span><span class="s2">"</span><span class="nv">$GDRIVE_
 <span class="w">    </span><span class="s2">"</span><span class="si">${</span><span class="nv">RCLONE_REMOTE</span><span class="si">}</span><span class="s2">:"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--drive-root-folder-id<span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GDRIVE_FOLDER_ID</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--include<span class="w"> </span><span class="s2">"*.ipynb"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-M<span class="w"> </span>--metadata-set<span class="w"> </span>Content-Type<span class="o">=</span>application/vnd.google.colaboratory<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--stats-one-line<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-v<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
@@ -1081,10 +1160,18 @@ rclone<span class="w"> </span><span class="s2">"</span><span class="nv">$GDRIVE_
 <p><em>（執筆中にローカルのブラウザで HTML プレビューを確認したい場合は、いつでも <code>./jupyter_src/build_html.sh</code> と <code>./jupyter_src/serve.sh</code> を実行できます。出力先は <code>jupyter_html/</code> に分離されるため、Drive 同期用の <code>jupyter_jupyter/</code> には影響しません。）</em></p>
 <hr />
 <h2>5. Step 4: 利用者（顧客・チームメンバー）側の Google Colab 実行フロー</h2>
-<p>Google Drive へ同期されたノートブックは、利用者側に Git や Python 環境・Drawlib のセットアップを一切求めず、ブラウザだけで完結して実行できます。</p>
+<p>Google Drive へ同期されたノートブックは、利用者側に Git やローカル Python 環境・Drawlib のセットアップを一切求めず、ブラウザだけで完結して実行できます。</p>
+<blockquote>
+<p><strong>重要（利用者の必須前提）— Google Drive に Google Colaboratory アプリが未インストールだと Colab を使えません:</strong>
+<strong>利用者側の Google Drive に Google Colaboratory アプリがインストール（接続）されていない場合、共有フォルダ内の <code>.ipynb</code> を Colab で開いて実行することができません</strong>（ダブルクリックしても JSON の生テキストプレビューが表示されるだけになります）。</p>
+<ul>
+<li><strong>Google アカウントごとに初回 1 回のみ必要なブラウザ操作</strong>: Google Drive 上で任意の <code>.ipynb</code> を右クリック（または左上の <strong>「+ 新規」→「その他」</strong>）→ <strong>「アプリで開く」→「+ アプリを追加（その他のアプリを接続）」</strong> を開き、Google Workspace Marketplace で <strong><code>Colaboratory</code></strong> を検索してインストールしてください。</li>
+<li><strong>法人・学校の Google Workspace アカウントの場合</strong>: 管理者が Marketplace アプリや Colab の利用を制限しているとインストールできないため、Google Workspace 管理者による許可（または利用可能な Google アカウントでの閲覧）が必要です。</li>
+</ul>
+</blockquote>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/09_doc_builder_and_cli/jupyter_google_drive/jupyter_gdrive_colab_user_flow.png" alt="jupyter_google_drive_2" />
-  <figcaption class="drawlib-caption">利用者側の Google Drive 起動から Colab シークレット設定・セル実行までのステップと権限・SSOT ガイドライン</figcaption>
+  <figcaption class="drawlib-caption">利用者側の Google Drive での Colab アプリ接続（初回）からシークレット設定・セル実行までのステップと権限・SSOT ガイドライン</figcaption>
 </figure>
 <details class="drawlib-code-details">
 <summary>Source Code</summary>
@@ -1107,7 +1194,7 @@ rclone<span class="w"> </span><span class="s2">"</span><span class="nv">$GDRIVE_
 
 <span class="n">steps</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">(</span><span class="mf">18.5</span><span class="p">,</span> <span class="s2">"1. Shared Folder"</span><span class="p">,</span> <span class="s2">"Google Drive</span><span class="se">\n</span><span class="s2">Clean .ipynb list</span><span class="se">\n</span><span class="s2">Viewer role"</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="p">,</span> <span class="s2">"drive"</span><span class="p">),</span>
-    <span class="p">(</span><span class="mf">49.0</span><span class="p">,</span> <span class="s2">"2. Open in Colab"</span><span class="p">,</span> <span class="s2">"Open with -&gt;</span><span class="se">\n</span><span class="s2">Colaboratory</span><span class="se">\n</span><span class="s2">(Zero install)"</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryNeutral</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="p">,</span> <span class="s2">"colab"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">49.0</span><span class="p">,</span> <span class="s2">"2. Open in Colab"</span><span class="p">,</span> <span class="s2">"Install Colab app</span><span class="se">\n</span><span class="s2">in Drive (1st time)</span><span class="se">\n</span><span class="s2">-&gt; Open with Colab"</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryNeutral</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="p">,</span> <span class="s2">"colab"</span><span class="p">),</span>
     <span class="p">(</span><span class="mf">79.5</span><span class="p">,</span> <span class="s2">"3. Colab Secrets"</span><span class="p">,</span> <span class="s2">"Left Key Icon</span><span class="se">\n</span><span class="s2">Add credentials +</span><span class="se">\n</span><span class="s2">Toggle Access ON"</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="p">,</span> <span class="s2">"key"</span><span class="p">),</span>
     <span class="p">(</span><span class="mf">110.0</span><span class="p">,</span> <span class="s2">"4. Run Cells"</span><span class="p">,</span> <span class="s2">"Shift+Enter top</span><span class="se">\n</span><span class="s2">to bottom • Base64</span><span class="se">\n</span><span class="s2">diagrams inline"</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryFlat</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">WhiteBold</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">White</span><span class="p">,</span> <span class="s2">"play"</span><span class="p">),</span>
 <span class="p">]</span>
@@ -1152,16 +1239,12 @@ rclone<span class="w"> </span><span class="s2">"</span><span class="nv">$GDRIVE_
 </details>
 <p>配布先の利用者には、以下の 5 ステップを案内します。</p>
 <ol>
-<li><strong>Google Drive の共有フォルダを開く</strong>: <code>.ipynb</code> ファイルのみが連番（<code>01_...</code>、<code>02_...</code>）で並んだクリーンなフォルダが表示されます。</li>
-<li><strong>Google Colaboratory で開く</strong>: 対象の <code>.ipynb</code> をダブルクリック、または右クリック → <strong>「アプリで開く」→「Google Colaboratory」</strong> を選択します。
-<ul>
-<li><em>初回未連携の場合</em>: メニューに Colaboratory が表示されないときは <strong>「アプリを追加」</strong> を開き、Google Workspace Marketplace で <code>Colaboratory</code> を検索してインストールします。</li>
-</ul>
-</li>
+<li><strong>Google Drive に Google Colaboratory アプリをインストール（初回のみ必須）</strong>: 利用者の Google Drive に Colaboratory が接続されていないと Colab を起動できません。未導入の場合は、Google Drive で任意の <code>.ipynb</code> を右クリック（または <strong>「+ 新規」→「その他」</strong>）→ <strong>「アプリで開く」→「+ アプリを追加（その他のアプリを接続）」</strong> から <strong><code>Colaboratory</code></strong> を検索してインストールします。</li>
+<li><strong>Google Drive の共有フォルダを開き Google Colaboratory で起動</strong>: <code>.ipynb</code> ファイルが <strong>Colab アイコン</strong>（橙黄色のインフィニティマーク）で連番（<code>01_...</code>、<code>02_...</code>）通り並んでいることを確認し、対象の <code>.ipynb</code> をダブルクリック、または右クリック → <strong>「アプリで開く」→「Google Colaboratory」</strong> を選択します。</li>
 <li><strong>閲覧者（Viewer）権限で一時実行、またはマイドライブへコピー保存</strong>:
 <ul>
-<li>共有フォルダの権限は原則 <strong>「閲覧者（Viewer）」</strong> を推奨します（機密保持のため「リンクを知っている全員」ではなく対象アカウントまたは Google グループを指定してください）。閲覧者でも Colab 上でそのまま一時実行でき、共有元の原本を誤って壊される心配がありません。</li>
-<li>実行結果を残したりパラメータを改造して保存したい場合は、メニューの <strong>「ファイル」→「ドライブにコピーを保存」</strong> を使用します。</li>
+<li>機密案件・顧客配布では、共有フォルダの権限は原則 <strong>対象アカウントまたは Google グループを指定した「閲覧者（Viewer）」</strong> を推奨します（「リンクを知っている全員（閲覧者）」は公開サンプル用途に限定してください）。閲覧者権限でも Colab 上でそのまま対話的にセルを実行でき、原本が不用意に上書きされる心配がありません。</li>
+<li>実行結果を残したり独自にコードを編集したい場合は、Colab メニューの <strong>「ファイル」→「ドライブにコピーを保存」</strong> を使用します。</li>
 <li><em>編集者（Editor）向けの注意</em>: 編集の正本（Single Source of Truth）はあくまで Git 管理下の Markdown ソース（<code>jupyter_src/</code>）です。Colab 上で共有フォルダ内の <code>.ipynb</code> を直接編集しても、次回の <code>rclone copy</code> で上書きされる点に注意してください。</li>
 </ul>
 </li>
@@ -1187,6 +1270,9 @@ rclone<span class="w"> </span><span class="s2">"</span><span class="nv">$GDRIVE_
 <span class="w">    </span><span class="nt">branches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">main</span><span class="p p-Indicator">]</span>
 <span class="w">    </span><span class="nt">paths</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"jupyter_src/**"</span>
+
+<span class="nt">permissions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">contents</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">read</span>
 
 <span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">publish-notebooks</span><span class="p">:</span>
@@ -1218,11 +1304,13 @@ rclone<span class="w"> </span><span class="s2">"</span><span class="nv">$GDRIVE_
 <span class="w">          </span><span class="no">rclone copy jupyter_jupyter/ja gdrive: \</span>
 <span class="w">            </span><span class="no">--drive-root-folder-id="${GDRIVE_FOLDER_ID}" \</span>
 <span class="w">            </span><span class="no">--include "*.ipynb" \</span>
+<span class="w">            </span><span class="no">-M --metadata-set Content-Type=application/vnd.google.colaboratory \</span>
 <span class="w">            </span><span class="no">-v</span>
 </code></pre>
 <blockquote>
-<p><strong>エンタープライズ環境向けのセキュリティ &amp; キャッシュ補足:</strong></p>
+<p><strong>エンタープライズ環境向けのセキュリティ・クォータ・キャッシュ補足:</strong></p>
 <ul>
+<li><strong>個人のマイドライブに対するサービスアカウントの容量クォータ制限</strong>: サービスアカウント自身には個人の Google Drive ストレージ容量が割り当てられないため、個人のマイドライブ配下へ新規ファイルを書き込むと <code>storageQuotaExceeded</code> エラーになることがあります。サービスアカウント運用には <strong>Google Workspace 共有ドライブ（Shared Drive）</strong>（<code>RCLONE_CONFIG_GDRIVE_TEAM_DRIVE</code> 指定）を利用するか、個人ドライブ向けには OAuth ユーザー認証 / Workload Identity Federation を使用してください。</li>
 <li><strong>サービスアカウントキー作成が禁止されている組織</strong>: Google Cloud 組織ポリシーで <code>iam.disableServiceAccountKeyCreation</code> が有効な場合は、静的 JSON キーを GitHub Secrets に置く代わりに <strong>Workload Identity Federation</strong>（<code>google-github-actions/auth</code>）で短命な OAuth アクセストークンを発行して連携する構成を検討してください。</li>
 <li><strong>CI ビルドの高速化</strong>: Drawlib の 2 層キャッシュ（<code>.drawlib/</code> および <code>~/.cache/drawlib/</code>）を <code>actions/cache@v4</code> で永続化する手順は、<a href="./caching_and_cicd.html">キャッシュ機構と CI/CD</a> を参照してください。</li>
 </ul>

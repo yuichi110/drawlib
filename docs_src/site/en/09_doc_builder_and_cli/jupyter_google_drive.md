@@ -2,7 +2,7 @@
 
 When you cannot publish notebooks to a public GitHub repository—such as client engagements, confidential deliverables, or internal team workshops—combine Drawlib's **`.ipynb`-only build (`drawlib build jupyter`)** with **`rclone`** to publish self-contained notebooks straight to a shared **Google Drive** folder that recipients open and run directly in **Google Colab**.
 
-```drawlib code=fold align=center file=jupyter_gdrive_colab_pipeline.png caption="End-to-End Private Notebook Publishing Pipeline: Markdown Source -> .ipynb-Only Build -> rclone copy -> Google Drive Shared Folder -> Google Colab"
+```drawlib code=fold align=center file=jupyter_gdrive_colab_pipeline.png caption="End-to-End Private Notebook Publishing Pipeline: Git Source -> drawlib build -> rclone copy (Colab MIME Type) -> Google Drive -> Google Colab"
 from drawlib.canvas import save, setup
 from drawlib.icons import ai, code as code_icons, phosphor, workspace
 from drawlib.lines import line
@@ -10,71 +10,82 @@ from drawlib.shapes import circle, rectangle
 from drawlib.styles import Styles
 from drawlib.text import text
 
-setup(width=128, height=58)
+setup(width=148, height=62)
 
 # Outer workflow container
-rectangle((64, 32.5), width=122, height=45, style=Styles.MutedDashed.patch(shape_r=2.0))
+rectangle((74, 35.5), width=142, height=45, style=Styles.MutedDashed.patch(shape_r=2.0))
 text(
-    (64, 51.0),
-    "Private Illustrated Notebook Publishing: Git Markdown -> .ipynb Only -> Google Drive -> Colab",
-    style=Styles.DarkBold.patch(text_size=10.6),
+    (74, 54.0),
+    "Illustrated Notebook as Code: Git Markdown -> Drawlib -> rclone -> Google Drive -> Colab",
+    style=Styles.DarkBold.patch(text_size=10.8),
 )
 
-# Stage 1: Markdown Source
-rectangle((18.5, 30.0), width=26, height=34, style=Styles.Neutral.patch(shape_r=1.8))
-phosphor.file_code((18.5, 41.2), width=4.8, style=Styles.PrimaryBold)
-text((18.5, 34.4), "1. Markdown Src", style=Styles.DarkBold.patch(text_size=10.2))
+# Stage 1: Git Source
+rectangle((18.8, 33.0), width=22.8, height=34.0, style=Styles.Neutral.patch(shape_r=1.8))
+phosphor.git_branch((18.8, 43.2), width=4.8, style=Styles.PrimaryBold)
+text((18.8, 36.0), "1. Git Source", style=Styles.DarkBold.patch(text_size=10.4))
 text(
-    (18.5, 22.8),
-    "jupyter_src/<lang>/\n• Prose + drawlib\n• Executable python\n• Git SSOT",
+    (18.8, 24.4),
+    "jupyter_src/<lang>/\n• Pure Markdown\n• drawlib code\n• Git SSOT",
     style=Styles.Dark.patch(text_size=9.5),
 )
 
-line((31.5, 30.0), (36.0, 30.0), arrow_head="->", style=Styles.DarkBold)
+line((30.4, 33.0), (34.8, 33.0), arrow_head="->", style=Styles.DarkBold)
 
 # Stage 2: drawlib build jupyter (.ipynb only — Focal Hero)
-rectangle((49.0, 30.0), width=26, height=34, style=Styles.PrimaryFlat.patch(shape_r=1.8))
-circle((49.0, 41.2), radius=3.5, style=Styles.White.patch(shape_line_width=0))
-ai.jupyter((49.0, 41.2), width=4.6, style=Styles.Neutral)
-text((49.0, 34.0), "2. build jupyter", style=Styles.WhiteBold.patch(text_size=10.2))
+rectangle((46.4, 33.0), width=22.8, height=34.0, style=Styles.PrimaryFlat.patch(shape_r=1.8))
+circle((46.4, 43.2), radius=3.5, style=Styles.White.patch(shape_line_width=0))
+ai.jupyter((46.4, 43.2), width=4.6, style=Styles.Neutral)
+text((46.4, 36.0), "2. drawlib build", style=Styles.WhiteBold.patch(text_size=10.4))
 text(
-    (49.0, 22.8),
-    "jupyter_jupyter/\n• .ipynb ONLY\n• Base64 diagrams\n• Zero HTML/CSS",
+    (46.4, 24.4),
+    "build jupyter\n• Base64 diagrams\n• Clean .ipynb\n• Zero local HTML",
     style=Styles.White.patch(text_size=9.5),
 )
 
-line((62.0, 30.0), (66.5, 30.0), arrow_head="->", style=Styles.DarkBold)
+line((58.0, 33.0), (62.4, 33.0), arrow_head="->", style=Styles.DarkBold)
 
 # Stage 3: rclone copy
-rectangle((79.5, 30.0), width=26, height=34, style=Styles.PrimaryNeutral.patch(shape_r=1.8))
-phosphor.arrows_clockwise((79.5, 41.2), width=4.8, style=Styles.PrimaryBold)
-text((79.5, 34.0), "3. rclone copy", style=Styles.DarkBold.patch(text_size=10.2))
+rectangle((74.0, 33.0), width=22.8, height=34.0, style=Styles.PrimaryNeutral.patch(shape_r=1.8))
+phosphor.arrows_clockwise((74.0, 43.2), width=4.8, style=Styles.PrimaryBold)
+text((74.0, 36.0), "3. rclone copy", style=Styles.DarkBold.patch(text_size=10.4))
 text(
-    (79.5, 22.8),
-    "Root Folder ID\n• --include *.ipynb\n• Keeps File IDs\n• Non-destructive",
+    (74.0, 24.4),
+    "-M metadata-set\n• Colab MIME type\n• Preserves IDs\n• Non-destructive",
     style=Styles.Dark.patch(text_size=9.5),
 )
 
-line((92.5, 30.0), (97.0, 30.0), arrow_head="->", style=Styles.DarkBold)
+line((85.6, 33.0), (90.0, 33.0), arrow_head="->", style=Styles.DarkBold)
 
-# Stage 4: Google Drive -> Google Colab
-rectangle((110.0, 30.0), width=26, height=34, style=Styles.SecondaryNeutral.patch(shape_r=1.8))
-workspace.google_drive((105.2, 41.2), width=4.6, style=Styles.Neutral)
-code_icons.colab((114.8, 41.2), width=4.6, style=Styles.Neutral)
-text((110.0, 34.4), "4. Drive & Colab", style=Styles.DarkBold.patch(text_size=10.2))
+# Stage 4: Google Drive
+rectangle((101.6, 33.0), width=22.8, height=34.0, style=Styles.SecondaryNeutral.patch(shape_r=1.8))
+workspace.google_drive((101.6, 43.2), width=4.8, style=Styles.Neutral)
+text((101.6, 36.0), "4. Google Drive", style=Styles.DarkBold.patch(text_size=10.4))
 text(
-    (110.0, 22.8),
-    "Shared Folder\n• Viewer access\n• Zero local setup\n• Copy to Drive",
+    (101.6, 24.4),
+    "Shared Folder\n• Viewer role\n• Clean .ipynb\n• Always updated",
+    style=Styles.Dark.patch(text_size=9.5),
+)
+
+line((113.2, 33.0), (117.6, 33.0), arrow_head="->", style=Styles.DarkBold)
+
+# Stage 5: Google Colab
+rectangle((129.2, 33.0), width=22.8, height=34.0, style=Styles.Neutral.patch(shape_r=1.8))
+code_icons.colab((129.2, 43.2), width=4.8, style=Styles.Neutral)
+text((129.2, 36.0), "5. Colab", style=Styles.DarkBold.patch(text_size=10.4))
+text(
+    (129.2, 24.4),
+    "Run in Cloud\n• Colab Drive app\n• No local Python\n• Interactive",
     style=Styles.Dark.patch(text_size=9.5),
 )
 
 # Bottom key-guarantees ribbon
 rectangle(
-    (64, 5.2),
-    width=122,
-    height=6.4,
-    style=Styles.Neutral.patch(shape_r=1.2),
-    text="No Public GitHub Needed   •   Self-Contained Base64 .ipynb   •   Share Links Stay Valid Across Updates",
+    (74, 6.0),
+    width=142,
+    height=6.8,
+    style=Styles.Neutral.patch(shape_r=1.4),
+    text="Illustration as Code   •   Self-Contained Base64 Diagrams   •   No Local Python Setup for Recipients",
     text_style=Styles.DarkBold.patch(text_size=9.8),
 )
 
@@ -85,11 +96,11 @@ save()
 
 ## 1. Overview & Why This Workflow Works
 
-> [!NOTE] Why Google Drive Instead of OneDrive or Other Cloud Storage?
-> - **Google Drive + Google Colab**: Deeply integrated with Google Colaboratory (a free, browser-based Jupyter SaaS). Recipients can simply open the shared folder, select **Open with → Google Colaboratory**, and run code immediately in their browser with **zero local Python or tool installation**.
+> **Note — Why Google Drive Instead of OneDrive or Other Cloud Storage?**
+> - **Google Drive + Google Colab**: Deeply integrated with Google Colaboratory (a free, browser-based Jupyter SaaS). Once a recipient has the **Google Colaboratory app connected (installed) in their Google Drive** (a one-time browser step), they can open any shared `.ipynb` directly via **Open with → Google Colaboratory** and run code immediately with **zero local Python or VS Code installation**.
 > - **Microsoft OneDrive / SharePoint & Generic Cloud Storage**: Essentially serve merely as static file repositories. Recipients must either set up a local Python / VS Code environment on their PC or manually download and re-upload the `.ipynb` file to a separate execution environment.
-> 
-> Therefore, this guide focuses specifically on the **Google Drive + Google Colab** pairing to achieve a truly frictionless, zero-install interactive notebook publishing workflow.
+>
+> Therefore, this guide focuses specifically on the **Google Drive + Google Colab** pairing to achieve a browser-based interactive notebook publishing workflow without local Python setup.
 
 In enterprise consulting, customer workshops, and internal engineering onboarding, publishing `.ipynb` notebooks to a public GitHub repository is often impossible due to confidentiality or network policies. Pairing Drawlib's `jupyter` project with `rclone` and Google Drive solves this cleanly across macOS, Linux, Windows, and CI/CD pipelines—without brittle OS-dependent FUSE mounts.
 
@@ -98,8 +109,8 @@ In enterprise consulting, customer workshops, and internal engineering onboardin
 - **Zero Drawlib Runtime Dependency for Recipients**: With `drawlib_cell_mode = "markdown"` (the default), Drawlib is used strictly at authoring/build time to render architectural diagrams, while the executable Python cells recipients run in Colab can use pure Python, Pandas, PyTorch, or cloud SDKs with no `pip install drawlib` required.
 - **Stable Google Drive Share Links (`rclone copy`)**: Overwriting an existing `.ipynb` with `rclone copy` updates the file contents in place while **preserving its Google Drive File ID**, so bookmarks and shared URLs sent to clients never break when you publish updates.
 
-> [!TIP] Live Showcase Folder on Google Drive
-> Here is a real-world shared folder synced and hosted via the exact workflow documented in this guide. Open the link to test opening and running notebooks directly in Google Colaboratory:
+> **Tip — Live Showcase Folder on Google Drive:**
+> Here is a real-world shared folder synced and hosted via the exact workflow documented in this guide. Open the link to test opening and running notebooks directly in Google Colaboratory (requires Google Colaboratory to be connected in your Google Drive):
 > - **FastAPI Getting Started (Google Drive / Colab)**: [Open Google Drive Shared Folder](https://drive.google.com/drive/folders/1dPZ0bikr9EY2VXQX2OCHhL3He9jxX2kH?usp=drive_link)
 
 *(For general `jupyter` project authoring, dual code-block routing, and `setup(..., cwd=True)`, see the [Jupyter & Colab Notebook Project Guide](./project_jupyter.md).)*
@@ -121,11 +132,13 @@ curl https://rclone.org/install.sh | sudo bash
 
 # Windows (winget):
 winget install Rclone.Rclone
+# Verify installed version (rclone v1.64+ is recommended for -M --metadata-set Content-Type support):
+rclone version
 ```
 
 ### 2.2. Create Dedicated Google Cloud OAuth Credentials (Strongly Recommended)
 
-> [!IMPORTANT]
+> **Important — Create Your Own Free OAuth Client ID:**
 > `rclone`'s built-in shared `client_id` is scheduled for deprecation in 2026, and heavy global usage frequently causes `403 rateLimitExceeded` errors. We strongly recommend creating your own free OAuth desktop credentials in Google Cloud Console (no billing or credit card required).
 
 1. Open [Google Cloud Console](https://console.cloud.google.com/) and create a project (or select an existing personal or organization project).
@@ -155,7 +168,7 @@ rclone config
 | `client_secret>` | **Client Secret** created in Step 2.2 |
 | `scope>` | `1` (Full access all files — required to write into existing shared folders) |
 | `service_account_file>` | `<Enter>` (leave blank) |
-| `Edit advanced config?` | `y` (Set `root_folder_id>` to your `<FOLDER_ID>` from Step 1 to prevent accidental writes outside this folder; press `<Enter>` for the rest. Leave blank if using `--drive-root-folder-id` dynamically via scripts) |
+| `Edit advanced config?` | `n` (Recommended when passing `--drive-root-folder-id="<FOLDER_ID>"` per project via `sync_gdrive.sh` / `.env`, so one `gdrive` remote works across multiple folders. Select `y` and set `root_folder_id>` only if you want to lock this remote permanently to a single folder) |
 | `Use web browser to automatically authenticate...` | `y` (Sign in with your Google account. If prompted with *"Google hasn't verified this app"*, click **Advanced** → **Go to rclone (unsafe)** to authorize) |
 | `Configure this as a Shared Drive (Team Drive)?` | `n` (Select `y` only if targeting the root of a Google Workspace Shared Drive) |
 | `Keep this "gdrive" remote?` | `y` → `q` to quit |
@@ -272,10 +285,10 @@ rclone.conf
 
 ## 4. Step 3: Automate Sync with `sync_gdrive.sh` & `build.sh`
 
-> [!WARNING] Mandatory Setting on macOS & Linux: `-M --metadata-set Content-Type=application/vnd.google.colaboratory`
+> **Warning — Mandatory Setting on macOS & Linux (`-M --metadata-set Content-Type=application/vnd.google.colaboratory`):**
 > When syncing without options on macOS or Linux, `rclone` may upload `.ipynb` files with MIME type `application/octet-stream` or `application/json`. When this happens, Google Drive and Google Colab will not recognize them as native notebooks, causing them to be missing from "Open with" menus and Colab's file picker (`No results`).
-> Always pass **`-M --metadata-set Content-Type=application/vnd.google.colaboratory`** so files register with the official Colab MIME type.
-> *(※ If files were already uploaded with incorrect MIME types, re-run with `--ignore-times` to force-update remote metadata.)*
+> Always pass **`-M --metadata-set Content-Type=application/vnd.google.colaboratory`** (requires `rclone >= 1.64`) so files register with the official Colab MIME type.
+> *(Note: If files were already uploaded with incorrect MIME types, re-run with `--ignore-times` to force-update remote metadata.)*
 
 Create `jupyter_src/sync_gdrive.sh` using environment variables so no Google Drive folder IDs are ever hardcoded in Git:
 
@@ -393,9 +406,14 @@ echo "=== Build & Google Drive sync completed! ==="
 
 ## 5. Step 4: End-User Execution Flow in Google Colab
 
-Once synced, recipients (clients or internal team members) never touch Git, Python virtual environments, or Drawlib—they work entirely inside their browser:
+Once synced, recipients (clients or internal team members) never touch Git, local Python virtual environments, or Drawlib—they work entirely inside their browser:
 
-```drawlib code=fold align=center file=jupyter_gdrive_colab_user_flow.png caption="Recipient Execution Workflow in Google Drive & Google Colab, Permission Model, and Secrets Access"
+> **Important — Prerequisite: Recipients Must Have Google Colaboratory Installed in Google Drive:**
+> **If a recipient has not installed (connected) the Google Colaboratory app in their Google Drive, they cannot open or run the shared `.ipynb` files in Colab** (double-clicking a notebook will only show raw JSON text preview instead of launching Colab).
+> - **One-time browser setup per Google account**: In Google Drive, right-click any `.ipynb` file (or click **+ New** → **More**) → **Open with** → **+ Connect more apps**, search for **`Colaboratory`** in Google Workspace Marketplace, and click **Install**.
+> - **Corporate / Google Workspace accounts**: If your organization's Workspace administrator restricts third-party/Marketplace apps or Colab, recipients will need the administrator to allow **Google Colaboratory** in the Admin console (or open the shared folder with a permitted Google account).
+
+```drawlib code=fold align=center file=jupyter_gdrive_colab_user_flow.png caption="Recipient Execution Workflow in Google Drive & Google Colab, One-Time Colab App Setup, Permission Model, and Secrets Access"
 from drawlib.canvas import save, setup
 from drawlib.icons import code as code_icons, phosphor, workspace
 from drawlib.lines import line
@@ -415,7 +433,7 @@ text(
 
 steps = [
     (18.5, "1. Shared Folder", "Google Drive\nClean .ipynb list\nViewer role", Styles.Neutral, Styles.DarkBold, Styles.Dark, "drive"),
-    (49.0, "2. Open in Colab", "Open with ->\nColaboratory\n(Zero install)", Styles.PrimaryNeutral, Styles.DarkBold, Styles.Dark, "colab"),
+    (49.0, "2. Open in Colab", "Install Colab app\nin Drive (1st time)\n-> Open with Colab", Styles.PrimaryNeutral, Styles.DarkBold, Styles.Dark, "colab"),
     (79.5, "3. Colab Secrets", "Left Key Icon\nAdd credentials +\nToggle Access ON", Styles.Neutral, Styles.DarkBold, Styles.Dark, "key"),
     (110.0, "4. Run Cells", "Shift+Enter top\nto bottom • Base64\ndiagrams inline", Styles.PrimaryFlat, Styles.WhiteBold, Styles.White, "play"),
 ]
@@ -460,12 +478,11 @@ save()
 
 Share these five concise steps with your notebook recipients:
 
-1. **Open the Shared Google Drive Folder**: Verify that `.ipynb` files display with the **orange/yellow Colab infinity icon** and are ordered by numbering (`01_...`, `02_...`).
-2. **Launch in Google Colaboratory**: Double-click the target `.ipynb` file, or right-click -> **Open with** -> **Google Colaboratory**.
-   - *If Colaboratory is missing*: Right-click -> **Open with** -> **+ Connect more apps**, search for `Colaboratory` in Google Workspace Marketplace, and install it.
+1. **Ensure Google Colaboratory Is Installed in Google Drive (First Time Only)**: Without the Google Colaboratory app connected to the user's Google Drive, Colab cannot be launched from Drive. If you have not connected it yet, right-click any `.ipynb` file (or click **+ New** → **More**) → **Open with** → **+ Connect more apps**, search for **`Colaboratory`**, and install it.
+2. **Open the Shared Folder & Launch in Google Colaboratory**: Verify that `.ipynb` files appear with the **orange/yellow Colab infinity icon** in numbered order (`01_...`, `02_...`), then double-click the target `.ipynb` file or select right-click → **Open with** → **Google Colaboratory**.
 3. **Run Safely with Viewer Access (or Save a Personal Copy)**:
-   - Grant recipients **Viewer** access (e.g. "Anyone with the link (Viewer)" or specific accounts). Viewers can execute cells interactively in a temporary session without risking master notebook corruption.
-   - To persist execution outputs or customize code, click **File** -> **Save a copy in Drive**.
+   - For confidential client or internal folders, grant **Viewer** access to **specific Google accounts or Google Groups** (use *"Anyone with the link (Viewer)"* only for intentionally public showcases). Viewers can execute cells interactively in a temporary session without risking master notebook corruption.
+   - To persist execution outputs or customize code, click **File** → **Save a copy in Drive**.
    - *Important for Editors*: Treat the Git Markdown source (`jupyter_src/`) as the **Single Source of Truth**. Any manual edits saved directly onto a shared `.ipynb` by an Editor will be overwritten on the next `rclone copy`.
 4. **Configure Colab Secrets (When Using Cloud / API Credentials)**:
    - Open the **Key icon (Secrets)** in Google Colab's left sidebar.
@@ -487,6 +504,9 @@ on:
     branches: [main]
     paths:
       - "jupyter_src/**"
+
+permissions:
+  contents: read
 
 jobs:
   publish-notebooks:
@@ -522,6 +542,7 @@ jobs:
             -v
 ```
 
-> **Enterprise Security & Caching Tips:**
+> **Enterprise Security, Quota & Caching Tips:**
+> - **Service Account Storage Quota on Personal My Drive**: Service accounts do not have personal Google Drive storage quota; uploading new files into a personal My Drive folder with a service account can fail with `storageQuotaExceeded`. Use a **Google Workspace Shared Drive** (with `RCLONE_CONFIG_GDRIVE_TEAM_DRIVE`) or OAuth user/WIF credentials for personal Drive folders.
 > - **Organizations Blocking Service Account Keys**: If your Google Cloud organization enforces `iam.disableServiceAccountKeyCreation`, authenticate via **Workload Identity Federation** (`google-github-actions/auth`) to mint short-lived OAuth access tokens instead of storing a static JSON key in GitHub Secrets.
 > - **Speed Up CI Builds**: Persist Drawlib's 2-tier cache (`.drawlib/` and `~/.cache/drawlib/`) with `actions/cache@v4`—see [Caching Architecture & CI/CD](./caching_and_cicd.md) for the complete cache configuration.
