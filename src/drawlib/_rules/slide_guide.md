@@ -6,15 +6,25 @@ This guide defines the **narrative structure, visual hierarchy, Dual-Layer (`:::
 
 ---
 
+## 0. Pre-Authoring Alignment: Talk With the User First (Minimal by Default)
+
+Before authoring slide Markdown files (`slide_src/<lang>/*.md`), **always align with the user first** instead of generating an exhaustive, text-heavy deck in one shot:
+
+1. **Clarify Scope & Length**: Confirm target audience, presentation duration, and approximate slide count (e.g., 5-min lightning talk: ~6–8 slides; 15-min talk: ~10–14 slides).
+2. **Agree on the Outline First**: Share a concise slide-by-slide outline (title + 1-line core message per slide) and get user confirmation before writing full slides and diagrams.
+3. **Default to Less Content (`Less is More`)**: Unless the user explicitly asks for a dense handout deck, keep every slide **spacious and minimal by default**—one clear takeaway per slide, short keyword phrases, and uncluttered diagrams. It is far easier to add detail on request than to force the user to trim overcrowded slides.
+
+---
+
 ## 1. Core Principle: Dual-Layer Authoring (`::: block` vs. `::: note`)
 
 The single most common failure when creating technical presentations—especially for AI coding agents—is **"Document-on-Slide" (スライドのドキュメント化)**: cramming long paragraphs, 6–8 dense bullet points, and full technical explanations directly onto the visible slide stage (`::: block`).
 
 Drawlib enforces a strict **Dual-Layer Separation Principle**:
 1. **Layer 1 — Audience Stage (`::: block`): Visual-First & Scannable in 3 Seconds**
-   - **Diagrams Take Center Stage**: Allocate **50%–75%+** of the slide stage to rich Drawlib illustrations (`SmartArts`, `Diagrams`, `Graphs`, `Charts`, `Icons`).
-   - **Minimal Keyword Text**: Keep stage text to **1 clear slide headline** and **at most 3–4 short bullet points** per block.
-   - **1 Line per Bullet (Phrase, Not Prose)**: Write concise noun phrases, key-value pairs, or metrics (`**L7 Spoofing**: Bypasses edge firewall via valid TLS`, ~5–12 words or 20–35 CJK characters). Never write multi-sentence paragraphs inside `::: block`.
+   - **Diagrams Take Center Stage**: Allocate **50%–75%+** of the slide stage to clean, uncluttered Drawlib illustrations (`SmartArts`, `Diagrams`, `Graphs`, `Charts`, `Icons`)—prefer **3–6 nodes/elements** per diagram rather than sprawling topologies.
+   - **Minimal Keyword Text**: Keep stage text to **1 clear slide headline** and **at most 2–3 short bullet points** per block (default to 2–3; avoid 4+ bullets unless explicitly requested).
+   - **1 Line per Bullet (Phrase, Not Prose)**: Write concise noun phrases, key-value pairs, or metrics (`**L7 Spoofing**: Bypasses edge firewall via valid TLS`, ~5–10 words or 15–25 CJK characters). Never write multi-sentence paragraphs inside `::: block`.
 2. **Layer 2 — Presenter Notes (`::: note`): Complete Technical Explanation (Mandatory)**
    - **Standard on Every Content Slide**: Every content slide must include a `::: note` block containing the full technical narrative, background context, step-by-step walkthrough of the diagram, and talking points.
    - **Offload Complexity to `::: note`**: Whenever you need to explain *why* an architecture works, detailed incident timelines, edge cases, or exact formulas, write that explanation inside `::: note` instead of crowding `::: block`.

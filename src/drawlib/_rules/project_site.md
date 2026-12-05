@@ -192,6 +192,7 @@ $$\text{Rendered CSS Font Size (px)} = \text{text\_size} \times \frac{\text{Disp
 - **Distinction from Agent Chat**: While the AI assistant uses `file:///` links when conversing with the user in chat responses for clickable local IDE navigation, repository documentation files published on the web or GitHub must never contain `file:///` or machine-specific absolute paths.
 - **Automated Build Validation**: `drawlib build` automatically scans all links and images and aborts with line numbers if any forbidden `file://` or absolute filesystem path is detected.
 - **Math Equations (KaTeX)**: Inline (`$...$`) and display (`$$...$$`, ```` ```math ````) LaTeX equations are automatically rendered offline via bundled KaTeX on HTML pages containing math.
+- **CJK / Japanese Emphasis (`**...**`)**: Never place `**` directly between a word character and full-width punctuation/brackets (e.g., `から**「重要」**に`); CommonMark rejects the delimiter and leaves literal `**`. Add spaces outside (`から **「重要」** に`) or put `**` inside (`から「**重要**」に`).
 
 ---
 

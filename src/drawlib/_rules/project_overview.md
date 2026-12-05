@@ -280,3 +280,6 @@ Query the specific project or module manual matching your target deliverable:
 - **`uv run drawlib rules show review-guide`**: 3-Stage Autonomous Multimodal Review & Self-Correction Loop.
 - **Component Overviews**: `uv run drawlib rules show lib-shapes-overview`, `lib-icons-overview`, `lib-smartarts-overview`, `lib-charts-overview`, `lib-diagrams-overview`, `lib-graph-overview`.
 
+> [!WARNING]
+> **CJK / Japanese Markdown Emphasis Delimiter Rule (`**...**`)**: Under CommonMark (`markdown-it-py`), placing `**` immediately between a word character and full-width punctuation/quotes (e.g., `から**「重要」**に`) prevents `**` from acting as a valid emphasis delimiter, leaving raw `**` characters in the rendered output and corrupting subsequent bold spans. Always either add spaces outside the delimiters (`から **「重要」** に`) or place `**` inside the quotes (`から「**重要**」に`).
+

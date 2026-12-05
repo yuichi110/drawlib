@@ -4,6 +4,13 @@ A **`slide` project** (`drawlib init project slide`) compiles Markdown slide fil
 
 *(For slide storytelling, the Dual-Layer (`::: block` vs. `::: note`) authoring standard, mandatory Cover/Agenda/Section Divider slides, and visual best practices, **always read `uv run drawlib rules show slide-guide`**. For general project scaffolding, see `uv run drawlib rules show project-overview`. For the Python runtime API in `drawlib.slide`, run `uv run drawlib rules show lib-slide`.)*
 
+> [!IMPORTANT]
+> **Discuss & Align Before Authoring Slides (Minimal by Default)**:
+> Never jump straight into generating dozens of dense slide files unprompted. Before creating slide Markdown files (`slide_src/<lang>/*.md`), **first talk with the user** to align on:
+> 1. **Audience, Duration & Target Slide Count** (e.g., 5-min lightning talk: ~6–8 slides, 15-min tech talk: ~10–14 slides).
+> 2. **Slide-by-Slide Outline**: Propose slide titles and 1-sentence takeaways and confirm before writing full content.
+> 3. **Minimal Default Density (`Less is More`)**: Default to **low visual density**—**1 core message per slide**, **at most 2–3 short 1-line bullets** on stage (or diagram + 1 key takeaway), and **3–6 nodes per diagram**. Offload all deep explanations and edge cases into `::: note`.
+
 ---
 
 ## 1. Dual Coordinate Systems: 1920×1080 Stage vs. Drawlib Canvas
