@@ -61,35 +61,26 @@
     
     <link rel="stylesheet" href="style.css">
     
+    <link rel="stylesheet" href="../_assets/katex/katex.min.css">
+    <script defer src="../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Official API &amp; CLI Specification (<code>type = "catalog"</code>) built with Drawlib
-            </span>
-            <span class="demo-banner-links">
-                <a href="../../index.html">User Guide</a>
-                <span class="demo-banner-sep">·</span>
-                <strong>API Reference</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/en/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/en/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar" id="catalog-sidebar">
@@ -117,7 +108,7 @@
                 
                 <a href="index.html" class="sidebar-version-badge">
                     <span class="sidebar-version-dot"></span>
-                    <span>API Reference · v0.3.15</span>
+                    <span>API Reference · v0.3.16</span>
                 </a>
                 
                 
@@ -682,7 +673,7 @@
                             <svg class="catalog-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             <a href="03_lines_and_text.html" class="catalog-nav-cat-link">drawlib.lines &amp; drawlib.text</a>
                             
-                            <span class="catalog-nav-count">10</span>
+                            <span class="catalog-nav-count">11</span>
                             
                         </summary>
                         
@@ -775,6 +766,15 @@
                                     <span class="catalog-badge catalog-badge-def">def</span>
                                     
                                     <span class="catalog-nav-sym-text">text_vertical()</span>
+                                </a>
+                            </li>
+                            
+                            <li class="catalog-nav-subitem" data-sym="def text_latex()">
+                                <a href="03_lines_and_text.html#text-latex" class="catalog-nav-sublink">
+                                    
+                                    <span class="catalog-badge catalog-badge-def">def</span>
+                                    
+                                    <span class="catalog-nav-sym-text">text_latex()</span>
                                 </a>
                             </li>
                             
@@ -6334,7 +6334,7 @@
 </table>
 <hr />
 <h2 id="regularpolygon" class="catalog-symbol-heading"><span class="catalog-badge catalog-badge-def">def</span><code class="catalog-sig"><span class="catalog-sig-name">regularpolygon</span><span class="catalog-sig-params">(xy, num_vertex, radius, *, hole_ratio=None, style, ...)</span></code><a class="header-anchor" href="#regularpolygon" aria-label="Permalink to regularpolygon()">#</a></h2>
-<p>Draw an $N$-sided regular polygon (pentagon, hexagon, octagon, etc.) circumscribed by <code>radius</code> around <strong>Center <code>(cx, cy)</code></strong>.</p>
+<p>Draw an <span class="drawlib-math-inline" data-math="N">$N$</span>-sided regular polygon (pentagon, hexagon, octagon, etc.) circumscribed by <code>radius</code> around <strong>Center <code>(cx, cy)</code></strong>.</p>
 <pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">regularpolygon</span><span class="p">(</span><span class="n">xy</span><span class="p">:</span> <span class="n">Coordinate</span><span class="p">,</span> <span class="n">num_vertex</span><span class="p">:</span> <span class="n">NumVertex</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="n">PosFloat</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">hole_ratio</span><span class="p">:</span> <span class="n">Ratio</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">Style</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">,</span> <span class="n">text_style</span><span class="p">:</span> <span class="n">Style</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre>
 <table>
@@ -6611,7 +6611,7 @@
 </table>
 <hr />
 <h2 id="star" class="catalog-symbol-heading"><span class="catalog-badge catalog-badge-def">def</span><code class="catalog-sig"><span class="catalog-sig-name">star</span><span class="catalog-sig-params">(xy, num_vertex, radius_ext, radius_int, *, style, ...)</span></code><a class="header-anchor" href="#star" aria-label="Permalink to star()">#</a></h2>
-<p>Draw an $N$-pointed star shape centered at <strong>Center <code>(cx, cy)</code></strong> (supports <code>shape_r</code> tip rounding).</p>
+<p>Draw an <span class="drawlib-math-inline" data-math="N">$N$</span>-pointed star shape centered at <strong>Center <code>(cx, cy)</code></strong> (supports <code>shape_r</code> tip rounding).</p>
 <pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">star</span><span class="p">(</span><span class="n">xy</span><span class="p">:</span> <span class="n">Coordinate</span><span class="p">,</span> <span class="n">num_vertex</span><span class="p">:</span> <span class="n">NumVertex</span><span class="p">,</span> <span class="n">radius_ext</span><span class="p">:</span> <span class="n">PosFloat</span><span class="p">,</span> <span class="n">radius_int</span><span class="p">:</span> <span class="n">PosFloat</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">Style</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">,</span> <span class="n">text_style</span><span class="p">:</span> <span class="n">Style</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre>
 <table>

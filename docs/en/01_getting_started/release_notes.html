@@ -48,19 +48,19 @@
     
     
     
-    <meta name="description" content="Release Date: 2026/11/20">
+    <meta name="description" content="Release Date: 2026/12/05">
     <link rel="canonical" href="https://www.drawlib.com/en/01_getting_started/release_notes.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Drawlib Documentation">
     <meta property="og:title" content="Release Notes &amp; Migration Guide — Drawlib Documentation">
-    <meta property="og:description" content="Release Date: 2026/11/20">
+    <meta property="og:description" content="Release Date: 2026/12/05">
     <meta property="og:url" content="https://www.drawlib.com/en/01_getting_started/release_notes.html">
     <meta property="og:image" content="https://www.drawlib.com/_assets/ogp.png">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ja_JP">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Release Notes &amp; Migration Guide — Drawlib Documentation">
-    <meta name="twitter:description" content="Release Date: 2026/11/20">
+    <meta name="twitter:description" content="Release Date: 2026/12/05">
     <meta name="twitter:image" content="https://www.drawlib.com/_assets/ogp.png">
     
     
@@ -72,33 +72,6 @@
     
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Official User Guide (<code>type = "site"</code>) built with Drawlib
-            </span>
-            <span class="demo-banner-links">
-                <strong>User Guide</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/en/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/en/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -124,7 +97,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.15</span>
+                    <span class="sidebar-version-text">v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -727,6 +700,28 @@
             </header>
             <main class="main-content">
                 <h1>Release Notes &amp; Migration Guide</h1>
+<h2>Version 0.3.16</h2>
+<p><em>Release Date: 2026/12/05</em></p>
+<p>Version 0.3.16 adds <strong>offline bundled KaTeX math rendering across HTML and PDF documents</strong>, introduces <strong><code>drawlib.text.text_latex()</code> while enforcing literal <code>$</code> safety (<code>parse_math=False</code>) on standard text primitives</strong>, <strong>refines figure card styling and starter <code>_assets/</code></strong>, and strengthens <strong>Google Drive (<code>rclone</code>) + Colab guides and AI agent rules</strong>.</p>
+<hr />
+<h3>Highlights &amp; Improvements</h3>
+<h4>1. Offline Bundled KaTeX Math Rendering (<code>math_plugin.py</code>, <code>katex.py</code>, <code>parser_md.py</code>, <code>_templates/</code>)</h4>
+<ul>
+<li><strong>Automatic Offline KaTeX Injection</strong>: Added Markdown math parsing for inline (<code>$...$</code>) and display (<code>$$...$$</code>, <code>```math</code>) equations while protecting currency symbols (<code>$100</code>), shell variables (<code>$HOME</code>), and inline code spans from false positives. Bundled KaTeX (<code>katex.min.js</code>, <code>katex.min.css</code>, and 20 WOFF2 fonts) is automatically copied to <code>_assets/katex/</code> and injected only on HTML/PDF/Slide/Jupyter preview pages that contain math.</li>
+<li><strong>Clean <code>.docx</code> / <code>.pptx</code> Fallback</strong>: Word (<code>.docx</code>) and PowerPoint (<code>.pptx</code>) exports remain out of scope for math rendering and preserve plain LaTeX text cleanly without underscore italicization or duplicate DOM text extraction.</li>
+</ul>
+<h4>2. <code>drawlib.text.text_latex()</code> &amp; Literal <code>$</code> Safety (<code>drawlib.text</code>, <code>_core/l4_canvas/</code>)</h4>
+<ul>
+<li><strong>New <code>text_latex(xy, text, *, style)</code> API</strong>: Draws vector mathematical formulas on the diagram canvas via Matplotlib <code>mathtext</code> (outer <code>$...$</code> and <code>$$...$$</code> delimiters are optional and normalized automatically).</li>
+<li><strong><code>parse_math=False</code> on Standard Text &amp; Shapes</strong>: <code>text()</code>, <code>text_vertical()</code>, and embedded shape labels now disable implicit Matplotlib math parsing so literal dollar signs (<code>$100</code>, <code>$HOME</code>) render reliably without unintended math formatting. <em>(Migration note: if you previously wrote <code>$...$</code> inside <code>text()</code>, switch those calls to <code>text_latex()</code>.)</em></li>
+</ul>
+<h4>3. Figure Styling, Starter <code>_assets/</code>, Guides &amp; AI Agent Rules (<code>_templates/</code>, <code>docs_src/</code>, <code>_rules/</code>)</h4>
+<ul>
+<li><strong>Flat Figure Cards</strong>: Removed <code>box-shadow</code> from <code>.drawlib-image</code> and <code>.drawlib-figure</code> across CSS templates and official documentation stylesheets, and unified card borders to a neutral mid-gray (<code>1px solid rgba(148, 163, 184, 0.35)</code>) compatible with both light and dark themes.</li>
+<li><strong>Cleaner Starter <code>_assets/</code></strong>: Replaced the demo <code>linux.png</code> with a 1200×630 starter <code>ogp.png</code> banner across project templates and READMEs.</li>
+<li><strong>Documentation &amp; AI Rules</strong>: Updated the Google Drive (<code>rclone</code>) + Google Colab guide with dedicated GCP OAuth setup, Colab MIME-type metadata flags, and live FastAPI demo links; added <code>text_latex()</code> docs; and updated embedded AI rules with minimal-default slide alignment (<code>slide-guide</code>, <code>project-slide</code>), CJK emphasis delimiter guidance (<code>project-overview</code>, <code>project-site</code>), and explicit per-notebook <code>pip install</code> rules (<code>project-jupyter</code>).</li>
+</ul>
+<hr />
 <h2>Version 0.3.15</h2>
 <p><em>Release Date: 2026/11/20</em></p>
 <p>Version 0.3.15 brings <strong>clean multi-target build separation to <code>jupyter</code> projects</strong> (<code>build jupyter</code> for standalone <code>.ipynb</code>-only output, <code>build html</code> for 2-column HTML previews with bundled <code>.ipynb</code> notebooks, and full <code>build image</code> diagram extraction support), <strong>polishes Jupyter HTML figure &amp; collapsible code CSS styling</strong>, and adds a comprehensive bilingual <strong>Google Drive (<code>rclone</code>) + Google Colab Private Notebook Publishing Guide</strong>.</p>
@@ -903,7 +898,7 @@
 <h3>Highlights &amp; New Features</h3>
 <h4>1. Statistical Box Plots, Strip Plots &amp; Hybrid Overlays (<code>drawlib.charts.box</code>, <code>BoxChart</code>, <code>BoxStats</code>)</h4>
 <ul>
-<li><strong>Unified 3-Mode Distribution Builder (<code>show_box</code>, <code>show_points</code>, <code>show_outliers</code>, <code>show_mean</code>)</strong>: Visualize categorical numerical dispersion as classic <strong>Box Plots</strong> (<code>show_box=True, show_points=False</code>), <strong>1D / Jittered Strip Plots</strong> (<code>show_box=False, show_points=True</code>), or <strong>Box + Strip Hybrid Overlays</strong> (<code>show_box=True, show_points=True</code>—ideal for $N = 5 \sim 30$ PoC and latency benchmarks), with defaults configurable on <code>BoxChart</code> and overridable per series via <code>add_series(...)</code>.</li>
+<li><strong>Unified 3-Mode Distribution Builder (<code>show_box</code>, <code>show_points</code>, <code>show_outliers</code>, <code>show_mean</code>)</strong>: Visualize categorical numerical dispersion as classic <strong>Box Plots</strong> (<code>show_box=True, show_points=False</code>), <strong>1D / Jittered Strip Plots</strong> (<code>show_box=False, show_points=True</code>), or <strong>Box + Strip Hybrid Overlays</strong> (<code>show_box=True, show_points=True</code>—ideal for <span class="drawlib-math-inline" data-math="N = 5 \sim 30">$N = 5 \sim 30$</span> PoC and latency benchmarks), with defaults configurable on <code>BoxChart</code> and overridable per series via <code>add_series(...)</code>.</li>
 <li><strong>Raw Sample Arrays &amp; Pre-Aggregated <code>BoxStats</code> (<code>whisker_mode=&quot;iqr&quot; | &quot;min_max&quot; | &quot;percentile&quot;</code>)</strong>: Pass raw <code>Sequence[float]</code> samples for pure-Python inclusive quartile calculation (<code>iqr_k=1.5</code> Tukey fences, full <code>min_max</code>, or custom tail-latency <code>whisker_percentiles=(5.0, 95.0)</code>), or pass pre-computed <code>BoxStats(min=..., q1=..., median=..., q3=..., max=..., mean=..., outliers=...)</code> directly from BigQuery or Cloud Monitoring telemetry.</li>
 <li><strong>Process- &amp; Animation-Invariant Deterministic Jitter &amp; High-Contrast Auto-Styling</strong>: Generates reproducible transverse offsets per <code>(jitter_seed, series_idx, category_idx)</code> without touching global RNG state, automatically derives contrasting whisker/median/marker colors from a single <code>Style</code> token (<code>Styles.PrimaryNeutral</code>, <code>Styles.PrimaryFlat</code>, etc.), and supports <code>&quot;vertical&quot;</code> / <code>&quot;horizontal&quot;</code> layouts, <code>scale=&quot;log&quot;</code> axes, <code>draw_ratio</code> animations, and <code>drawlib rules show lib-charts-box</code>.</li>
 </ul>

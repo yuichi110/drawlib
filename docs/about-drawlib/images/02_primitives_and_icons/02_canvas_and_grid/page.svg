@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="154.285714pt" viewBox="0 0 720 154.285714" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="154.08pt" viewBox="0 0 720 154.08" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,25 +20,25 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 154.285714 
-L 720 154.285714 
+   <path d="M 0 154.08 
+L 720 154.08 
 L 720 0 
 L 0 0 
-L 0 154.285714 
+L 0 154.08 
 z
 " style="fill: none"/>
   </g>
   <g id="axes_1">
    <g id="text_1">
-    <g clip-path="url(#pede7cadf2a)">
-     <text style="font-size: 65px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #5f6b7d" x="360" y="99.923326" transform="rotate(-0 360 99.923326)">10 / 39</text>
+    <g clip-path="url(#pcb9d8f6f9d)">
+     <text style="font-size: 65px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #5f6b7d" x="360" y="99.820469" transform="rotate(-0 360 99.820469)">10 / 39</text>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pede7cadf2a">
-   <rect x="0" y="0" width="720" height="154.285714"/>
+  <clipPath id="pcb9d8f6f9d">
+   <rect x="0.48" y="0" width="719.04" height="154.08"/>
   </clipPath>
  </defs>
 <!-- drawlib-svg-fonts: [{"family":"drawlib-cjk-japanese-noto-sans-regular","rel_path":"_assets/fonts/cjk_japanese_noto_sans/regular.otf","src":"builtin:fonts/cjk_japanese_noto_sans/regular.otf","format":"opentype"}] -->

@@ -1,5 +1,30 @@
 # Release Notes & Migration Guide
 
+## Version 0.3.16
+
+*Release Date: 2026/12/05*
+
+Version 0.3.16 adds **offline bundled KaTeX math rendering across HTML and PDF documents**, introduces **`drawlib.text.text_latex()` while enforcing literal `$` safety (`parse_math=False`) on standard text primitives**, **refines figure card styling and starter `_assets/`**, and strengthens **Google Drive (`rclone`) + Colab guides and AI agent rules**.
+
+---
+
+### Highlights & Improvements
+
+#### 1. Offline Bundled KaTeX Math Rendering (`math_plugin.py`, `katex.py`, `parser_md.py`, `_templates/`)
+- **Automatic Offline KaTeX Injection**: Added Markdown math parsing for inline (`$...$`) and display (`$$...$$`, ```` ```math ````) equations while protecting currency symbols (`$100`), shell variables (`$HOME`), and inline code spans from false positives. Bundled KaTeX (`katex.min.js`, `katex.min.css`, and 20 WOFF2 fonts) is automatically copied to `_assets/katex/` and injected only on HTML/PDF/Slide/Jupyter preview pages that contain math.
+- **Clean `.docx` / `.pptx` Fallback**: Word (`.docx`) and PowerPoint (`.pptx`) exports remain out of scope for math rendering and preserve plain LaTeX text cleanly without underscore italicization or duplicate DOM text extraction.
+
+#### 2. `drawlib.text.text_latex()` & Literal `$` Safety (`drawlib.text`, `_core/l4_canvas/`)
+- **New `text_latex(xy, text, *, style)` API**: Draws vector mathematical formulas on the diagram canvas via Matplotlib `mathtext` (outer `$...$` and `$$...$$` delimiters are optional and normalized automatically).
+- **`parse_math=False` on Standard Text & Shapes**: `text()`, `text_vertical()`, and embedded shape labels now disable implicit Matplotlib math parsing so literal dollar signs (`$100`, `$HOME`) render reliably without unintended math formatting. *(Migration note: if you previously wrote `$...$` inside `text()`, switch those calls to `text_latex()`.)*
+
+#### 3. Figure Styling, Starter `_assets/`, Guides & AI Agent Rules (`_templates/`, `docs_src/`, `_rules/`)
+- **Flat Figure Cards**: Removed `box-shadow` from `.drawlib-image` and `.drawlib-figure` across CSS templates and official documentation stylesheets, and unified card borders to a neutral mid-gray (`1px solid rgba(148, 163, 184, 0.35)`) compatible with both light and dark themes.
+- **Cleaner Starter `_assets/`**: Replaced the demo `linux.png` with a 1200×630 starter `ogp.png` banner across project templates and READMEs.
+- **Documentation & AI Rules**: Updated the Google Drive (`rclone`) + Google Colab guide with dedicated GCP OAuth setup, Colab MIME-type metadata flags, and live FastAPI demo links; added `text_latex()` docs; and updated embedded AI rules with minimal-default slide alignment (`slide-guide`, `project-slide`), CJK emphasis delimiter guidance (`project-overview`, `project-site`), and explicit per-notebook `pip install` rules (`project-jupyter`).
+
+---
+
 ## Version 0.3.15
 
 *Release Date: 2026/11/20*

@@ -63,35 +63,26 @@
     
     <link rel="stylesheet" href="style.css">
     
+    <link rel="stylesheet" href="../_assets/katex/katex.min.css">
+    <script defer src="../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Drawlib で構築された公式 API・CLI リファレンス（<code>type = "catalog"</code>）
-            </span>
-            <span class="demo-banner-links">
-                <a href="../../ja/index.html">User Guide</a>
-                <span class="demo-banner-sep">·</span>
-                <strong>API Reference</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/ja/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar" id="catalog-sidebar">
@@ -119,7 +110,7 @@
                 
                 <a href="index.html" class="sidebar-version-badge">
                     <span class="sidebar-version-dot"></span>
-                    <span>API リファレンス · v0.3.15</span>
+                    <span>API リファレンス · v0.3.16</span>
                 </a>
                 
                 
@@ -684,7 +675,7 @@
                             <svg class="catalog-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             <a href="03_lines_and_text.html" class="catalog-nav-cat-link">drawlib.lines &amp; drawlib.text（線・曲線・テキスト）</a>
                             
-                            <span class="catalog-nav-count">10</span>
+                            <span class="catalog-nav-count">11</span>
                             
                         </summary>
                         
@@ -777,6 +768,15 @@
                                     <span class="catalog-badge catalog-badge-def">def</span>
                                     
                                     <span class="catalog-nav-sym-text">text_vertical()</span>
+                                </a>
+                            </li>
+                            
+                            <li class="catalog-nav-subitem" data-sym="def text_latex()">
+                                <a href="03_lines_and_text.html#text-latex" class="catalog-nav-sublink">
+                                    
+                                    <span class="catalog-badge catalog-badge-def">def</span>
+                                    
+                                    <span class="catalog-nav-sym-text">text_latex()</span>
                                 </a>
                             </li>
                             
@@ -4831,7 +4831,7 @@
 <td style="text-align:left"><code>iqr_k</code></td>
 <td style="text-align:left"><code>float</code></td>
 <td style="text-align:left"><code>1.5</code></td>
-<td style="text-align:left"><code>whisker_mode=&quot;iqr&quot;</code> 時に $\text{IQR} = Q_3 - Q_1$ に掛けるフェンス係数（$k \ge 0.0$）。</td>
+<td style="text-align:left"><code>whisker_mode=&quot;iqr&quot;</code> 時に <span class="drawlib-math-inline" data-math="\text{IQR} = Q_3 - Q_1">$\text{IQR} = Q_3 - Q_1$</span> に掛けるフェンス係数（<span class="drawlib-math-inline" data-math="k \ge 0.0">$k \ge 0.0$</span>）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>whisker_percentiles</code></td>
@@ -5077,7 +5077,7 @@
 <td style="text-align:left"><code>min</code></td>
 <td style="text-align:left"><code>float</code></td>
 <td style="text-align:left"><strong>必須</strong></td>
-<td style="text-align:left">下側ひげ端点（最小値、$Q_1 - 1.5\cdot\text{IQR}$ フェンス内最小値、または <code>p5</code> など）。</td>
+<td style="text-align:left">下側ひげ端点（最小値、<span class="drawlib-math-inline" data-math="Q_1 - 1.5\cdot\text{IQR}">$Q_1 - 1.5\cdot\text{IQR}$</span> フェンス内最小値、または <code>p5</code> など）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>q1</code></td>
@@ -5101,7 +5101,7 @@
 <td style="text-align:left"><code>max</code></td>
 <td style="text-align:left"><code>float</code></td>
 <td style="text-align:left"><strong>必須</strong></td>
-<td style="text-align:left">上側ひげ端点（最大値、$Q_3 + 1.5\cdot\text{IQR}$ フェンス内最大値、または <code>p95</code> など、<code>q3 &lt;= max</code>）。</td>
+<td style="text-align:left">上側ひげ端点（最大値、<span class="drawlib-math-inline" data-math="Q_3 + 1.5\cdot\text{IQR}">$Q_3 + 1.5\cdot\text{IQR}$</span> フェンス内最大値、または <code>p95</code> など、<code>q3 &lt;= max</code>）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>mean</code></td>
@@ -5264,11 +5264,11 @@
 <tbody>
 <tr>
 <td style="text-align:left"><code>&quot;linear&quot;</code></td>
-<td style="text-align:left">標準の算術線形スケール（$1, 2, 5 \times 10^k$ 間隔で目盛りを自動生成、デフォルト）。</td>
+<td style="text-align:left">標準の算術線形スケール（<span class="drawlib-math-inline" data-math="1, 2, 5 \times 10^k">$1, 2, 5 \times 10^k$</span> 間隔で目盛りを自動生成、デフォルト）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>&quot;log&quot;</code></td>
-<td style="text-align:left">複数桁にまたがる歪んだレイテンシ・サイズ分布に最適な常用対数（$\log_{10}$）スケール（正の値が必要）。</td>
+<td style="text-align:left">複数桁にまたがる歪んだレイテンシ・サイズ分布に最適な常用対数（<span class="drawlib-math-inline" data-math="\log_{10}">$\log_{10}$</span>）スケール（正の値が必要）。</td>
 </tr>
 </tbody>
 </table>
@@ -5442,11 +5442,11 @@
 <tbody>
 <tr>
 <td style="text-align:left"><code>&quot;iqr&quot;</code></td>
-<td style="text-align:left">標準 Tukey フェンス方式: $[Q_1 - k\cdot\text{IQR},; Q_3 + k\cdot\text{IQR}]$（<code>k = iqr_k</code>、既定値 <code>1.5</code>）内の最小・最大サンプルまでひげを伸ばし、フェンス外の値を <code>outliers</code> に分類します（デフォルト）。</td>
+<td style="text-align:left">標準 Tukey フェンス方式: <span class="drawlib-math-inline" data-math="[Q_1 - k\cdot\text{IQR},\; Q_3 + k\cdot\text{IQR}]">$[Q_1 - k\cdot\text{IQR},\; Q_3 + k\cdot\text{IQR}]$</span>（<code>k = iqr_k</code>、既定値 <code>1.5</code>）内の最小・最大サンプルまでひげを伸ばし、フェンス外の値を <code>outliers</code> に分類します（デフォルト）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>&quot;min_max&quot;</code></td>
-<td style="text-align:left">最小・最大方式: 全サンプル範囲 $[\min(\text{values}),; \max(\text{values})]$ までひげを伸ばし、<code>outliers = []</code> とします。</td>
+<td style="text-align:left">最小・最大方式: 全サンプル範囲 <span class="drawlib-math-inline" data-math="[\min(\text{values}),\; \max(\text{values})]">$[\min(\text{values}),\; \max(\text{values})]$</span> までひげを伸ばし、<code>outliers = []</code> とします。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>&quot;percentile&quot;</code></td>

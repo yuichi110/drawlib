@@ -70,35 +70,26 @@
     <link rel="stylesheet" href="../style.css">
     
     
+    <link rel="stylesheet" href="../../_assets/katex/katex.min.css">
+    <script defer src="../../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Drawlib で構築された公式ユーザーガイド（<code>type = "site"</code>）
-            </span>
-            <span class="demo-banner-links">
-                <strong>User Guide</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/ja/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/ja/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -124,7 +115,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.15</span>
+                    <span class="sidebar-version-text">v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -848,23 +839,23 @@
 <td style="text-align:left"><strong>箱ひげ図（Box Plot）</strong> <em>（デフォルト）</em></td>
 <td style="text-align:center"><code>True</code></td>
 <td style="text-align:center"><code>False</code></td>
-<td style="text-align:left">Q1〜Q3 の四分位箱、中央値ライン、T 字キャップ付きのひげ、および外れ値マーカー（<code>show_outliers=True</code>）を描画します。サンプル数が多い分布比較（$N \ge 30$）や複数系列の並列比較に最適です。</td>
+<td style="text-align:left">Q1〜Q3 の四分位箱、中央値ライン、T 字キャップ付きのひげ、および外れ値マーカー（<code>show_outliers=True</code>）を描画します。サンプル数が多い分布比較（<span class="drawlib-math-inline" data-math="N \ge 30">$N \ge 30$</span>）や複数系列の並列比較に最適です。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>ストリップ／ジッタープロット</strong></td>
 <td style="text-align:center"><code>False</code></td>
 <td style="text-align:center"><code>True</code></td>
-<td style="text-align:left">全サンプル点を決定論的な横方向ジッター（<code>jitter=0.45</code>、一直線に並べる場合は <code>jitter=0.0</code>）付きでプロットします。サンプル数が少なく（$N &lt; 15$）四分位箱だけでは偏りが見えにくい場合に有効です。</td>
+<td style="text-align:left">全サンプル点を決定論的な横方向ジッター（<code>jitter=0.45</code>、一直線に並べる場合は <code>jitter=0.0</code>）付きでプロットします。サンプル数が少なく（<span class="drawlib-math-inline" data-math="N &lt; 15">$N &lt; 15$</span>）四分位箱だけでは偏りが見えにくい場合に有効です。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>ハイブリッド重ね描き（Box + Strip）</strong></td>
 <td style="text-align:center"><code>True</code></td>
 <td style="text-align:center"><code>True</code></td>
-<td style="text-align:left">Q1〜Q3 の箱とひげの上に生の観測データ点を直接重ねて描画し、外れ値マーカーの二重描画を自動的に抑止します。$N = 5 \sim 30$ 程度のベンチマーク計測や PoC 評価に最適です。</td>
+<td style="text-align:left">Q1〜Q3 の箱とひげの上に生の観測データ点を直接重ねて描画し、外れ値マーカーの二重描画を自動的に抑止します。<span class="drawlib-math-inline" data-math="N = 5 \sim 30">$N = 5 \sim 30$</span> 程度のベンチマーク計測や PoC 評価に最適です。</td>
 </tr>
 </tbody>
 </table>
-<h3>決定論的ジッターと平均値マーカー（$N = 10$ ベンチマーク）</h3>
+<h3>決定論的ジッターと平均値マーカー（<span class="drawlib-math-inline" data-math="N = 10">$N = 10$</span> ベンチマーク）</h3>
 <p>ストリップモードやハイブリッドモードで生データを描画する際、<code>BoxChart</code> は <code>(jitter_seed, series_idx, category_idx)</code> ごとに独立した 32 ビット素数ミキシングを用いてジッター変位を算出します。</p>
 <ul>
 <li><strong>100% Git 決定論的</strong>: 入力値と <code>jitter_seed=42</code> が同じであれば、OS や Python プロセスを問わず常に完全に同一の座標にプロットされ、不要な画像差分が発生しません。</li>
@@ -937,7 +928,7 @@
 <h2>2. ひげの算出モード（<code>iqr</code>・<code>min_max</code>・<code>percentile</code>）と外れ値制御</h2>
 <p><code>add_series(...)</code> に生の数値シーケンス（<code>Sequence[float]</code>）を渡すと、<code>BoxChart</code> は線形補間（inclusive 法）で四分位数（<code>q1</code>、<code>median</code>、<code>q3</code>）を算出し、<code>whisker_mode</code> に従って上下のひげ端点（<code>min</code>、<code>max</code>）および <code>outliers</code> を決定します。</p>
 <ol>
-<li><strong><code>whisker_mode=&quot;iqr&quot;</code> <em>（デフォルト）</em></strong>: 標準的な Tukey フェンス $[Q_1 - k \cdot \text{IQR},\ Q_3 + k \cdot \text{IQR}]$（$\text{IQR} = Q_3 - Q_1$、デフォルト <code>iqr_k=1.5</code>）を適用します。ひげはフェンス内の最も外側の実測サンプル値まで伸び、フェンス外の値は個別の外れ値マーカー（<code>show_outliers=True</code>、<code>outlier_shape=&quot;circle&quot;</code>）として描画されます。</li>
+<li><strong><code>whisker_mode=&quot;iqr&quot;</code> <em>（デフォルト）</em></strong>: 標準的な Tukey フェンス <span class="drawlib-math-inline" data-math="[Q_1 - k \cdot \text{IQR},\ Q_3 + k \cdot \text{IQR}]">$[Q_1 - k \cdot \text{IQR},\ Q_3 + k \cdot \text{IQR}]$</span>（<span class="drawlib-math-inline" data-math="\text{IQR} = Q_3 - Q_1">$\text{IQR} = Q_3 - Q_1$</span>、デフォルト <code>iqr_k=1.5</code>）を適用します。ひげはフェンス内の最も外側の実測サンプル値まで伸び、フェンス外の値は個別の外れ値マーカー（<code>show_outliers=True</code>、<code>outlier_shape=&quot;circle&quot;</code>）として描画されます。</li>
 <li><strong><code>whisker_mode=&quot;min_max&quot;</code></strong>: 観測サンプルの全範囲（<code>0%〜100%</code>：<code>min(values)</code> から <code>max(values)</code>）までひげを伸ばし、個別の外れ値マーカーは描画しません。</li>
 <li><strong><code>whisker_mode=&quot;percentile&quot;</code></strong>: <code>whisker_percentiles=(low_p, high_p)</code>（デフォルト <code>(5.0, 95.0)</code> で <code>p5〜p95</code>、<code>[q1, q3]</code> を包含するようクランプ）にひげのキャップを配置し、そのパーセンタイル帯を超える上下の極端なスパイクを外れ値として分離します。</li>
 </ol>

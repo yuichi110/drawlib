@@ -70,35 +70,26 @@
     <link rel="stylesheet" href="../style.css">
     
     
+    <link rel="stylesheet" href="../../_assets/katex/katex.min.css">
+    <script defer src="../../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Official User Guide (<code>type = "site"</code>) built with Drawlib
-            </span>
-            <span class="demo-banner-links">
-                <strong>User Guide</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/en/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/en/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -124,7 +115,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.15</span>
+                    <span class="sidebar-version-text">v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -797,11 +788,11 @@
 <h2>2. Mathematical Geometry &amp; Sub-Pixel Alignment</h2>
 <p>Creating clean brand logos in code requires exact mathematical foundations. In Drawlib, every corner, fillet, and baseline offset is computed analytically.</p>
 <h3>2.1. Exact 90° Circular Fillets via Cubic Bézier Curves</h3>
-<p>Drawlib's <code>lines_bezier()</code> function accepts control points for smooth path routing. To achieve an exact 90-degree circular corner arc using a cubic Bézier curve, the distance of the control handles from their endpoints is determined by the universal Bézier constant $\kappa$ (kappa):</p>
-<p>$$\kappa = \frac{4(\sqrt{2} - 1)}{3} \approx 0.55228475$$</p>
-<p>Given an incoming point $P_{\text{in}}$, a sharp corner vertex $P_{\text{corner}}$, and an outgoing point $P_{\text{out}}$, the helper function computes the control points $C_1$ and $C_2$:</p>
-<p>$$C_1 = P_{\text{in}} + \kappa \cdot (P_{\text{corner}} - P_{\text{in}})$$
-$$C_2 = P_{\text{out}} + \kappa \cdot (P_{\text{corner}} - P_{\text{out}})$$</p>
+<p>Drawlib's <code>lines_bezier()</code> function accepts control points for smooth path routing. To achieve an exact 90-degree circular corner arc using a cubic Bézier curve, the distance of the control handles from their endpoints is determined by the universal Bézier constant <span class="drawlib-math-inline" data-math="\kappa">$\kappa$</span> (kappa):</p>
+<div class="drawlib-math-display" data-math="\kappa = \frac{4(\sqrt{2} - 1)}{3} \approx 0.55228475">$$\kappa = \frac{4(\sqrt{2} - 1)}{3} \approx 0.55228475$$</div>
+<p>Given an incoming point <span class="drawlib-math-inline" data-math="P_{\text{in}}">$P_{\text{in}}$</span>, a sharp corner vertex <span class="drawlib-math-inline" data-math="P_{\text{corner}}">$P_{\text{corner}}$</span>, and an outgoing point <span class="drawlib-math-inline" data-math="P_{\text{out}}">$P_{\text{out}}$</span>, the helper function computes the control points <span class="drawlib-math-inline" data-math="C_1">$C_1$</span> and <span class="drawlib-math-inline" data-math="C_2">$C_2$</span>:</p>
+<div class="drawlib-math-display" data-math="C_1 = P_{\text{in}} + \kappa \cdot (P_{\text{corner}} - P_{\text{in}})">$$C_1 = P_{\text{in}} + \kappa \cdot (P_{\text{corner}} - P_{\text{in}})$$</div>
+<div class="drawlib-math-display" data-math="C_2 = P_{\text{out}} + \kappa \cdot (P_{\text{corner}} - P_{\text{out}})">$$C_2 = P_{\text{out}} + \kappa \cdot (P_{\text{corner}} - P_{\text{out}})$$</div>
 <p>This mathematical formulation produces indistinguishable circular arcs without distortion or discontinuities.</p>
 <h3>2.2. The Turkish Dotless <code>ı</code> Typography Innovation</h3>
 <p>When designing the wordmark <code>Drawlib</code>, we sought to highlight the letter <code>i</code> by rendering its circular dot in <code>Colors.Secondary</code> (Teal). However, standard fonts bundle the lowercase letter <code>i</code> and its black dot into a single compound glyph.</p>
@@ -811,15 +802,15 @@ $$C_2 = P_{\text{out}} + \kappa \cdot (P_{\text{corner}} - P_{\text{out}})$$</p>
 <li>Draw a standalone vector circle (<code>drawlib.shapes.circle</code>) at the exact center of the vertical stem.</li>
 <li>Through sub-pixel empirical measurement in Poppins Bold, the stem center is located at:</li>
 </ol>
-<p>$$\text{dot}_x = w_x + 3.1586 \times \text{unit_scale}$$
-$$\text{dot}_y = w_y + 0.39375 \times \text{unit_scale}$$
-$$\text{dot}_r = 0.1125 \times \text{unit_scale}$$</p>
+<div class="drawlib-math-display" data-math="\text{dot}_x = w_x + 3.1586 \times \text{unit\_scale}">$$\text{dot}_x = w_x + 3.1586 \times \text{unit\_scale}$$</div>
+<div class="drawlib-math-display" data-math="\text{dot}_y = w_y + 0.39375 \times \text{unit\_scale}">$$\text{dot}_y = w_y + 0.39375 \times \text{unit\_scale}$$</div>
+<div class="drawlib-math-display" data-math="\text{dot}_r = 0.1125 \times \text{unit\_scale}">$$\text{dot}_r = 0.1125 \times \text{unit\_scale}$$</div>
 <p>This produces an accent dot perfectly aligned with the stem axis.</p>
 <hr />
 <h2>3. Official Brand Asset Gallery (Standalone Runnable Code)</h2>
 <p>Below are the 7 official Drawlib brand assets. Each code block is <strong>100% self-contained and runnable</strong>: simply copy the block into any Python file and execute it with <code>uv run python &lt;file&gt;.py</code>.</p>
 <h3>3.1. Full Horizontal Brand Logo (<code>logo.png</code> &amp; <code>logo_transparent.png</code>)</h3>
-<p>The master horizontal brand lockup pairs the icon mark on the left with the Poppins Bold wordmark on the right within a $310 \times 100$ canvas space.</p>
+<p>The master horizontal brand lockup pairs the icon mark on the left with the Poppins Bold wordmark on the right within a <span class="drawlib-math-inline" data-math="310 \times 100">$310 \times 100$</span> canvas space.</p>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/10_ai_agents_and_advanced/case_study_brand_assets/logo.png" alt="case_study_brand_assets_2" />
   <figcaption class="drawlib-caption">Official Drawlib Logo (Horizontal Lockup - White Background)</figcaption>
@@ -831,7 +822,7 @@ $$\text{dot}_r = 0.1125 \times \text{unit_scale}$$</p>
 </figure>
 <hr />
 <h3>3.2. Brand Icon Mark (<code>logo_icon.png</code> &amp; <code>logo_icon_transparent.png</code>)</h3>
-<p>The standalone square icon mark ($100 \times 100$ canvas space) is ideal for social profile avatars, GitHub repository icons, and application launcher icons.</p>
+<p>The standalone square icon mark (<span class="drawlib-math-inline" data-math="100 \times 100">$100 \times 100$</span> canvas space) is ideal for social profile avatars, GitHub repository icons, and application launcher icons.</p>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/10_ai_agents_and_advanced/case_study_brand_assets/logo_icon.png" alt="case_study_brand_assets_4" />
   <figcaption class="drawlib-caption">Drawlib Brand Icon Mark (White Background)</figcaption>
@@ -843,7 +834,7 @@ $$\text{dot}_r = 0.1125 \times \text{unit_scale}$$</p>
 </figure>
 <hr />
 <h3>3.3. Typography Wordmark (<code>logo_text.png</code> &amp; <code>logo_text_transparent.png</code>)</h3>
-<p>Rendered on a compact $210 \times 66$ canvas with four-sided symmetric padding (exact 120px left/right margins and 119px top/bottom margins at 2000px output).</p>
+<p>Rendered on a compact <span class="drawlib-math-inline" data-math="210 \times 66">$210 \times 66$</span> canvas with four-sided symmetric padding (exact 120px left/right margins and 119px top/bottom margins at 2000px output).</p>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/10_ai_agents_and_advanced/case_study_brand_assets/logo_text.png" alt="case_study_brand_assets_6" />
   <figcaption class="drawlib-caption">Drawlib Typography Wordmark (White Background)</figcaption>
@@ -855,10 +846,10 @@ $$\text{dot}_r = 0.1125 \times \text{unit_scale}$$</p>
 </figure>
 <hr />
 <h3>3.4. Browser Favicon (<code>logo_favicon.png</code>)</h3>
-<p>Favicons must remain recognizable at tiny pixel dimensions ($16 \times 16$ and $32 \times 32$ pixels in browser tab bars) while maintaining sharp contrast against both light and dark browser themes.</p>
+<p>Favicons must remain recognizable at tiny pixel dimensions (<span class="drawlib-math-inline" data-math="16 \times 16">$16 \times 16$</span> and <span class="drawlib-math-inline" data-math="32 \times 32">$32 \times 32$</span> pixels in browser tab bars) while maintaining sharp contrast against both light and dark browser themes.</p>
 <p>To achieve this:</p>
 <ol>
-<li><strong>Squircle White Card</strong>: A $96 \times 96$ white card with corner radius <code>shape_r=20.0</code> and a subtle <code>Colors.Gray3</code> border provides a clean, luminous backdrop on dark tabs.</li>
+<li><strong>Squircle White Card</strong>: A <span class="drawlib-math-inline" data-math="96 \times 96">$96 \times 96$</span> white card with corner radius <code>shape_r=20.0</code> and a subtle <code>Colors.Gray3</code> border provides a clean, luminous backdrop on dark tabs.</li>
 <li><strong>Transparent Canvas Corners</strong>: The outer canvas corners are transparent (<code>alpha=0.0</code>), allowing the rounded squircle to clip naturally into browser tabs and OS app switchers.</li>
 <li><strong>Scale 86% Geometry</strong>: Scaled to 86% of canvas space, eliminating excessive whitespace so the three semantic color nodes remain crisp and discernible even at 16px.</li>
 </ol>
@@ -873,7 +864,7 @@ $$\text{dot}_r = 0.1125 \times \text{unit_scale}$$</p>
 <ol>
 <li><strong>Automatic Scaffolding (<code>drawlib init project</code>)</strong>:
 <ul>
-<li>The master $512 \times 512$ favicon is packaged inside <code>src/drawlib/_templates/project/_assets/favicon.png</code>.</li>
+<li>The master <span class="drawlib-math-inline" data-math="512 \times 512">$512 \times 512$</span> favicon is packaged inside <code>src/drawlib/_templates/project/_assets/favicon.png</code>.</li>
 <li>When developers scaffold a new project (<code>drawlib init project site</code>, <code>drawlib init project doc</code>, or <code>drawlib init project slide</code>), <code>_assets/favicon.png</code> is automatically copied into <code>&lt;target&gt;_src/_assets/</code>.</li>
 </ul>
 </li>

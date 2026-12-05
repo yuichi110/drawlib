@@ -70,35 +70,26 @@
     <link rel="stylesheet" href="../style.css">
     
     
+    <link rel="stylesheet" href="../../_assets/katex/katex.min.css">
+    <script defer src="../../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Drawlib で構築された公式ユーザーガイド（<code>type = "site"</code>）
-            </span>
-            <span class="demo-banner-links">
-                <strong>User Guide</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/ja/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/ja/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -124,7 +115,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.15</span>
+                    <span class="sidebar-version-text">v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -896,7 +887,7 @@
 </ol>
 <h3>3.3. 720pt タイポグラフィ計算則</h3>
 <p>図内の文字サイズをドキュメントサイトの本文（16px）と自然に調和させるため、Drawlib の <code>720pt</code> 基準座標ルールに基づいてラベルサイズを設計しています。</p>
-<p>$$\text{Rendered Label Size} = \text{text_size} \times \frac{\text{Canvas Width}}{720}$$</p>
+<div class="drawlib-math-display" data-math="\text{Rendered Label Size} = \text{text\_size} \times \frac{\text{Canvas Width}}{720}">$$\text{Rendered Label Size} = \text{text\_size} \times \frac{\text{Canvas Width}}{720}$$</div>
 <p><code>text_size &gt;= 10.0</code>（標準ラベル <code>10.5</code>〜<code>12.0</code>、見出し <code>12.0</code>〜<code>14.0</code>、下限 <code>9.5</code>）を維持することで、図内のラベルが通常の本文テキストと同等の視覚的ウェイトで描画され、目の負担なく読み進めることができます。</p>
 <hr />
 <h2>4. フェーズ 3: レビュー基準のエージェント指示ルール化</h2>
@@ -905,7 +896,7 @@
 <p>設計・品質基準を <code>.agents/rules/</code> ディレクトリ配下に整理し、AI エージェントの実行コンテキストへ常時アタッチしました。</p>
 <ul>
 <li><code>drawlib.md</code> (<code>.agents/rules/drawlib.md</code>): ライブラリの基本原則、50%以上のニュートラルカード比率、PascalCase スタイルトークンのインポート規約、およびプロジェクトアーキタイプ。</li>
-<li><code>workflow.md</code> (<code>.agents/rules/workflow.md</code>): 必須の6ステップ・ドッグフーディング開発サイクル（実装 $\rightarrow$ 単体テスト $\rightarrow$ 静的解析 $\rightarrow$ ドキュメント同期 $\rightarrow$ 描画ビルド $\rightarrow$ マルチモーダル視覚レビュー）。</li>
+<li><code>workflow.md</code> (<code>.agents/rules/workflow.md</code>): 必須の6ステップ・ドッグフーディング開発サイクル（実装 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> 単体テスト <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> 静的解析 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> ドキュメント同期 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> 描画ビルド <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> マルチモーダル視覚レビュー）。</li>
 <li><code>docs.md</code> (<code>.agents/rules/docs.md</code>): ドキュメント執筆ガイドライン、ナビゲーション規約、およびビルドコマンド。</li>
 </ul>
 <h3>4.2. 自律的な3段階検証ループ</h3>

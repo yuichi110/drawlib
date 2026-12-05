@@ -48,19 +48,19 @@
     
     
     
-    <meta name="description" content="リリース日: 2026/11/20">
+    <meta name="description" content="リリース日: 2026/12/05">
     <link rel="canonical" href="https://www.drawlib.com/ja/01_getting_started/release_notes.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Drawlib ドキュメント">
     <meta property="og:title" content="リリースノートと移行ガイド — Drawlib ドキュメント">
-    <meta property="og:description" content="リリース日: 2026/11/20">
+    <meta property="og:description" content="リリース日: 2026/12/05">
     <meta property="og:url" content="https://www.drawlib.com/ja/01_getting_started/release_notes.html">
     <meta property="og:image" content="https://www.drawlib.com/_assets/ogp.png">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="リリースノートと移行ガイド — Drawlib ドキュメント">
-    <meta name="twitter:description" content="リリース日: 2026/11/20">
+    <meta name="twitter:description" content="リリース日: 2026/12/05">
     <meta name="twitter:image" content="https://www.drawlib.com/_assets/ogp.png">
     
     
@@ -72,33 +72,6 @@
     
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Drawlib で構築された公式ユーザーガイド（<code>type = "site"</code>）
-            </span>
-            <span class="demo-banner-links">
-                <strong>User Guide</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/ja/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/ja/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -124,7 +97,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.15</span>
+                    <span class="sidebar-version-text">v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -727,6 +700,28 @@
             </header>
             <main class="main-content">
                 <h1>リリースノートと移行ガイド</h1>
+<h2>バージョン 0.3.16</h2>
+<p><em>リリース日: 2026/12/05</em></p>
+<p>バージョン 0.3.16 では、<strong>HTML・PDF ドキュメント向けのオフライン同梱 KaTeX 数式レンダリング</strong> をサポートし、<strong><code>drawlib.text.text_latex()</code> の新設と通常テキストでのリテラル <code>$</code> 記号保護（<code>parse_math=False</code>）</strong> を行いました。あわせて <strong>図解カード CSS・スターター <code>_assets/</code> の整理</strong> および <strong>Google Drive（<code>rclone</code>）＋ Colab ガイド・AI エージェントルールの強化</strong> を実施しています。</p>
+<hr />
+<h3>ハイライトと改善点</h3>
+<h4>1. オフライン同梱 KaTeX による数式レンダリング（<code>math_plugin.py</code>, <code>katex.py</code>, <code>parser_md.py</code>, <code>_templates/</code>）</h4>
+<ul>
+<li><strong>数式ページの自動検出と KaTeX 自動注入</strong>: インライン数式（<code>$...$</code>）およびディスプレイ数式（<code>$$...$$</code>、<code>```math</code>）の Markdown パースに対応しました（<code>$100</code> などの通貨表記・<code>$HOME</code>・インラインコード内への誤爆を防止）。同梱の KaTeX（<code>katex.min.js</code>・<code>katex.min.css</code>・WOFF2 フォント 20 種）は数式を含むページ／ビルド出力にのみ <code>_assets/katex/</code> へ自動配置され、完全オフラインで描画されます（HTML / A4 PDF / Slide HTML・PDF / Jupyter HTML プレビュー対応）。</li>
+<li><strong><code>.docx</code> / <code>.pptx</code> での安全なフォールバック</strong>: Word（<code>.docx</code>）および PowerPoint（<code>.pptx</code>）出力は数式レンダリングの対象外としつつ、<code>_</code> の斜体化や隠し DOM によるテキスト二重抽出を防ぐプレーン LaTeX テキスト出力へ安全にフォールバックします。</li>
+</ul>
+<h4>2. <code>drawlib.text.text_latex()</code> の追加とリテラル <code>$</code> の安全保護（<code>drawlib.text</code>, <code>_core/l4_canvas/</code>）</h4>
+<ul>
+<li><strong>新 API <code>text_latex(xy, text, *, style)</code></strong>: Matplotlib の <code>mathtext</code> エンジンを用いて、図面キャンバス上に数式をベクター描画します（外側の <code>$...$</code> や <code>$$...$$</code> デリミタは省略可能で自動正規化されます）。</li>
+<li><strong>通常テキスト・図形ラベルの <code>parse_math=False</code> 化</strong>: <code>text()</code>・<code>text_vertical()</code>・図形内テキストでは暗黙の <code>mathtext</code> 解釈を無効化し、<code>$100</code> や <code>$HOME</code> といった通常の <code>$</code> 記号が崩れずそのまま表示されるようにしました。（※移行メモ: 従来 <code>text()</code> 内に <code>$...$</code> で数式を書いていた場合は <code>text_latex()</code> へ切り替えてください。）</li>
+</ul>
+<h4>3. 図解カード CSS・スターター <code>_assets/</code>・ガイド・AI ルール改善（<code>_templates/</code>, <code>docs_src/</code>, <code>_rules/</code>）</h4>
+<ul>
+<li><strong>フラットな図解カードスタイル</strong>: テンプレート CSS および公式ドキュメント用スタイルシートの <code>.drawlib-image</code> / <code>.drawlib-figure</code> から <code>box-shadow</code> を削除し、ライト・ダーク両テーマに馴染む中間グレーのボーダー（<code>1px solid rgba(148, 163, 184, 0.35)</code>）へ統一しました。</li>
+<li><strong>スターター <code>_assets/</code> の整理</strong>: デモ用 <code>linux.png</code> を削除し、1200×630 のスターター用 <code>ogp.png</code> を各プロジェクトテンプレートおよび README に追加しました。</li>
+<li><strong>ドキュメント・AI ルール拡充</strong>: Google Drive（<code>rclone</code>）＋ Colab ガイドへ専用 GCP OAuth クライアント作成手順・Colab MIME タイプ設定・FastAPI ライブデモリンクを追記し、<code>text_latex()</code> のドキュメントを追加しました。さらに組み込み AI ルールへ「スライド執筆前のユーザー対話・少なめデフォルト（<code>slide-guide</code>, <code>project-slide</code>）」「CJK 括弧周りの <code>**</code> 強調境界ルール（<code>project-overview</code>, <code>project-site</code>）」「ノートブックごとの明示的 <code>pip install</code> ルール（<code>project-jupyter</code>）」を追記しました。</li>
+</ul>
+<hr />
 <h2>バージョン 0.3.15</h2>
 <p><em>リリース日: 2026/11/20</em></p>
 <p>バージョン 0.3.15 では、<strong><code>jupyter</code> プロジェクトのマルチターゲットビルドを綺麗に分離</strong>（<code>build jupyter</code> = 単体 <code>.ipynb</code> のみ、<code>build html</code> = <code>.ipynb</code> 同梱 2 カラム HTML プレビュー、<code>build image</code> = 図解画像抽出に対応）するとともに、<strong>Jupyter HTML プレビューの図解・折りたたみコードブロック CSS スタイリングを改善</strong>し、クローズド環境向けの日英バイリンガル <strong>Google Drive（<code>rclone</code>）＋ Google Colab 共有ガイド</strong> を追加しました。</p>
@@ -903,7 +898,7 @@
 <h3>ハイライトと新機能</h3>
 <h4>1. 箱ひげ図・ストリッププロット・ハイブリッド重ね描き（<code>drawlib.charts.box</code>, <code>BoxChart</code>, <code>BoxStats</code>）</h4>
 <ul>
-<li><strong>1 クラス 3 モードの分布可視化ビルダ（<code>show_box</code>, <code>show_points</code>, <code>show_outliers</code>, <code>show_mean</code>）</strong>: カテゴリ別の数値分布を <strong>箱ひげ図</strong>（<code>show_box=True, show_points=False</code>）、<strong>1D／ジッター付きストリッププロット</strong>（<code>show_box=False, show_points=True</code>）、および <strong>$N = 5 \sim 30$ のベンチマーク評価に最適な箱ひげ＋実測点ハイブリッド重ね描き</strong>（<code>show_box=True, show_points=True</code>）として宣言的に描画できます（<code>BoxChart</code> 全体のデフォルト指定および <code>add_series(...)</code> 単位での個別上書きに対応）。</li>
+<li><strong>1 クラス 3 モードの分布可視化ビルダ（<code>show_box</code>, <code>show_points</code>, <code>show_outliers</code>, <code>show_mean</code>）</strong>: カテゴリ別の数値分布を <strong>箱ひげ図</strong>（<code>show_box=True, show_points=False</code>）、<strong>1D／ジッター付きストリッププロット</strong>（<code>show_box=False, show_points=True</code>）、および <strong><span class="drawlib-math-inline" data-math="N = 5 \sim 30">$N = 5 \sim 30$</span> のベンチマーク評価に最適な箱ひげ＋実測点ハイブリッド重ね描き</strong>（<code>show_box=True, show_points=True</code>）として宣言的に描画できます（<code>BoxChart</code> 全体のデフォルト指定および <code>add_series(...)</code> 単位での個別上書きに対応）。</li>
 <li><strong>生データ配列と事前集計 <code>BoxStats</code> のハイブリッド入力（<code>whisker_mode=&quot;iqr&quot; | &quot;min_max&quot; | &quot;percentile&quot;</code>）</strong>: 生データ配列（<code>Sequence[float]</code>）からの Pure Python 四分位・外れ値自動算出（<code>iqr_k=1.5</code> の Tukey 方式、最小最大 <code>min_max</code>、テールレイテンシ向け <code>whisker_percentiles=(5.0, 95.0)</code>）に加え、BigQuery や Cloud Monitoring から取得した集計値 <code>BoxStats(min=..., q1=..., median=..., q3=..., max=..., mean=..., outliers=...)</code> の直接描画をサポートします。</li>
 <li><strong>決定論的ジッターと単一 <code>Style</code> からの高コントラスト自動導出</strong>: <code>(jitter_seed, series_idx, category_idx)</code> ごとに独立した 32bit 整数ミキシングで乱数を分離することで Git 差分やアニメーション時の点シャッフルを完全に防止し、単一 <code>Style</code>（<code>Styles.PrimaryNeutral</code>・<code>Styles.PrimaryFlat</code> 等）からの箱・ひげ・中央値・マーカー色の自動導出、縦向き／横向き配置、<code>scale=&quot;log&quot;</code> 対数軸、<code>draw_ratio</code> 部分描画、および <code>drawlib rules show lib-charts-box</code> に対応しました。</li>
 </ul>

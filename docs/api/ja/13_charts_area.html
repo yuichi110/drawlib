@@ -63,35 +63,26 @@
     
     <link rel="stylesheet" href="style.css">
     
+    <link rel="stylesheet" href="../_assets/katex/katex.min.css">
+    <script defer src="../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Drawlib で構築された公式 API・CLI リファレンス（<code>type = "catalog"</code>）
-            </span>
-            <span class="demo-banner-links">
-                <a href="../../ja/index.html">User Guide</a>
-                <span class="demo-banner-sep">·</span>
-                <strong>API Reference</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/ja/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar" id="catalog-sidebar">
@@ -119,7 +110,7 @@
                 
                 <a href="index.html" class="sidebar-version-badge">
                     <span class="sidebar-version-dot"></span>
-                    <span>API リファレンス · v0.3.15</span>
+                    <span>API リファレンス · v0.3.16</span>
                 </a>
                 
                 
@@ -684,7 +675,7 @@
                             <svg class="catalog-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             <a href="03_lines_and_text.html" class="catalog-nav-cat-link">drawlib.lines &amp; drawlib.text（線・曲線・テキスト）</a>
                             
-                            <span class="catalog-nav-count">10</span>
+                            <span class="catalog-nav-count">11</span>
                             
                         </summary>
                         
@@ -777,6 +768,15 @@
                                     <span class="catalog-badge catalog-badge-def">def</span>
                                     
                                     <span class="catalog-nav-sym-text">text_vertical()</span>
+                                </a>
+                            </li>
+                            
+                            <li class="catalog-nav-subitem" data-sym="def text_latex()">
+                                <a href="03_lines_and_text.html#text-latex" class="catalog-nav-sublink">
+                                    
+                                    <span class="catalog-badge catalog-badge-def">def</span>
+                                    
+                                    <span class="catalog-nav-sym-text">text_latex()</span>
                                 </a>
                             </li>
                             
@@ -4529,7 +4529,7 @@
 </details>
 <hr />
 <h2 id="areachart" class="catalog-symbol-heading"><span class="catalog-badge catalog-badge-class">class</span><code class="catalog-sig"><span class="catalog-sig-name">AreaChart</span></code><a class="header-anchor" href="#areachart" aria-label="Permalink to AreaChart">#</a></h2>
-<p>ベースライン（$Y = 0$）または下位レイヤー上に塗りつぶしポリゴンを描画し、時系列・カテゴリ別のボリューム推移や内訳構成比を可視化する 2D 面グラフビルダーです。</p>
+<p>ベースライン（<span class="drawlib-math-inline" data-math="Y = 0">$Y = 0$</span>）または下位レイヤー上に塗りつぶしポリゴンを描画し、時系列・カテゴリ別のボリューム推移や内訳構成比を可視化する 2D 面グラフビルダーです。</p>
 <ul>
 <li><strong>座標アンカー</strong>: <code>draw(xy=..., align=&quot;bottom_left&quot;)</code> のデフォルトは<strong>左下 <code>(x0, y0)</code></strong>（<code>align=&quot;center&quot;</code> 指定時は中心）。</li>
 <li><strong>頂点数値ラベル</strong>: <code>value_text_style</code> とともに <code>show_points=True</code> かつ <code>point_shape != &quot;none&quot;</code> が指定された場合、<code>y_axis.format_value(v)</code> による数値ラベルが頂点上部に描画されます。</li>
@@ -4968,7 +4968,7 @@
 <tbody>
 <tr>
 <td style="text-align:left"><code>&quot;overlap&quot;</code></td>
-<td style="text-align:left">各系列をベースライン（$Y = 0$）から独立して描画し、半透明で重ね合わせます（デフォルト）。</td>
+<td style="text-align:left">各系列をベースライン（<span class="drawlib-math-inline" data-math="Y = 0">$Y = 0$</span>）から独立して描画し、半透明で重ね合わせます（デフォルト）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>&quot;stack&quot;</code></td>

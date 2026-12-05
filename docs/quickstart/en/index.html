@@ -55,39 +55,26 @@
     <link rel="stylesheet" href="style.css">
     
     
+    <link rel="stylesheet" href="../_assets/katex/katex.min.css">
+    <script defer src="../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body class="doc-body">
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Quickstart Onboarding Guide (<code>type = "doc"</code>) built with Drawlib
-            </span>
-            <span class="demo-banner-links">
-                <a href="../../index.html">User Guide</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <strong>Quickstart</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/en/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/quickstart_en.pdf">PDF</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/quickstart_en.docx">DOCX</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     <main class="main-container">
         
         <div class="doc-topbar">
@@ -1305,7 +1292,7 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 <h2>4.3 Vector Connectors (<code>drawlib.lines</code>) &amp; Geometry Helpers (<code>drawlib.math</code>)</h2>
 <p>To wire shapes together cleanly, <code>drawlib.lines</code> provides 1D stroke connectors while <code>drawlib.math</code> supplies pure-Python vector and interpolation math so you never have to hardcode fragile trigonometry.</p>
 <ul>
-<li><strong>Straight &amp; Polylines (<code>line</code>, <code>lines</code>, <code>lines_curved</code>)</strong>: <code>line(xy1, xy2, *, style, arrow_head=&quot;-&gt;&quot;)</code> draws a direct segment, <code>lines(xys, ...)</code> draws sharp orthogonal Manhattan routes, and <code>lines_curved(xys, r=3.5, ...)</code> rounds every interior polyline corner with fillet radius <code>r</code> (keep $r &lt; \frac{1}{2}\min |P_{i+1} - P_i|$). Every line function accepts <code>arrow_head</code> values <code>&quot;&quot;</code>, <code>&quot;-&quot;</code>, <code>&quot;-&gt;&quot;</code>, <code>&quot;&lt;-&quot;</code>, and <code>&quot;&lt;-&gt;&quot;</code>.</li>
+<li><strong>Straight &amp; Polylines (<code>line</code>, <code>lines</code>, <code>lines_curved</code>)</strong>: <code>line(xy1, xy2, *, style, arrow_head=&quot;-&gt;&quot;)</code> draws a direct segment, <code>lines(xys, ...)</code> draws sharp orthogonal Manhattan routes, and <code>lines_curved(xys, r=3.5, ...)</code> rounds every interior polyline corner with fillet radius <code>r</code> (keep <span class="drawlib-math-inline" data-math="r &lt; \frac{1}{2}\min \|P_{i+1} - P_i\|">$r &lt; \frac{1}{2}\min \|P_{i+1} - P_i\|$</span>). Every line function accepts <code>arrow_head</code> values <code>&quot;&quot;</code>, <code>&quot;-&quot;</code>, <code>&quot;-&gt;&quot;</code>, <code>&quot;&lt;-&quot;</code>, and <code>&quot;&lt;-&gt;&quot;</code>.</li>
 <li><strong>Arcs &amp; Bézier Curves (<code>line_curved</code>, <code>line_bezier1</code>, <code>line_bezier2</code>, <code>lines_bezier</code>, <code>line_arc</code>)</strong>: <code>line_curved(xy1, xy2, bend=0.22, ...)</code> bulges smoothly left (<code>bend &gt; 0</code>) or right (<code>bend &lt; 0</code>) of the travel vector—ideal for request/response pairs—while <code>lines_bezier(xy, path_points, ...)</code> chains straight <code>(x, y)</code>, quadratic <code>(cp, end)</code>, and cubic <code>(cp1, cp2, end)</code> segments in a single path.</li>
 <li><strong>Coordinate &amp; Trajectory Math (<code>drawlib.math</code>)</strong>:
 <ul>
@@ -3970,7 +3957,7 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 <ul>
 <li><strong>Slot-Preserving Reveals (<code>show=False</code>)</strong>: Passing <code>show=False</code> to <code>SmartArts</code> items (<code>ChevronProcess</code>, <code>Table</code>, <code>GridLayout</code>, <code>Cycle</code>) or toggling <code>node.show = False</code> on <code>Diagrams</code> (<code>FlowDiagram</code>, <code>ArchitectureDiagram</code>, <code>SequenceDiagram</code>) hides the element and its connected edges while keeping all column widths, coordinates, and spacing 100% locked across frames.</li>
 <li><strong>Smooth Chart Growth (<code>draw_ratio</code>)</strong>: Every chart series/slice/task (<code>LineChart</code>, <code>BarChart</code>, <code>AreaChart</code>, <code>PieChart</code>, <code>GanttChart</code>) exposes <code>s.draw_ratio</code> (<code>0.0</code> to <code>1.0</code>) and <code>s.draw_direction</code> (<code>&quot;bottom_to_top&quot;</code> or <code>&quot;left_to_right&quot;</code>) with locked <code>min_value</code> / <code>max_value</code> axes.</li>
-<li><strong>Motion &amp; Color Interpolation</strong>: Compute smooth trajectories (including eased ratios such as $t^2(3 - 2t)$) or waypoint steps with <code>drawlib.math.get_intermediate_points()</code> / <code>get_intermediate_path_points()</code>, and fade card fills via <code>drawlib.styles.get_intermediate_colors(c1, c2, num=..., include_ends=True)</code>.</li>
+<li><strong>Motion &amp; Color Interpolation</strong>: Compute smooth trajectories (including eased ratios such as <span class="drawlib-math-inline" data-math="t^2(3 - 2t)">$t^2(3 - 2t)$</span>) or waypoint steps with <code>drawlib.math.get_intermediate_points()</code> / <code>get_intermediate_path_points()</code>, and fade card fills via <code>drawlib.styles.get_intermediate_colors(c1, c2, num=..., include_ends=True)</code>.</li>
 </ul>
 <pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.anim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.canvas</span><span class="w"> </span><span class="kn">import</span> <span class="n">save</span><span class="p">,</span> <span class="n">setup</span>
@@ -4379,8 +4366,8 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 </tbody>
 </table>
 <h3>Why Omitting Pixel <code>width=</code> Caps Preserves <code>720pt</code> Typography</h3>
-<p>Drawlib's rendering engine normalizes every canvas (<code>setup(width=W, height=H)</code>) to a physical width of <strong><code>10 inches = 720 points</code></strong> regardless of whether <code>W=100</code> or <code>W=160</code>. When that image is displayed inside an HTML column of width $W_{\text{HTML}}$ (typically <code>~880px–960px</code>), an in-diagram <code>text_size</code> (in points) appears on screen at:</p>
-<p>$$\text{Rendered CSS Font Size (px)} = \text{text_size} \times \frac{W_{\text{HTML}}}{720}$$</p>
+<p>Drawlib's rendering engine normalizes every canvas (<code>setup(width=W, height=H)</code>) to a physical width of <strong><code>10 inches = 720 points</code></strong> regardless of whether <code>W=100</code> or <code>W=160</code>. When that image is displayed inside an HTML column of width <span class="drawlib-math-inline" data-math="W_{\text{HTML}}">$W_{\text{HTML}}$</span> (typically <code>~880px–960px</code>), an in-diagram <code>text_size</code> (in points) appears on screen at:</p>
+<div class="drawlib-math-display" data-math="\text{Rendered CSS Font Size (px)} = \text{text\_size} \times \frac{W_{\text{HTML}}}{720}">$$\text{Rendered CSS Font Size (px)} = \text{text\_size} \times \frac{W_{\text{HTML}}}{720}$$</div>
 <ul>
 <li><strong>Without pixel caps (<code>100%</code> column width, <code>~900px</code>)</strong>: <code>text_size=11.0</code> renders at <code>11.0 × 900 / 720 = 13.75px</code>, harmonizing naturally with <code>16px</code> HTML body prose and A4 PDF text.</li>
 <li><strong>With hardcoded narrow caps (<code>width=500px</code> or <code>600px</code> — Forbidden)</strong>: Shrinking the image container to <code>500px</code> crushes <code>text_size=11.0</code> down to <code>7.6px</code>, making labels unreadable even when the standalone PNG looked fine in isolation. Always omit pixel <code>width=</code> caps on fences and keep <code>text_size &gt;= 10.0</code>.</li>

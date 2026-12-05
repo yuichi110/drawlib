@@ -1,5 +1,30 @@
 # リリースノートと移行ガイド
 
+## バージョン 0.3.16
+
+*リリース日: 2026/12/05*
+
+バージョン 0.3.16 では、**HTML・PDF ドキュメント向けのオフライン同梱 KaTeX 数式レンダリング** をサポートし、**`drawlib.text.text_latex()` の新設と通常テキストでのリテラル `$` 記号保護（`parse_math=False`）** を行いました。あわせて **図解カード CSS・スターター `_assets/` の整理** および **Google Drive（`rclone`）＋ Colab ガイド・AI エージェントルールの強化** を実施しています。
+
+---
+
+### ハイライトと改善点
+
+#### 1. オフライン同梱 KaTeX による数式レンダリング（`math_plugin.py`, `katex.py`, `parser_md.py`, `_templates/`）
+- **数式ページの自動検出と KaTeX 自動注入**: インライン数式（`$...$`）およびディスプレイ数式（`$$...$$`、```` ```math ````）の Markdown パースに対応しました（`$100` などの通貨表記・`$HOME`・インラインコード内への誤爆を防止）。同梱の KaTeX（`katex.min.js`・`katex.min.css`・WOFF2 フォント 20 種）は数式を含むページ／ビルド出力にのみ `_assets/katex/` へ自動配置され、完全オフラインで描画されます（HTML / A4 PDF / Slide HTML・PDF / Jupyter HTML プレビュー対応）。
+- **`.docx` / `.pptx` での安全なフォールバック**: Word（`.docx`）および PowerPoint（`.pptx`）出力は数式レンダリングの対象外としつつ、`_` の斜体化や隠し DOM によるテキスト二重抽出を防ぐプレーン LaTeX テキスト出力へ安全にフォールバックします。
+
+#### 2. `drawlib.text.text_latex()` の追加とリテラル `$` の安全保護（`drawlib.text`, `_core/l4_canvas/`）
+- **新 API `text_latex(xy, text, *, style)`**: Matplotlib の `mathtext` エンジンを用いて、図面キャンバス上に数式をベクター描画します（外側の `$...$` や `$$...$$` デリミタは省略可能で自動正規化されます）。
+- **通常テキスト・図形ラベルの `parse_math=False` 化**: `text()`・`text_vertical()`・図形内テキストでは暗黙の `mathtext` 解釈を無効化し、`$100` や `$HOME` といった通常の `$` 記号が崩れずそのまま表示されるようにしました。（※移行メモ: 従来 `text()` 内に `$...$` で数式を書いていた場合は `text_latex()` へ切り替えてください。）
+
+#### 3. 図解カード CSS・スターター `_assets/`・ガイド・AI ルール改善（`_templates/`, `docs_src/`, `_rules/`）
+- **フラットな図解カードスタイル**: テンプレート CSS および公式ドキュメント用スタイルシートの `.drawlib-image` / `.drawlib-figure` から `box-shadow` を削除し、ライト・ダーク両テーマに馴染む中間グレーのボーダー（`1px solid rgba(148, 163, 184, 0.35)`）へ統一しました。
+- **スターター `_assets/` の整理**: デモ用 `linux.png` を削除し、1200×630 のスターター用 `ogp.png` を各プロジェクトテンプレートおよび README に追加しました。
+- **ドキュメント・AI ルール拡充**: Google Drive（`rclone`）＋ Colab ガイドへ専用 GCP OAuth クライアント作成手順・Colab MIME タイプ設定・FastAPI ライブデモリンクを追記し、`text_latex()` のドキュメントを追加しました。さらに組み込み AI ルールへ「スライド執筆前のユーザー対話・少なめデフォルト（`slide-guide`, `project-slide`）」「CJK 括弧周りの `**` 強調境界ルール（`project-overview`, `project-site`）」「ノートブックごとの明示的 `pip install` ルール（`project-jupyter`）」を追記しました。
+
+---
+
 ## バージョン 0.3.15
 
 *リリース日: 2026/11/20*

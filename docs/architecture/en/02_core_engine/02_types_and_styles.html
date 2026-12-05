@@ -61,35 +61,26 @@
     <link rel="stylesheet" href="../style.css">
     
     
+    <link rel="stylesheet" href="../../_assets/katex/katex.min.css">
+    <script defer src="../../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Internal Architecture Specification (<code>type = "site"</code>) built with Drawlib
-            </span>
-            <span class="demo-banner-links">
-                <a href="../../../index.html">User Guide</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../api/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <strong>Architecture</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../quickstart/en/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../about-drawlib/en/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../jupyter/en/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -114,7 +105,7 @@
             <div class="sidebar-subbar">
                 <a href="https://www.drawlib.com/en/01_getting_started/release_notes.html" target="_blank" rel="noopener noreferrer" class="sidebar-version-badge" title="Architecture Specification · View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">Architecture · v0.3.15</span>
+                    <span class="sidebar-version-text">Architecture · v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -533,7 +524,7 @@
 <li><strong><code>_core/l2_types</code> (Guarded Domain Primitives)</strong>:
 <ul>
 <li><strong>Geometry Tuples</strong>: <code>Coordinate = tuple[float, float]</code>, <code>Coordinates = list[Coordinate]</code>, plus quadratic and cubic spline control tuples (<code>Bezier2</code>, <code>Bezier3</code>).</li>
-<li><strong>Constrained Scalars &amp; Literals</strong>: <code>PosInt</code>, <code>PosFloat</code>, <code>Ratio</code> ($[0.0, 1.0]$), <code>Alpha</code>, <code>Bend</code> ($(-2.0, 2.0)$), <code>ShapeRadius</code> (<code>PosFloat | tuple[PosFloat, ...]</code>), <code>LineStyle</code> (<code>&quot;solid&quot; | &quot;dashed&quot; | &quot;dotted&quot; | &quot;dashdot&quot;</code>), and <code>ArrowHead</code> (<code>&quot;&quot; | &quot;-&gt;&quot; | &quot;&lt;-&quot; | &quot;&lt;-&gt;&quot;</code>).</li>
+<li><strong>Constrained Scalars &amp; Literals</strong>: <code>PosInt</code>, <code>PosFloat</code>, <code>Ratio</code> (<span class="drawlib-math-inline" data-math="[0.0, 1.0]">$[0.0, 1.0]$</span>), <code>Alpha</code>, <code>Bend</code> (<span class="drawlib-math-inline" data-math="(-2.0, 2.0)">$(-2.0, 2.0)$</span>), <code>ShapeRadius</code> (<code>PosFloat | tuple[PosFloat, ...]</code>), <code>LineStyle</code> (<code>&quot;solid&quot; | &quot;dashed&quot; | &quot;dotted&quot; | &quot;dashdot&quot;</code>), and <code>ArrowHead</code> (<code>&quot;&quot; | &quot;-&gt;&quot; | &quot;&lt;-&quot; | &quot;&lt;-&gt;&quot;</code>).</li>
 </ul>
 </li>
 <li><strong><code>_core/l3_colors</code> &amp; <code>drawlib.preset_colors</code></strong>:

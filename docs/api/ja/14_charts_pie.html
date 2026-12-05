@@ -63,35 +63,26 @@
     
     <link rel="stylesheet" href="style.css">
     
+    <link rel="stylesheet" href="../_assets/katex/katex.min.css">
+    <script defer src="../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Drawlib で構築された公式 API・CLI リファレンス（<code>type = "catalog"</code>）
-            </span>
-            <span class="demo-banner-links">
-                <a href="../../ja/index.html">User Guide</a>
-                <span class="demo-banner-sep">·</span>
-                <strong>API Reference</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/ja/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar" id="catalog-sidebar">
@@ -119,7 +110,7 @@
                 
                 <a href="index.html" class="sidebar-version-badge">
                     <span class="sidebar-version-dot"></span>
-                    <span>API リファレンス · v0.3.15</span>
+                    <span>API リファレンス · v0.3.16</span>
                 </a>
                 
                 
@@ -684,7 +675,7 @@
                             <svg class="catalog-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             <a href="03_lines_and_text.html" class="catalog-nav-cat-link">drawlib.lines &amp; drawlib.text（線・曲線・テキスト）</a>
                             
-                            <span class="catalog-nav-count">10</span>
+                            <span class="catalog-nav-count">11</span>
                             
                         </summary>
                         
@@ -777,6 +768,15 @@
                                     <span class="catalog-badge catalog-badge-def">def</span>
                                     
                                     <span class="catalog-nav-sym-text">text_vertical()</span>
+                                </a>
+                            </li>
+                            
+                            <li class="catalog-nav-subitem" data-sym="def text_latex()">
+                                <a href="03_lines_and_text.html#text-latex" class="catalog-nav-sublink">
+                                    
+                                    <span class="catalog-badge catalog-badge-def">def</span>
+                                    
+                                    <span class="catalog-nav-sym-text">text_latex()</span>
                                 </a>
                             </li>
                             
@@ -4554,10 +4554,10 @@
 </ul>
 <hr />
 <h2 id="piechart" class="catalog-symbol-heading"><span class="catalog-badge catalog-badge-class">class</span><code class="catalog-sig"><span class="catalog-sig-name">PieChart</span></code><a class="header-anchor" href="#piechart" aria-label="Permalink to PieChart">#</a></h2>
-<p>全体（$100%$）に対する各要素の構成比を可視化する 2D 円グラフ・ドーナツグラフビルダーです。</p>
+<p>全体（<span class="drawlib-math-inline" data-math="100\%">$100\%$</span>）に対する各要素の構成比を可視化する 2D 円グラフ・ドーナツグラフビルダーです。</p>
 <ul>
 <li><strong>座標アンカー</strong>: <code>draw(xy=..., align=&quot;bottom_left&quot;)</code> のデフォルトは<strong>左下 <code>(x0, y0)</code></strong>（<code>align=&quot;center&quot;</code> 指定時は中心）。</li>
-<li><strong>狭小スライスの文字重なり防止</strong>: 合計の $4%$ 未満のスライスでは、ラベル同士の衝突を防ぐためインライン数値ラベル（<code>value_text_style</code>）が自動的に省略されます。</li>
+<li><strong>狭小スライスの文字重なり防止</strong>: 合計の <span class="drawlib-math-inline" data-math="4\%">$4\%$</span> 未満のスライスでは、ラベル同士の衝突を防ぐためインライン数値ラベル（<code>value_text_style</code>）が自動的に省略されます。</li>
 </ul>
 <pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">PieChart</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -4617,7 +4617,7 @@
 <td style="text-align:left"><code>value_text_style</code></td>
 <td style="text-align:left"><code>Style | None</code></td>
 <td style="text-align:left"><code>None</code></td>
-<td style="text-align:left">スライス上の構成比ラベル（$4%$ 以上）の文字スタイル。<code>None</code> の場合は非表示。</td>
+<td style="text-align:left">スライス上の構成比ラベル（<span class="drawlib-math-inline" data-math="4\%">$4\%$</span> 以上）の文字スタイル。<code>None</code> の場合は非表示。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>value_format</code></td>

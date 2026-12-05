@@ -396,6 +396,7 @@
     const trigger = (container.getAttribute('data-anim-trigger') || 'auto').toLowerCase();
     const loopMode = (container.getAttribute('data-anim-loop') || 'infinite').toLowerCase();
     const rawPause = container.getAttribute('data-anim-pause') || '';
+    const rawStaticFrame = (container.getAttribute('data-static-frame') || 'last').trim().toLowerCase();
     const pauseFrames = new Set();
     const loopRanges = [];
     rawPause.split(',').forEach(token => {
@@ -624,6 +625,40 @@
       setState('READY');
     }
 
+    function resolveStaticFrameIndex() {
+      if (!frames.length) return 0;
+      if (rawStaticFrame === 'first') return 0;
+      if (rawStaticFrame === 'last') return frames.length - 1;
+      const parsed = parseInt(rawStaticFrame, 10);
+      if (isNaN(parsed)) return frames.length - 1;
+      const idx = parsed < 0 ? (frames.length + parsed) : parsed;
+      return Math.max(0, Math.min(frames.length - 1, idx));
+    }
+
+    let prePrintFrame = null;
+    let prePrintWasPlaying = false;
+
+    function onBeforePrint() {
+      if (!frames.length) return;
+      prePrintFrame = currentFrame;
+      prePrintWasPlaying = (state === 'PLAYING' || state === 'LOOPING');
+      clearTimer();
+      drawFrame(resolveStaticFrameIndex());
+    }
+
+    function onAfterPrint() {
+      if (!frames.length || prePrintFrame === null) return;
+      const restoreIdx = prePrintFrame;
+      const wasPlaying = prePrintWasPlaying;
+      prePrintFrame = null;
+      prePrintWasPlaying = false;
+      if (wasPlaying) {
+        stepToFrame(restoreIdx);
+      } else {
+        drawFrame(restoreIdx);
+      }
+    }
+
     container.addEventListener('click', (e) => handleClick(e, false));
 
     const readyPromise = decodeAnimationFrames(src, base64Data).then(decoded => {
@@ -644,6 +679,8 @@
       readyPromise,
       onSlideEnter,
       onSlideLeave,
+      onBeforePrint,
+      onAfterPrint,
       handleClick,
       getState: () => state
     };
@@ -1144,10 +1181,7 @@
     }
 
     const windowWidth = window.innerWidth;
-    const bannerEl = document.querySelector('.demo-banner');
-    const bannerH = (bannerEl && !document.fullscreenElement && !isPresenterMode) ? (bannerEl.offsetHeight || 38) : 0;
-    document.documentElement.style.setProperty('--demo-banner-h', `${bannerH}px`);
-    const windowHeight = Math.max(100, window.innerHeight - bannerH);
+    const windowHeight = window.innerHeight;
 
     const scaleX = windowWidth / STAGE_WIDTH;
     const scaleY = windowHeight / STAGE_HEIGHT;
@@ -1431,9 +1465,19 @@
 
   // Lifecycle initialization
   window.addEventListener('resize', updateScale);
-  window.addEventListener('load', updateScale);
-  document.addEventListener('fullscreenchange', updateScale);
   window.addEventListener('hashchange', initFromHash);
+  window.addEventListener('beforeprint', () => {
+    slideAnimPlayers.forEach(players => {
+      players.forEach(p => p.onBeforePrint());
+    });
+    syncOverviewCanvases();
+  });
+  window.addEventListener('afterprint', () => {
+    slideAnimPlayers.forEach(players => {
+      players.forEach(p => p.onAfterPrint());
+    });
+    syncOverviewCanvases();
+  });
   window.addEventListener('DOMContentLoaded', () => {
     initOverviewThumbs();
     if (isPresenterMode) {

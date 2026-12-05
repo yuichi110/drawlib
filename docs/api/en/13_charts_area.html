@@ -61,35 +61,26 @@
     
     <link rel="stylesheet" href="style.css">
     
+    <link rel="stylesheet" href="../_assets/katex/katex.min.css">
+    <script defer src="../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Official API &amp; CLI Specification (<code>type = "catalog"</code>) built with Drawlib
-            </span>
-            <span class="demo-banner-links">
-                <a href="../../index.html">User Guide</a>
-                <span class="demo-banner-sep">·</span>
-                <strong>API Reference</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/en/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/en/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar" id="catalog-sidebar">
@@ -117,7 +108,7 @@
                 
                 <a href="index.html" class="sidebar-version-badge">
                     <span class="sidebar-version-dot"></span>
-                    <span>API Reference · v0.3.15</span>
+                    <span>API Reference · v0.3.16</span>
                 </a>
                 
                 
@@ -682,7 +673,7 @@
                             <svg class="catalog-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             <a href="03_lines_and_text.html" class="catalog-nav-cat-link">drawlib.lines &amp; drawlib.text</a>
                             
-                            <span class="catalog-nav-count">10</span>
+                            <span class="catalog-nav-count">11</span>
                             
                         </summary>
                         
@@ -775,6 +766,15 @@
                                     <span class="catalog-badge catalog-badge-def">def</span>
                                     
                                     <span class="catalog-nav-sym-text">text_vertical()</span>
+                                </a>
+                            </li>
+                            
+                            <li class="catalog-nav-subitem" data-sym="def text_latex()">
+                                <a href="03_lines_and_text.html#text-latex" class="catalog-nav-sublink">
+                                    
+                                    <span class="catalog-badge catalog-badge-def">def</span>
+                                    
+                                    <span class="catalog-nav-sym-text">text_latex()</span>
                                 </a>
                             </li>
                             
@@ -4527,7 +4527,7 @@
 </details>
 <hr />
 <h2 id="areachart" class="catalog-symbol-heading"><span class="catalog-badge catalog-badge-class">class</span><code class="catalog-sig"><span class="catalog-sig-name">AreaChart</span></code><a class="header-anchor" href="#areachart" aria-label="Permalink to AreaChart">#</a></h2>
-<p>2D area chart builder visualizing quantitative volume and stream contributions through shaded polygons anchored to the baseline ($Y = 0$) or stacked cumulatively.</p>
+<p>2D area chart builder visualizing quantitative volume and stream contributions through shaded polygons anchored to the baseline (<span class="drawlib-math-inline" data-math="Y = 0">$Y = 0$</span>) or stacked cumulatively.</p>
 <ul>
 <li><strong>Coordinate Anchor</strong>: <strong>Bottom-Left <code>(x0, y0)</code></strong> by default in <code>draw(xy=..., align=&quot;bottom_left&quot;)</code>, or geometric center when <code>align=&quot;center&quot;</code>.</li>
 <li><strong>Vertex Value Labels</strong>: Rendered via <code>y_axis.format_value(v)</code> when <code>value_text_style</code> is provided alongside <code>show_points=True</code> and <code>point_shape != &quot;none&quot;</code>.</li>
@@ -4593,7 +4593,7 @@
 <td style="text-align:left"><code>mode</code></td>
 <td style="text-align:left"><code>Mode</code></td>
 <td style="text-align:left"><code>&quot;overlap&quot;</code></td>
-<td style="text-align:left">Area polygon composition mode (<code>&quot;overlap&quot;</code> independent from $Y=0$ or <code>&quot;stack&quot;</code> cumulative).</td>
+<td style="text-align:left">Area polygon composition mode (<code>&quot;overlap&quot;</code> independent from <span class="drawlib-math-inline" data-math="Y=0">$Y=0$</span> or <code>&quot;stack&quot;</code> cumulative).</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>fill_alpha</code></td>
@@ -4966,7 +4966,7 @@
 <tbody>
 <tr>
 <td style="text-align:left"><code>&quot;overlap&quot;</code></td>
-<td style="text-align:left">Anchors every series independently to the baseline ($Y = 0$) with semi-transparent overlap <em>(default)</em>.</td>
+<td style="text-align:left">Anchors every series independently to the baseline (<span class="drawlib-math-inline" data-math="Y = 0">$Y = 0$</span>) with semi-transparent overlap <em>(default)</em>.</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>&quot;stack&quot;</code></td>

@@ -327,3 +327,24 @@ def text_vertical(
 | `xy` | `Coordinate` | *Required* | Anchor coordinate `(x, y)` (**Center `(cx, cy)`** by default; vertical alignment controlled via `valign`). |
 | `text` | `str` | *Required* | String whose characters are stacked vertically from top to bottom. |
 | `style` | `Style` | *Required* | Keyword-only typography `Style` (`text_size`, `text_color`, `text_font`, `valign`, `angle`, `text_bg_*`). |
+
+---
+
+## `def` text_latex(xy, text, *, style)
+
+Draw LaTeX mathematical expressions on the canvas using Matplotlib's built-in `mathtext` engine (`drawlib.text`). Outer `$...$` or `$$...$$` delimiters are optional and normalized automatically, while standard `text()` keeps `parse_math=False` so literal `$` characters remain untouched.
+
+```python
+def text_latex(
+    xy: Coordinate,
+    text: str,
+    *,
+    style: Style,
+) -> None
+```
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `xy` | `Coordinate` | *Required* | Anchor coordinate `(x, y)` (**Center `(cx, cy)`** by default; override via `style.patch(halign=..., valign=...)`). |
+| `text` | `str` | *Required* | LaTeX math expression string (outer `$...$` / `$$...$$` delimiters optional). |
+| `style` | `Style` | *Required* | Keyword-only typography `Style` (`text_size`, `text_color`, `halign`, `valign`, `angle`, `text_bg_*`). |

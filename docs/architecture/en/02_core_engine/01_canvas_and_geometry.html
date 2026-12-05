@@ -61,35 +61,26 @@
     <link rel="stylesheet" href="../style.css">
     
     
+    <link rel="stylesheet" href="../../_assets/katex/katex.min.css">
+    <script defer src="../../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Internal Architecture Specification (<code>type = "site"</code>) built with Drawlib
-            </span>
-            <span class="demo-banner-links">
-                <a href="../../../index.html">User Guide</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../api/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <strong>Architecture</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../quickstart/en/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../about-drawlib/en/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../jupyter/en/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -114,7 +105,7 @@
             <div class="sidebar-subbar">
                 <a href="https://www.drawlib.com/en/01_getting_started/release_notes.html" target="_blank" rel="noopener noreferrer" class="sidebar-version-badge" title="Architecture Specification · View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">Architecture · v0.3.15</span>
+                    <span class="sidebar-version-text">Architecture · v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -390,7 +381,7 @@
 <li><strong>Origin <code>(0, 0)</code></strong> sits at the <strong>bottom-left corner</strong> of the canvas.</li>
 <li><strong><code>+X</code></strong> increases rightward from <code>0</code> to <code>width</code> (<code>W</code>).</li>
 <li><strong><code>+Y</code></strong> increases upward from <code>0</code> to <code>height</code> (<code>H</code>).</li>
-<li><strong>Angles</strong> follow counter-clockwise trigonometry ($0^\circ$ East, $90^\circ$ North) modulo $360^\circ$.</li>
+<li><strong>Angles</strong> follow counter-clockwise trigonometry (<span class="drawlib-math-inline" data-math="0^\circ">$0^\circ$</span> East, <span class="drawlib-math-inline" data-math="90^\circ">$90^\circ$</span> North) modulo <span class="drawlib-math-inline" data-math="360^\circ">$360^\circ$</span>.</li>
 </ul>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/02_core_engine/01_canvas_and_geometry/cartesian_coordinate_space.png" alt="01_canvas_and_geometry_2" />
@@ -489,7 +480,7 @@
 </tr>
 </tbody>
 </table>
-<p>To center a bottom-left anchored component of width $w$ horizontally on a canvas of width $W$, either pass <code>align=&quot;center&quot;</code> with <code>xy=(W / 2, H / 2)</code> or compute $x_0 = (W - w) / 2$.</p>
+<p>To center a bottom-left anchored component of width <span class="drawlib-math-inline" data-math="w">$w$</span> horizontally on a canvas of width <span class="drawlib-math-inline" data-math="W">$W$</span>, either pass <code>align=&quot;center&quot;</code> with <code>xy=(W / 2, H / 2)</code> or compute <span class="drawlib-math-inline" data-math="x_0 = (W - w) / 2">$x_0 = (W - w) / 2$</span>.</p>
 <hr />
 <h2>3. Details: L4 Canvas Mixin Hierarchy &amp; Transform Engine</h2>
 <h3>3.1. Cooperative 10-Mixin Diamond Inheritance (<code>_core/l4_canvas/_canvas.py</code>)</h3>
@@ -632,20 +623,19 @@
 <h3>3.2. Physical <code>10.0</code>-Inch Width &amp; <code>720pt</code> Typography Invariant</h3>
 <p>Rather than resizing physical figure width arbitrarily, <code>CanvasBase</code> locks <code>FIGURE_WIDTH_INCHES = 10.0</code> (<code>POINTS_PER_INCH = 72.0</code>):</p>
 <ul>
-<li><strong>Physical Dimensions</strong>: Figure width is fixed at $10.0\text{ in}$ across $[0, \text{width}]$, and figure height scales proportionally as $\text{height} \times 10.0 / \text{width}$ inches at <code>dpi</code> pixels per inch (<code>DEFAULT_DPI = 100</code>).</li>
-<li><strong>Typographic Scaling Formula</strong>: Because $10.0\text{ in} = 720\text{ pt}$, any <code>Style(text_size=s)</code> occupies $s \times \text{width} / 720$ logical canvas units vertically, and renders in browser CSS pixels at:
-$$\text{Browser Font Size (px)} = \text{text_size} \times \frac{\text{Displayed Width (px)}}{720.0}$$
+<li><strong>Physical Dimensions</strong>: Figure width is fixed at <span class="drawlib-math-inline" data-math="10.0\text{ in}">$10.0\text{ in}$</span> across <span class="drawlib-math-inline" data-math="[0, \text{width}]">$[0, \text{width}]$</span>, and figure height scales proportionally as <span class="drawlib-math-inline" data-math="\text{height} \times 10.0 / \text{width}">$\text{height} \times 10.0 / \text{width}$</span> inches at <code>dpi</code> pixels per inch (<code>DEFAULT_DPI = 100</code>).</li>
+<li><strong>Typographic Scaling Formula</strong>: Because <span class="drawlib-math-inline" data-math="10.0\text{ in} = 720\text{ pt}">$10.0\text{ in} = 720\text{ pt}$</span>, any <code>Style(text_size=s)</code> occupies <span class="drawlib-math-inline" data-math="s \times \text{width} / 720">$s \times \text{width} / 720$</span> logical canvas units vertically, and renders in browser CSS pixels at:<div class="drawlib-math-display" data-math="\text{Browser Font Size (px)} = \text{text\_size} \times \frac{\text{Displayed Width (px)}}{720.0}">$$\text{Browser Font Size (px)} = \text{text\_size} \times \frac{\text{Displayed Width (px)}}{720.0}$$</div>
 On compact canvases (<code>width = 100..125</code>), <code>text_size = 10.5</code>–<code>12.0</code> matches <code>16px</code> HTML body text without manual font math.</li>
 </ul>
 <h3>3.3. Affine Transform Stack &amp; <code>_TransformArtistList</code></h3>
 <p>High-level components (<code>SmartArts</code>, <code>Charts</code>, <code>Diagrams</code>) support proportional <code>scale</code> and local coordinate offsets without rewriting primitive math:</p>
 <ul>
-<li><strong><code>canvas.transform(origin=(ox, oy), scale=s, translate=(dx, dy))</code></strong>: Computes cumulative similarity parameters $(s_{\text{comp}}, tx_{\text{comp}}, ty_{\text{comp}})$ and pushes them onto <code>_transform_stack</code>, popping cleanly in a <code>finally:</code> block.</li>
+<li><strong><code>canvas.transform(origin=(ox, oy), scale=s, translate=(dx, dy))</code></strong>: Computes cumulative similarity parameters <span class="drawlib-math-inline" data-math="(s_{\text{comp}}, tx_{\text{comp}}, ty_{\text{comp}})">$(s_{\text{comp}}, tx_{\text{comp}}, ty_{\text{comp}})$</span> and pushes them onto <code>_transform_stack</code>, popping cleanly in a <code>finally:</code> block.</li>
 <li><strong><code>_TransformArtistList</code></strong>: Subclasses <code>list[Artist]</code> on <code>self._artists</code>. Whenever a primitive appends or extends Matplotlib patches (<code>PathPatch</code>, <code>FancyArrowPatch</code>, <code>Circle</code>, <code>Polygon</code>), <code>Text</code>, or <code>AnnotationBbox</code> images, <code>_TransformArtistList</code> intercepts the artist and scales vertices, radii, stroke widths, arrow <code>mutation_scale</code>, font sizes, and image <code>OffsetImage</code> zoom in-place.</li>
 </ul>
 <h3>3.4. Eager Initialization, Multi-Frame Flush &amp; Animation Hook</h3>
 <ul>
-<li><strong>Eager Default Plane</strong>: <code>CanvasBase.__init__()</code> immediately invokes <code>self.setup()</code>, creating a ready-to-use $100 \times 100$ canvas on module import.</li>
+<li><strong>Eager Default Plane</strong>: <code>CanvasBase.__init__()</code> immediately invokes <code>self.setup()</code>, creating a ready-to-use <span class="drawlib-math-inline" data-math="100 \times 100">$100 \times 100$</span> canvas on module import.</li>
 <li><strong>Non-Destructive Multi-Frame Flush</strong>: Calling <code>save()</code>, <code>show()</code>, or <code>get_dimage()</code> assigns sequential <code>zorder</code> values (<code>0..N-1</code>), strips margins (<code>tight_layout()</code> + <code>subplots_adjust(0, 1, 0, 1)</code>), rasterizes or serializes SVG (injecting <code>&lt;!-- drawlib-svg-fonts: ... --&gt;</code> metadata), and detaches artists from <code>self._ax</code> (<code>_remove_artists_from_ax()</code>).</li>
 <li><strong>Animation &amp; Full Reset</strong>: When <code>drawlib.anim.Animation</code> is active (<code>_active_animation</code>), <code>save()</code> delegates multi-frame <code>WebP</code>/<code>APNG</code> encoding to the animation controller and clears <code>_artists</code>. Calling <code>clear()</code> closes the Matplotlib figure and re-initializes <code>CanvasBase</code> back to system defaults.</li>
 </ul>

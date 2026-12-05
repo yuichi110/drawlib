@@ -70,35 +70,26 @@
     <link rel="stylesheet" href="../style.css">
     
     
+    <link rel="stylesheet" href="../../_assets/katex/katex.min.css">
+    <script defer src="../../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Drawlib で構築された公式ユーザーガイド（<code>type = "site"</code>）
-            </span>
-            <span class="demo-banner-links">
-                <strong>User Guide</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/ja/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/ja/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -124,7 +115,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.15</span>
+                    <span class="sidebar-version-text">v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -1126,19 +1117,19 @@
 <td style="text-align:left"><code>xy1</code></td>
 <td style="text-align:left"><code>tuple[float, float]</code></td>
 <td style="text-align:left"><em>必須</em></td>
-<td style="text-align:left">始点 $P_0$。</td>
+<td style="text-align:left">始点 <span class="drawlib-math-inline" data-math="P_0">$P_0$</span>。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>xy2</code></td>
 <td style="text-align:left"><code>tuple[float, float]</code></td>
 <td style="text-align:left"><em>必須</em></td>
-<td style="text-align:left">終点 $P_1$。</td>
+<td style="text-align:left">終点 <span class="drawlib-math-inline" data-math="P_1">$P_1$</span>。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>cp</code></td>
 <td style="text-align:left"><code>tuple[float, float]</code></td>
 <td style="text-align:left"><em>必須</em></td>
-<td style="text-align:left">出発時および到達時の接線方向を決定する 2 次制御点 $P_c$。</td>
+<td style="text-align:left">出発時および到達時の接線方向を決定する 2 次制御点 <span class="drawlib-math-inline" data-math="P_c">$P_c$</span>。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>style</code></td>
@@ -1204,13 +1195,13 @@
 <td style="text-align:left"><code>xy1</code></td>
 <td style="text-align:left"><code>tuple[float, float]</code></td>
 <td style="text-align:left"><em>必須</em></td>
-<td style="text-align:left">始点 $P_0$。</td>
+<td style="text-align:left">始点 <span class="drawlib-math-inline" data-math="P_0">$P_0$</span>。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>xy2</code></td>
 <td style="text-align:left"><code>tuple[float, float]</code></td>
 <td style="text-align:left"><em>必須</em></td>
-<td style="text-align:left">終点 $P_1$。</td>
+<td style="text-align:left">終点 <span class="drawlib-math-inline" data-math="P_1">$P_1$</span>。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>cp1</code></td>
@@ -1325,7 +1316,7 @@
   <figcaption class="drawlib-caption">2 つのサービス間を結ぶ直交 L 字ルーティング</figcaption>
 </figure>
 <h3>4.2. Z 字ルーティング／ドッグレッグ（90° 折れ 2 回）</h3>
-<p>中間チャネル $x_{\text{mid}}$ を経由して、段違いに配置された 2 つのコンポーネントを接続します。</p>
+<p>中間チャネル <span class="drawlib-math-inline" data-math="x_{\text{mid}}">$x_{\text{mid}}$</span> を経由して、段違いに配置された 2 つのコンポーネントを接続します。</p>
 <pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.canvas</span><span class="w"> </span><span class="kn">import</span> <span class="n">save</span><span class="p">,</span> <span class="n">setup</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">lines</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">rectangle</span>
@@ -1347,7 +1338,7 @@
 <hr />
 <h2>5. 高度な複合セグメント曲線と円弧コネクタ</h2>
 <h3>5.1. 角丸（フィレット）付き多点折れ線 (<code>lines_curved</code>)</h3>
-<p><code>lines_curved()</code> は <code>lines()</code> と同じ頂点リスト <code>xys</code> に加えて、角丸フィレット半径 <code>r</code> を受け取ります。内部の各屈曲頂点 $P_i$ が、半径 <code>r</code> の滑らかな 2 次ベジェ曲線ターンに自動的に置き換えられます。</p>
+<p><code>lines_curved()</code> は <code>lines()</code> と同じ頂点リスト <code>xys</code> に加えて、角丸フィレット半径 <code>r</code> を受け取ります。内部の各屈曲頂点 <span class="drawlib-math-inline" data-math="P_i">$P_i$</span> が、半径 <code>r</code> の滑らかな 2 次ベジェ曲線ターンに自動的に置き換えられます。</p>
 <pre><code class="language-python"><span class="n">lines_curved</span><span class="p">(</span>
     <span class="n">xys</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span>
     <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
@@ -1376,7 +1367,7 @@
 <td style="text-align:left"><code>r</code></td>
 <td style="text-align:left"><code>float</code></td>
 <td style="text-align:left"><em>必須</em></td>
-<td style="text-align:left">キャンバス単位での角丸フィレット半径（$r &gt; 0$）。</td>
+<td style="text-align:left">キャンバス単位での角丸フィレット半径（<span class="drawlib-math-inline" data-math="r &gt; 0">$r &gt; 0$</span>）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>style</code></td>
@@ -1394,7 +1385,7 @@
 </table>
 <blockquote>
 <p>[!TIP]
-<strong>フィレット半径の制約</strong>: 隣接する角丸同士の間に直線区間が残るよう、フィレット半径は最短セグメント長の半分未満（$r &lt; 0.5 \min_i |P_{i+1} - P_i|$）に収めてください（内部的にも Drawlib は各セグメント長の <code>0.5</code> 倍までにフィレット比率をクランプします）。</p>
+<strong>フィレット半径の制約</strong>: 隣接する角丸同士の間に直線区間が残るよう、フィレット半径は最短セグメント長の半分未満（<span class="drawlib-math-inline" data-math="r &lt; 0.5 \min_i \|P_{i+1} - P_i\|">$r &lt; 0.5 \min_i \|P_{i+1} - P_i\|$</span>）に収めてください（内部的にも Drawlib は各セグメント長の <code>0.5</code> 倍までにフィレット比率をクランプします）。</p>
 </blockquote>
 <pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.canvas</span><span class="w"> </span><span class="kn">import</span> <span class="n">save</span><span class="p">,</span> <span class="n">setup</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">lines_curved</span>
@@ -1541,13 +1532,13 @@
 <td style="text-align:left"><code>width</code></td>
 <td style="text-align:left"><code>float</code></td>
 <td style="text-align:left"><em>必須</em></td>
-<td style="text-align:left">楕円の水平方向の全直径 $2 R_x$（真円の場合は <code>width == height</code>）。</td>
+<td style="text-align:left">楕円の水平方向の全直径 <span class="drawlib-math-inline" data-math="2 R_x">$2 R_x$</span>（真円の場合は <code>width == height</code>）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>height</code></td>
 <td style="text-align:left"><code>float</code></td>
 <td style="text-align:left"><em>必須</em></td>
-<td style="text-align:left">楕円の垂直方向の全直径 $2 R_y$。</td>
+<td style="text-align:left">楕円の垂直方向の全直径 <span class="drawlib-math-inline" data-math="2 R_y">$2 R_y$</span>。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>style</code></td>
@@ -1559,7 +1550,7 @@
 <td style="text-align:left"><code>angle_start</code></td>
 <td style="text-align:left"><code>float</code></td>
 <td style="text-align:left"><code>0</code></td>
-<td style="text-align:left">度数法による開始角度（$0^\circ$ = 3 時方向、$90^\circ$ = 12 時方向、$180^\circ$ = 9 時方向、$270^\circ$ = 6 時方向）。</td>
+<td style="text-align:left">度数法による開始角度（<span class="drawlib-math-inline" data-math="0^\circ">$0^\circ$</span> = 3 時方向、<span class="drawlib-math-inline" data-math="90^\circ">$90^\circ$</span> = 12 時方向、<span class="drawlib-math-inline" data-math="180^\circ">$180^\circ$</span> = 9 時方向、<span class="drawlib-math-inline" data-math="270^\circ">$270^\circ$</span> = 6 時方向）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>angle_end</code></td>

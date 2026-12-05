@@ -70,35 +70,26 @@
     <link rel="stylesheet" href="../style.css">
     
     
+    <link rel="stylesheet" href="../../_assets/katex/katex.min.css">
+    <script defer src="../../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Drawlib で構築された公式ユーザーガイド（<code>type = "site"</code>）
-            </span>
-            <span class="demo-banner-links">
-                <strong>User Guide</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/ja/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/ja/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -124,7 +115,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.15</span>
+                    <span class="sidebar-version-text">v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -797,11 +788,11 @@
 <h2>2. 数学的ジオメトリとサブピクセル単位の整列</h2>
 <p>コードで美しいブランドロゴを描くには、厳密な数学的基盤が不可欠です。Drawlib では、すべての角丸フィレットやベースラインオフセットを解析的に算出しています。</p>
 <h3>2.1. 3次ベジェ曲線による厳密な90度円弧フィレット</h3>
-<p>Drawlib の <code>lines_bezier()</code> 関数は制御点を受け取って滑らかな曲線パスを描画します。3次ベジェ曲線で厳密な90度の円弧コーナーを表現する場合、端点から制御ハンドルまでの距離は普遍的なベジェ定数 $\kappa$（カッパ）によって定まります。</p>
-<p>$$\kappa = \frac{4(\sqrt{2} - 1)}{3} \approx 0.55228475$$</p>
-<p>コーナーへの流入点 $P_{\text{in}}$、直角の頂点 $P_{\text{corner}}$、流出点 $P_{\text{out}}$ が与えられたとき、ヘルパー関数は以下の式で制御点 $C_1$ と $C_2$ を算出します。</p>
-<p>$$C_1 = P_{\text{in}} + \kappa \cdot (P_{\text{corner}} - P_{\text{in}})$$
-$$C_2 = P_{\text{out}} + \kappa \cdot (P_{\text{corner}} - P_{\text{out}})$$</p>
+<p>Drawlib の <code>lines_bezier()</code> 関数は制御点を受け取って滑らかな曲線パスを描画します。3次ベジェ曲線で厳密な90度の円弧コーナーを表現する場合、端点から制御ハンドルまでの距離は普遍的なベジェ定数 <span class="drawlib-math-inline" data-math="\kappa">$\kappa$</span>（カッパ）によって定まります。</p>
+<div class="drawlib-math-display" data-math="\kappa = \frac{4(\sqrt{2} - 1)}{3} \approx 0.55228475">$$\kappa = \frac{4(\sqrt{2} - 1)}{3} \approx 0.55228475$$</div>
+<p>コーナーへの流入点 <span class="drawlib-math-inline" data-math="P_{\text{in}}">$P_{\text{in}}$</span>、直角の頂点 <span class="drawlib-math-inline" data-math="P_{\text{corner}}">$P_{\text{corner}}$</span>、流出点 <span class="drawlib-math-inline" data-math="P_{\text{out}}">$P_{\text{out}}$</span> が与えられたとき、ヘルパー関数は以下の式で制御点 <span class="drawlib-math-inline" data-math="C_1">$C_1$</span> と <span class="drawlib-math-inline" data-math="C_2">$C_2$</span> を算出します。</p>
+<div class="drawlib-math-display" data-math="C_1 = P_{\text{in}} + \kappa \cdot (P_{\text{corner}} - P_{\text{in}})">$$C_1 = P_{\text{in}} + \kappa \cdot (P_{\text{corner}} - P_{\text{in}})$$</div>
+<div class="drawlib-math-display" data-math="C_2 = P_{\text{out}} + \kappa \cdot (P_{\text{corner}} - P_{\text{out}})">$$C_2 = P_{\text{out}} + \kappa \cdot (P_{\text{corner}} - P_{\text{out}})$$</div>
 <p>この定式化により、歪みや不連続性のない真円と同等の滑らかな角丸アークが得られます。</p>
 <h3>2.2. トルコ語の「点のない <code>ı</code>」を活用したタイポグラフィ技法</h3>
 <p>ワードマーク <code>Drawlib</code> のデザインでは、小文字 <code>i</code> の上の丸いドットだけを <code>Colors.Secondary</code>（ティール色）で際立たせたいと考えました。しかし通常のフォントでは、小文字の <code>i</code> の縦棒（ステム）と黒いドットが単一のグリフとして一体化しています。</p>
@@ -811,15 +802,15 @@ $$C_2 = P_{\text{out}} + \kappa \cdot (P_{\text{corner}} - P_{\text{out}})$$</p>
 <li>縦棒（ステム）の正確な中心軸上に、独立したベクター円（<code>drawlib.shapes.circle</code>）を描画します。</li>
 <li>Poppins Bold フォントにおけるサブピクセル精度の実測に基づき、ステム中心の座標と半径を以下の比率で算出します。</li>
 </ol>
-<p>$$\text{dot}_x = w_x + 3.1586 \times \text{unit_scale}$$
-$$\text{dot}_y = w_y + 0.39375 \times \text{unit_scale}$$
-$$\text{dot}_r = 0.1125 \times \text{unit_scale}$$</p>
+<div class="drawlib-math-display" data-math="\text{dot}_x = w_x + 3.1586 \times \text{unit\_scale}">$$\text{dot}_x = w_x + 3.1586 \times \text{unit\_scale}$$</div>
+<div class="drawlib-math-display" data-math="\text{dot}_y = w_y + 0.39375 \times \text{unit\_scale}">$$\text{dot}_y = w_y + 0.39375 \times \text{unit\_scale}$$</div>
+<div class="drawlib-math-display" data-math="\text{dot}_r = 0.1125 \times \text{unit\_scale}">$$\text{dot}_r = 0.1125 \times \text{unit\_scale}$$</div>
 <p>これにより、ステムの中心軸と完全に一致した美しいアクセントドットが描画されます。</p>
 <hr />
 <h2>3. 公式ブランドアセットギャラリー（単体実行可能なコード）</h2>
 <p>以下に7種類の Drawlib 公式ブランドアセットを掲載します。各コードブロックは<strong>100%自己完結しておりそのまま実行可能</strong>です。任意の Python ファイルにコピーし、<code>uv run python &lt;file&gt;.py</code> で実行できます。</p>
 <h3>3.1. 横長フルブランドロゴ (<code>logo.png</code> / <code>logo_transparent.png</code>)</h3>
-<p>マスターとなる横長ブランドロックアップは、$310 \times 100$ のキャンバス空間内で左側にアイコンマーク、右側に Poppins Bold のワードマークを組み合わせています。</p>
+<p>マスターとなる横長ブランドロックアップは、<span class="drawlib-math-inline" data-math="310 \times 100">$310 \times 100$</span> のキャンバス空間内で左側にアイコンマーク、右側に Poppins Bold のワードマークを組み合わせています。</p>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/10_ai_agents_and_advanced/case_study_brand_assets/logo.png" alt="case_study_brand_assets_2" />
   <figcaption class="drawlib-caption">Drawlib 公式ロゴ（横長ロックアップ・白背景）</figcaption>
@@ -831,7 +822,7 @@ $$\text{dot}_r = 0.1125 \times \text{unit_scale}$$</p>
 </figure>
 <hr />
 <h3>3.2. ブランドアイコンマーク (<code>logo_icon.png</code> / <code>logo_icon_transparent.png</code>)</h3>
-<p>単体の正方形アイコンマーク（$100 \times 100$ キャンバス空間）は、SNS のプロフィールアバター、GitHub リポジトリのアイコン、アプリケーションのランチャーアイコンなどに適しています。</p>
+<p>単体の正方形アイコンマーク（<span class="drawlib-math-inline" data-math="100 \times 100">$100 \times 100$</span> キャンバス空間）は、SNS のプロフィールアバター、GitHub リポジトリのアイコン、アプリケーションのランチャーアイコンなどに適しています。</p>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/10_ai_agents_and_advanced/case_study_brand_assets/logo_icon.png" alt="case_study_brand_assets_4" />
   <figcaption class="drawlib-caption">Drawlib ブランドアイコンマーク（白背景）</figcaption>
@@ -843,7 +834,7 @@ $$\text{dot}_r = 0.1125 \times \text{unit_scale}$$</p>
 </figure>
 <hr />
 <h3>3.3. タイポグラフィワードマーク (<code>logo_text.png</code> / <code>logo_text_transparent.png</code>)</h3>
-<p>コンパクトな $210 \times 66$ のキャンバス上に、4辺均等なパディング（2000px 出力時に左右 120px、上下 119px の正確な余白）を持たせて描画しています。</p>
+<p>コンパクトな <span class="drawlib-math-inline" data-math="210 \times 66">$210 \times 66$</span> のキャンバス上に、4辺均等なパディング（2000px 出力時に左右 120px、上下 119px の正確な余白）を持たせて描画しています。</p>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/10_ai_agents_and_advanced/case_study_brand_assets/logo_text.png" alt="case_study_brand_assets_6" />
   <figcaption class="drawlib-caption">Drawlib タイポグラフィワードマーク（白背景）</figcaption>
@@ -855,10 +846,10 @@ $$\text{dot}_r = 0.1125 \times \text{unit_scale}$$</p>
 </figure>
 <hr />
 <h3>3.4. ブラウザ用ファビコン (<code>logo_favicon.png</code>)</h3>
-<p>ファビコンは、ブラウザのタブバーにおける極小ピクセル領域（$16 \times 16$ や $32 \times 32$ ピクセル）でも瞬時に識別できると同時に、ライト・ダーク両方のブラウザテーマに対して鮮明なコントラストを保つ必要があります。</p>
+<p>ファビコンは、ブラウザのタブバーにおける極小ピクセル領域（<span class="drawlib-math-inline" data-math="16 \times 16">$16 \times 16$</span> や <span class="drawlib-math-inline" data-math="32 \times 32">$32 \times 32$</span> ピクセル）でも瞬時に識別できると同時に、ライト・ダーク両方のブラウザテーマに対して鮮明なコントラストを保つ必要があります。</p>
 <p>これを実現するため、以下の3つの設計を取り入れています。</p>
 <ol>
-<li><strong>白のスクワークル（角丸正方形）カード</strong>: 角丸半径 <code>shape_r=20.0</code> と控えめな <code>Colors.Gray3</code> の枠線を持つ $96 \times 96$ の白カードを敷くことで、ダークモードのタブ上でも明るく清潔感のある視認性を確保します。</li>
+<li><strong>白のスクワークル（角丸正方形）カード</strong>: 角丸半径 <code>shape_r=20.0</code> と控えめな <code>Colors.Gray3</code> の枠線を持つ <span class="drawlib-math-inline" data-math="96 \times 96">$96 \times 96$</span> の白カードを敷くことで、ダークモードのタブ上でも明るく清潔感のある視認性を確保します。</li>
 <li><strong>透過キャンバスの四隅</strong>: 外側キャンバスの四隅は透過（<code>alpha=0.0</code>）になっているため、ブラウザタブや OS のアプリスイッチャー上に自然な角丸形状で馴染みます。</li>
 <li><strong>86% スケールへの最適化</strong>: キャンバス空間の86%に拡大配置して余分な空白を削ぎ落とし、16px 表示時でも3色のセマンティックノードがくっきりと判別できるようにしています。</li>
 </ol>
@@ -873,7 +864,7 @@ $$\text{dot}_r = 0.1125 \times \text{unit_scale}$$</p>
 <ol>
 <li><strong>プロジェクト雛形への自動同梱 (<code>drawlib init project</code>)</strong>:
 <ul>
-<li>マスターとなる $512 \times 512$ のファビコンが <code>src/drawlib/_templates/project/_assets/favicon.png</code> にパッケージングされています。</li>
+<li>マスターとなる <span class="drawlib-math-inline" data-math="512 \times 512">$512 \times 512$</span> のファビコンが <code>src/drawlib/_templates/project/_assets/favicon.png</code> にパッケージングされています。</li>
 <li>開発者が新しいプロジェクトを生成すると（<code>drawlib init project site</code>、<code>drawlib init project doc</code>、<code>drawlib init project slide</code>）、<code>_assets/favicon.png</code> が自動的に <code>&lt;target&gt;_src/_assets/</code> へコピーされます。</li>
 </ul>
 </li>

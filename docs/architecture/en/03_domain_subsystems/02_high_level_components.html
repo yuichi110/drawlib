@@ -61,35 +61,26 @@
     <link rel="stylesheet" href="../style.css">
     
     
+    <link rel="stylesheet" href="../../_assets/katex/katex.min.css">
+    <script defer src="../../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Internal Architecture Specification (<code>type = "site"</code>) built with Drawlib
-            </span>
-            <span class="demo-banner-links">
-                <a href="../../../index.html">User Guide</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../api/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <strong>Architecture</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../quickstart/en/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../about-drawlib/en/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../jupyter/en/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -114,7 +105,7 @@
             <div class="sidebar-subbar">
                 <a href="https://www.drawlib.com/en/01_getting_started/release_notes.html" target="_blank" rel="noopener noreferrer" class="sidebar-version-badge" title="Architecture Specification · View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">Architecture · v0.3.15</span>
+                    <span class="sidebar-version-text">Architecture · v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -545,7 +536,7 @@
 </code></pre>
 </details>
 <h4>Data-Space to Canvas Coordinate Mapping</h4>
-<p>Cartesian charts (<code>Axis</code> in <code>_charts/_common/_axis.py</code>) compute <strong>Nice Numbers</strong> ($1, 2, 5 \times 10^k$) or $\log_{10}$ tick intervals and map domain values linearly (or logarithmically) into exact canvas coordinates:</p>
+<p>Cartesian charts (<code>Axis</code> in <code>_charts/_common/_axis.py</code>) compute <strong>Nice Numbers</strong> (<span class="drawlib-math-inline" data-math="1, 2, 5 \times 10^k">$1, 2, 5 \times 10^k$</span>) or <span class="drawlib-math-inline" data-math="\log_{10}">$\log_{10}$</span> tick intervals and map domain values linearly (or logarithmically) into exact canvas coordinates:</p>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/03_domain_subsystems/02_high_level_components/chart_coordinate_mapping.png" alt="02_high_level_components_3" />
   <figcaption class="drawlib-caption">Domain Data Normalization into Bounded Canvas Coordinates (x0, y0, w, h)</figcaption>
@@ -626,7 +617,7 @@
 <span class="n">save</span><span class="p">()</span>
 </code></pre>
 </details>
-<p>$$x_{\text{canvas}} = x_0 + \frac{x_{\text{val}} - x_{\text{min}}}{x_{\text{max}} - x_{\text{min}}} \times w_{\text{plot}}, \qquad y_{\text{canvas}} = y_0 + \frac{y_{\text{val}} - y_{\text{min}}}{y_{\text{max}} - y_{\text{min}}} \times h_{\text{plot}}$$</p>
+<div class="drawlib-math-display" data-math="x_{\text{canvas}} = x_0 + \frac{x_{\text{val}} - x_{\text{min}}}{x_{\text{max}} - x_{\text{min}}} \times w_{\text{plot}}, \qquad y_{\text{canvas}} = y_0 + \frac{y_{\text{val}} - y_{\text{min}}}{y_{\text{max}} - y_{\text{min}}} \times h_{\text{plot}}">$$x_{\text{canvas}} = x_0 + \frac{x_{\text{val}} - x_{\text{min}}}{x_{\text{max}} - x_{\text{min}}} \times w_{\text{plot}}, \qquad y_{\text{canvas}} = y_0 + \frac{y_{\text{val}} - y_{\text{min}}}{y_{\text{max}} - y_{\text{min}}} \times h_{\text{plot}}$$</div>
 <h3>2.3. <code>drawlib.diagrams</code> — All 6 Technical &amp; UML Diagram Engines</h3>
 <p><code>drawlib.diagrams</code> provides <strong>6 specialized software engineering diagram engines</strong> sharing a common <code>Connectable</code> boundary-routing contract (<code>routing=&quot;orthogonal&quot; | &quot;direct&quot; | &quot;curved&quot;</code>):</p>
 <ol>
@@ -646,7 +637,7 @@
 <h3>3.1. 3-Tier Style Cascade &amp; Proportional <code>scale</code></h3>
 <p>Every high-level component resolves visual tokens lazily inside <code>.draw()</code> via a deterministic hierarchy (<strong>Element Override -&gt; Container Default -&gt; Explicit Presence Rule</strong>) and wraps rendering in <code>with canvas.transform(origin=xy, scale=scale):</code> so stroke widths, corner radii, icons, and font sizes scale uniformly around <code>xy</code>.</p>
 <h3>3.2. Orthogonal Manhattan Routing &amp; Edge Padding</h3>
-<p>When connecting two <code>Connectable</code> bounding boxes (<code>get_bounds() -&gt; (min_x, min_y, max_x, max_y)</code>), <code>_core/l3_math</code> (<code>compute_orthogonal_path</code>) resolves attachment sides (<code>&quot;auto&quot;</code>, <code>&quot;left&quot;</code>, <code>&quot;right&quot;</code>, <code>&quot;top&quot;</code>, <code>&quot;bottom&quot;</code>) into clean L-bend or Z-bend polylines, and <code>apply_edge_padding()</code> trims start/end segments by <code>padding</code> before projecting directional arrowheads at $\theta = \operatorname{atan2}(\Delta y, \Delta x)$.</p>
+<p>When connecting two <code>Connectable</code> bounding boxes (<code>get_bounds() -&gt; (min_x, min_y, max_x, max_y)</code>), <code>_core/l3_math</code> (<code>compute_orthogonal_path</code>) resolves attachment sides (<code>&quot;auto&quot;</code>, <code>&quot;left&quot;</code>, <code>&quot;right&quot;</code>, <code>&quot;top&quot;</code>, <code>&quot;bottom&quot;</code>) into clean L-bend or Z-bend polylines, and <code>apply_edge_padding()</code> trims start/end segments by <code>padding</code> before projecting directional arrowheads at <span class="drawlib-math-inline" data-math="\theta = \operatorname{atan2}(\Delta y, \Delta x)">$\theta = \operatorname{atan2}(\Delta y, \Delta x)$</span>.</p>
 <p>Next, explore the declarative graph coordinate solvers in <strong><a href="03_graph_autolayout.html">Graph Auto-Layout</a></strong>.</p>
 
             </main>

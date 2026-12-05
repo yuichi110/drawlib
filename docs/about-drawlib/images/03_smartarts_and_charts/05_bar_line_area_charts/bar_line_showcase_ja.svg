@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="523.636364pt" viewBox="0 0 720 523.636364" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="523.44pt" viewBox="0 0 720 523.44" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,8 +20,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 523.636364 
-L 720 523.636364 
+   <path d="M 0 523.44 
+L 720 523.44 
 L 720 0 
 L 0 0 
 z
@@ -29,644 +29,644 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 360 252 
-L 22.909091 252 
-Q 9.818182 252 9.818182 238.909091 
-L 9.818182 22.909091 
-Q 9.818182 9.818182 22.909091 9.818182 
-L 697.090909 9.818182 
-Q 710.181818 9.818182 710.181818 22.909091 
-L 710.181818 238.909091 
-Q 710.181818 252 697.090909 252 
+    <path d="M 360 251.9055 
+L 23.0355 251.9055 
+Q 9.9495 251.9055 9.9495 238.8195 
+L 9.9495 22.9005 
+Q 9.9495 9.8145 23.0355 9.8145 
+L 696.9645 9.8145 
+Q 710.0505 9.8145 710.0505 22.9005 
+L 710.0505 238.8195 
+Q 710.0505 251.9055 696.9645 251.9055 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #eef2f6; stroke: #bac4d2; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #eef2f6; stroke: #bac4d2; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 360 54.327273 
-L 9.818182 54.327273 
-L 9.818182 22.909091 
-Q 9.818182 9.818182 22.909091 9.818182 
-L 697.090909 9.818182 
-Q 710.181818 9.818182 710.181818 22.909091 
-L 710.181818 54.327273 
+    <path d="M 360 54.3069 
+L 9.9495 54.3069 
+L 9.9495 22.9005 
+Q 9.9495 9.8145 23.0355 9.8145 
+L 696.9645 9.8145 
+Q 710.0505 9.8145 710.0505 22.9005 
+L 710.0505 54.3069 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #e6fafa"/>
+" clip-path="url(#p08c9dec398)" style="fill: #e6fafa"/>
    </g>
    <g id="patch_4">
-    <path d="M 9.818182 54.327273 
-L 710.181818 54.327273 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke: #55c3c3; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 9.9495 54.3069 
+L 710.0505 54.3069 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke: #55c3c3; stroke-width: 1.5; stroke-linecap: round"/>
    </g>
    <g id="patch_5">
-    <path d="M 360 252 
-L 22.909091 252 
-Q 9.818182 252 9.818182 238.909091 
-L 9.818182 22.909091 
-Q 9.818182 9.818182 22.909091 9.818182 
-L 697.090909 9.818182 
-Q 710.181818 9.818182 710.181818 22.909091 
-L 710.181818 238.909091 
-Q 710.181818 252 697.090909 252 
-L 360 252 
+    <path d="M 360 251.9055 
+L 23.0355 251.9055 
+Q 9.9495 251.9055 9.9495 238.8195 
+L 9.9495 22.9005 
+Q 9.9495 9.8145 23.0355 9.8145 
+L 696.9645 9.8145 
+Q 710.0505 9.8145 710.0505 22.9005 
+L 710.0505 238.8195 
+Q 710.0505 251.9055 696.9645 251.9055 
+L 360 251.9055 
 z
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 22px; font-family: 'drawlib-phosphor-bold', 'Phosphor-Bold'; text-anchor: middle; fill: #4862da" x="46.682182" y="41.697727" transform="rotate(-0 46.682182 41.697727)"></text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 22px; font-family: 'drawlib-phosphor-bold', 'Phosphor-Bold'; text-anchor: middle; fill: #4862da" x="46.799676" y="41.6857" transform="rotate(-0 46.799676 41.6857)"></text>
     </g>
    </g>
    <g id="text_2">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 14.8px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="70.455273" y="37.089696" transform="rotate(-0 70.455273 37.089696)">BarChart — 四半期別レンダリング処理量 (k/時)</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 14.8px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="70.563852" y="37.077669" transform="rotate(-0 70.563852 37.077669)">BarChart — 四半期別レンダリング処理量 (k/時)</text>
     </g>
    </g>
    <g id="text_3">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #5f6b7d" x="684" y="36.632727" transform="rotate(-0 684 36.632727)">グループ棒</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #5f6b7d" x="683.8785" y="36.6207" transform="rotate(-0 683.8785 36.6207)">グループ棒</text>
     </g>
    </g>
    <g id="text_4">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="77.236364" y="213.085455" transform="rotate(-0 77.236364 213.085455)">0 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="77.3424" y="213.0074" transform="rotate(-0 77.3424 213.0074)">0 k</text>
     </g>
    </g>
    <g id="patch_6">
-    <path d="M 85.090909 177.054545 
-L 664.363636 177.054545 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke: #8c98aa; stroke-width: 0.75; stroke-linecap: round"/>
+    <path d="M 85.194 176.98815 
+L 664.2495 176.98815 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke: #8c98aa; stroke-width: 0.75; stroke-linecap: round"/>
    </g>
    <g id="text_5">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="77.236364" y="181.994545" transform="rotate(-0 77.236364 181.994545)">25 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="77.3424" y="181.92815" transform="rotate(-0 77.3424 181.92815)">25 k</text>
     </g>
    </g>
    <g id="patch_7">
-    <path d="M 85.090909 145.963636 
-L 664.363636 145.963636 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke: #8c98aa; stroke-width: 0.75; stroke-linecap: round"/>
+    <path d="M 85.194 145.9089 
+L 664.2495 145.9089 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke: #8c98aa; stroke-width: 0.75; stroke-linecap: round"/>
    </g>
    <g id="text_6">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="77.236364" y="150.903636" transform="rotate(-0 77.236364 150.903636)">50 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="77.3424" y="150.8489" transform="rotate(-0 77.3424 150.8489)">50 k</text>
     </g>
    </g>
    <g id="patch_8">
-    <path d="M 85.090909 114.872727 
-L 664.363636 114.872727 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke: #8c98aa; stroke-width: 0.75; stroke-linecap: round"/>
+    <path d="M 85.194 114.82965 
+L 664.2495 114.82965 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke: #8c98aa; stroke-width: 0.75; stroke-linecap: round"/>
    </g>
    <g id="text_7">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="77.236364" y="119.812727" transform="rotate(-0 77.236364 119.812727)">75 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="77.3424" y="119.76965" transform="rotate(-0 77.3424 119.76965)">75 k</text>
     </g>
    </g>
    <g id="text_8">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="77.236364" y="88.721818" transform="rotate(-0 77.236364 88.721818)">100 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="77.3424" y="88.6904" transform="rotate(-0 77.3424 88.6904)">100 k</text>
     </g>
    </g>
    <g id="patch_9">
-    <path d="M 85.090909 208.145455 
-L 664.363636 208.145455 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #8c98aa; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 85.194 208.0674 
+L 664.2495 208.0674 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #8c98aa; stroke-width: 1.5; stroke-linecap: round"/>
    </g>
    <g id="text_9">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="157.5" y="231.367273" transform="rotate(-0 157.5 231.367273)">Q1</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="157.575938" y="231.2848" transform="rotate(-0 157.575938 231.2848)">Q1</text>
     </g>
    </g>
    <g id="text_10">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="302.318182" y="231.367273" transform="rotate(-0 302.318182 231.367273)">Q2</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="302.339812" y="231.2848" transform="rotate(-0 302.339812 231.2848)">Q2</text>
     </g>
    </g>
    <g id="text_11">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="447.136364" y="231.367273" transform="rotate(-0 447.136364 231.367273)">Q3</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="447.103687" y="231.2848" transform="rotate(-0 447.103687 231.2848)">Q3</text>
     </g>
    </g>
    <g id="text_12">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="591.954545" y="231.367273" transform="rotate(-0 591.954545 231.367273)">Q4</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="591.867562" y="231.2848" transform="rotate(-0 591.867562 231.2848)">Q4</text>
     </g>
    </g>
    <g id="patch_10">
-    <path d="M 132.880909 208.145455 
-L 108.261818 208.145455 
-L 108.261818 191.650909 
-Q 108.261818 185.76 114.152727 185.76 
-L 151.609091 185.76 
-Q 157.5 185.76 157.5 191.650909 
-L 157.5 208.145455 
+    <path d="M 132.966079 208.0674 
+L 108.35622 208.0674 
+L 108.35622 191.57904 
+Q 108.35622 185.69034 114.24492 185.69034 
+L 151.687238 185.69034 
+Q 157.575938 185.69034 157.575938 191.57904 
+L 157.575938 208.0674 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #e6fafa; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #e6fafa; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_13">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="132.880909" y="179.023636" transform="rotate(-0 132.880909 179.023636)">18 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="132.966079" y="178.95594" transform="rotate(-0 132.966079 178.95594)">18 k</text>
     </g>
    </g>
    <g id="patch_11">
-    <path d="M 182.119091 208.145455 
-L 157.5 208.145455 
-L 157.5 171.752727 
-Q 157.5 165.861818 163.390909 165.861818 
-L 200.847273 165.861818 
-Q 206.738182 165.861818 206.738182 171.752727 
-L 206.738182 208.145455 
+    <path d="M 182.185796 208.0674 
+L 157.575938 208.0674 
+L 157.575938 171.68832 
+Q 157.575938 165.79962 163.464638 165.79962 
+L 200.906955 165.79962 
+Q 206.795655 165.79962 206.795655 171.68832 
+L 206.795655 208.0674 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #4862da"/>
+" clip-path="url(#p08c9dec398)" style="fill: #4862da"/>
    </g>
    <g id="text_14">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="182.119091" y="159.125455" transform="rotate(-0 182.119091 159.125455)">34 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="182.185796" y="159.06522" transform="rotate(-0 182.185796 159.06522)">34 k</text>
     </g>
    </g>
    <g id="patch_12">
-    <path d="M 277.699091 208.145455 
-L 253.08 208.145455 
-L 253.08 187.92 
-Q 253.08 182.029091 258.970909 182.029091 
-L 296.427273 182.029091 
-Q 302.318182 182.029091 302.318182 187.92 
-L 302.318182 208.145455 
+    <path d="M 277.729954 208.0674 
+L 253.120095 208.0674 
+L 253.120095 187.84953 
+Q 253.120095 181.96083 259.008795 181.96083 
+L 296.451112 181.96083 
+Q 302.339812 181.96083 302.339812 187.84953 
+L 302.339812 208.0674 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #e6fafa; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #e6fafa; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_15">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="277.699091" y="175.292727" transform="rotate(-0 277.699091 175.292727)">21 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="277.729954" y="175.22643" transform="rotate(-0 277.729954 175.22643)">21 k</text>
     </g>
    </g>
    <g id="patch_13">
-    <path d="M 326.937273 208.145455 
-L 302.318182 208.145455 
-L 302.318182 156.829091 
-Q 302.318182 150.938182 308.209091 150.938182 
-L 345.665455 150.938182 
-Q 351.556364 150.938182 351.556364 156.829091 
-L 351.556364 208.145455 
+    <path d="M 326.949671 208.0674 
+L 302.339812 208.0674 
+L 302.339812 156.77028 
+Q 302.339812 150.88158 308.228513 150.88158 
+L 345.67083 150.88158 
+Q 351.55953 150.88158 351.55953 156.77028 
+L 351.55953 208.0674 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #4862da"/>
+" clip-path="url(#p08c9dec398)" style="fill: #4862da"/>
    </g>
    <g id="text_16">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="326.937273" y="144.201818" transform="rotate(-0 326.937273 144.201818)">46 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="326.949671" y="144.14718" transform="rotate(-0 326.949671 144.14718)">46 k</text>
     </g>
    </g>
    <g id="patch_14">
-    <path d="M 422.517273 208.145455 
-L 397.898182 208.145455 
-L 397.898182 184.189091 
-Q 397.898182 178.298182 403.789091 178.298182 
-L 441.245455 178.298182 
-Q 447.136364 178.298182 447.136364 184.189091 
-L 447.136364 208.145455 
+    <path d="M 422.493829 208.0674 
+L 397.88397 208.0674 
+L 397.88397 184.12002 
+Q 397.88397 178.23132 403.77267 178.23132 
+L 441.214987 178.23132 
+Q 447.103687 178.23132 447.103687 184.12002 
+L 447.103687 208.0674 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #e6fafa; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #e6fafa; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_17">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="422.517273" y="171.561818" transform="rotate(-0 422.517273 171.561818)">24 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="422.493829" y="171.49692" transform="rotate(-0 422.493829 171.49692)">24 k</text>
     </g>
    </g>
    <g id="patch_15">
-    <path d="M 471.755455 208.145455 
-L 447.136364 208.145455 
-L 447.136364 138.174545 
-Q 447.136364 132.283636 453.027273 132.283636 
-L 490.483636 132.283636 
-Q 496.374545 132.283636 496.374545 138.174545 
-L 496.374545 208.145455 
+    <path d="M 471.713546 208.0674 
+L 447.103687 208.0674 
+L 447.103687 138.12273 
+Q 447.103687 132.23403 452.992387 132.23403 
+L 490.434705 132.23403 
+Q 496.323405 132.23403 496.323405 138.12273 
+L 496.323405 208.0674 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #4862da"/>
+" clip-path="url(#p08c9dec398)" style="fill: #4862da"/>
    </g>
    <g id="text_18">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="471.755455" y="125.547273" transform="rotate(-0 471.755455 125.547273)">61 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="471.713546" y="125.49963" transform="rotate(-0 471.713546 125.49963)">61 k</text>
     </g>
    </g>
    <g id="patch_16">
-    <path d="M 567.335455 208.145455 
-L 542.716364 208.145455 
-L 542.716364 180.458182 
-Q 542.716364 174.567273 548.607273 174.567273 
-L 586.063636 174.567273 
-Q 591.954545 174.567273 591.954545 180.458182 
-L 591.954545 208.145455 
+    <path d="M 567.257704 208.0674 
+L 542.647845 208.0674 
+L 542.647845 180.39051 
+Q 542.647845 174.50181 548.536545 174.50181 
+L 585.978862 174.50181 
+Q 591.867562 174.50181 591.867562 180.39051 
+L 591.867562 208.0674 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #e6fafa; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #e6fafa; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_19">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="567.335455" y="167.830909" transform="rotate(-0 567.335455 167.830909)">27 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="567.257704" y="167.76741" transform="rotate(-0 567.257704 167.76741)">27 k</text>
     </g>
    </g>
    <g id="patch_17">
-    <path d="M 616.573636 208.145455 
-L 591.954545 208.145455 
-L 591.954545 119.52 
-Q 591.954545 113.629091 597.845455 113.629091 
-L 635.301818 113.629091 
-Q 641.192727 113.629091 641.192727 119.52 
-L 641.192727 208.145455 
+    <path d="M 616.477421 208.0674 
+L 591.867562 208.0674 
+L 591.867562 119.47518 
+Q 591.867562 113.58648 597.756262 113.58648 
+L 635.19858 113.58648 
+Q 641.08728 113.58648 641.08728 119.47518 
+L 641.08728 208.0674 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #4862da"/>
+" clip-path="url(#p08c9dec398)" style="fill: #4862da"/>
    </g>
    <g id="text_20">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="616.573636" y="106.892727" transform="rotate(-0 616.573636 106.892727)">76 k</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="616.477421" y="106.85208" transform="rotate(-0 616.477421 106.85208)">76 k</text>
     </g>
    </g>
    <g id="patch_18">
-    <path d="M 361.309091 77.236364 
-L 355.418182 77.236364 
-Q 353.454545 77.236364 353.454545 75.272727 
-L 353.454545 71.345455 
-Q 353.454545 69.381818 355.418182 69.381818 
-L 367.2 69.381818 
-Q 369.163636 69.381818 369.163636 71.345455 
-L 369.163636 75.272727 
-Q 369.163636 77.236364 367.2 77.236364 
+    <path d="M 361.3086 77.2074 
+L 355.4199 77.2074 
+Q 353.457 77.2074 353.457 75.2445 
+L 353.457 71.3187 
+Q 353.457 69.3558 355.4199 69.3558 
+L 367.1973 69.3558 
+Q 369.1602 69.3558 369.1602 71.3187 
+L 369.1602 75.2445 
+Q 369.1602 77.2074 367.1973 77.2074 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #55c3c3"/>
+" clip-path="url(#p08c9dec398)" style="fill: #55c3c3"/>
    </g>
    <g id="text_21">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="374.4" y="78.059091" transform="rotate(-0 374.4 78.059091)">v1 逐次実行</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="374.3946" y="78.0316" transform="rotate(-0 374.3946 78.0316)">v1 逐次実行</text>
     </g>
    </g>
    <g id="patch_19">
-    <path d="M 480.436364 77.236364 
-L 474.545455 77.236364 
-Q 472.581818 77.236364 472.581818 75.272727 
-L 472.581818 71.345455 
-Q 472.581818 69.381818 474.545455 69.381818 
-L 486.327273 69.381818 
-Q 488.290909 69.381818 488.290909 71.345455 
-L 488.290909 75.272727 
-Q 488.290909 77.236364 486.327273 77.236364 
+    <path d="M 480.3912 77.2074 
+L 474.5025 77.2074 
+Q 472.5396 77.2074 472.5396 75.2445 
+L 472.5396 71.3187 
+Q 472.5396 69.3558 474.5025 69.3558 
+L 486.2799 69.3558 
+Q 488.2428 69.3558 488.2428 71.3187 
+L 488.2428 75.2445 
+Q 488.2428 77.2074 486.2799 77.2074 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #4862da"/>
+" clip-path="url(#p08c9dec398)" style="fill: #4862da"/>
    </g>
    <g id="text_22">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="493.527273" y="78.059091" transform="rotate(-0 493.527273 78.059091)">v2 キャッシュ並列</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="493.4772" y="78.0316" transform="rotate(-0 493.4772 78.0316)">v2 キャッシュ並列</text>
     </g>
    </g>
    <g id="patch_20">
-    <path d="M 360 513.818182 
-L 22.909091 513.818182 
-Q 9.818182 513.818182 9.818182 500.727273 
-L 9.818182 284.727273 
-Q 9.818182 271.636364 22.909091 271.636364 
-L 697.090909 271.636364 
-Q 710.181818 271.636364 710.181818 284.727273 
-L 710.181818 500.727273 
-Q 710.181818 513.818182 697.090909 513.818182 
+    <path d="M 360 513.6255 
+L 23.0355 513.6255 
+Q 9.9495 513.6255 9.9495 500.5395 
+L 9.9495 284.6205 
+Q 9.9495 271.5345 23.0355 271.5345 
+L 696.9645 271.5345 
+Q 710.0505 271.5345 710.0505 284.6205 
+L 710.0505 500.5395 
+Q 710.0505 513.6255 696.9645 513.6255 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #eef2f6; stroke: #bac4d2; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #eef2f6; stroke: #bac4d2; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_21">
-    <path d="M 360 316.145455 
-L 9.818182 316.145455 
-L 9.818182 284.727273 
-Q 9.818182 271.636364 22.909091 271.636364 
-L 697.090909 271.636364 
-Q 710.181818 271.636364 710.181818 284.727273 
-L 710.181818 316.145455 
+    <path d="M 360 316.0269 
+L 9.9495 316.0269 
+L 9.9495 284.6205 
+Q 9.9495 271.5345 23.0355 271.5345 
+L 696.9645 271.5345 
+Q 710.0505 271.5345 710.0505 284.6205 
+L 710.0505 316.0269 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #e6fafa"/>
+" clip-path="url(#p08c9dec398)" style="fill: #e6fafa"/>
    </g>
    <g id="patch_22">
-    <path d="M 9.818182 316.145455 
-L 710.181818 316.145455 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke: #55c3c3; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 9.9495 316.0269 
+L 710.0505 316.0269 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke: #55c3c3; stroke-width: 1.5; stroke-linecap: round"/>
    </g>
    <g id="patch_23">
-    <path d="M 360 513.818182 
-L 22.909091 513.818182 
-Q 9.818182 513.818182 9.818182 500.727273 
-L 9.818182 284.727273 
-Q 9.818182 271.636364 22.909091 271.636364 
-L 697.090909 271.636364 
-Q 710.181818 271.636364 710.181818 284.727273 
-L 710.181818 500.727273 
-Q 710.181818 513.818182 697.090909 513.818182 
-L 360 513.818182 
+    <path d="M 360 513.6255 
+L 23.0355 513.6255 
+Q 9.9495 513.6255 9.9495 500.5395 
+L 9.9495 284.6205 
+Q 9.9495 271.5345 23.0355 271.5345 
+L 696.9645 271.5345 
+Q 710.0505 271.5345 710.0505 284.6205 
+L 710.0505 500.5395 
+Q 710.0505 513.6255 696.9645 513.6255 
+L 360 513.6255 
 z
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke: #55c3c3; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_23">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 22px; font-family: 'drawlib-phosphor-bold', 'Phosphor-Bold'; text-anchor: middle; fill: #4862da" x="46.682182" y="303.515909" transform="rotate(-0 46.682182 303.515909)"></text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 22px; font-family: 'drawlib-phosphor-bold', 'Phosphor-Bold'; text-anchor: middle; fill: #4862da" x="46.799676" y="303.4057" transform="rotate(-0 46.799676 303.4057)"></text>
     </g>
    </g>
    <g id="text_24">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 14.8px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="70.455273" y="298.811909" transform="rotate(-0 70.455273 298.811909)">AreaChart — ビルド遅延の推移 (p50 vs p99)</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 14.8px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="70.563852" y="298.7017" transform="rotate(-0 70.563852 298.7017)">AreaChart — ビルド遅延の推移 (p50 vs p99)</text>
     </g>
    </g>
    <g id="text_25">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #5f6b7d" x="684" y="298.450909" transform="rotate(-0 684 298.450909)">平滑スプライン</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #5f6b7d" x="683.8785" y="298.3407" transform="rotate(-0 683.8785 298.3407)">平滑スプライン</text>
     </g>
    </g>
    <g id="text_26">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="87.054545" y="468.358182" transform="rotate(-0 87.054545 468.358182)">0 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="87.1569" y="468.1844" transform="rotate(-0 87.1569 468.1844)">0 ms</text>
     </g>
    </g>
    <g id="patch_24">
-    <path d="M 94.909091 427.418182 
-L 664.363636 427.418182 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke: #8c98aa; stroke-width: 0.75; stroke-linecap: round"/>
+    <path d="M 95.0085 427.2579 
+L 664.2495 427.2579 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke: #8c98aa; stroke-width: 0.75; stroke-linecap: round"/>
    </g>
    <g id="text_27">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="87.054545" y="432.358182" transform="rotate(-0 87.054545 432.358182)">20 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="87.1569" y="432.1979" transform="rotate(-0 87.1569 432.1979)">20 ms</text>
     </g>
    </g>
    <g id="patch_25">
-    <path d="M 94.909091 391.418182 
-L 664.363636 391.418182 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke: #8c98aa; stroke-width: 0.75; stroke-linecap: round"/>
+    <path d="M 95.0085 391.2714 
+L 664.2495 391.2714 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke: #8c98aa; stroke-width: 0.75; stroke-linecap: round"/>
    </g>
    <g id="text_28">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="87.054545" y="396.358182" transform="rotate(-0 87.054545 396.358182)">40 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="87.1569" y="396.2114" transform="rotate(-0 87.1569 396.2114)">40 ms</text>
     </g>
    </g>
    <g id="text_29">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="87.054545" y="360.358182" transform="rotate(-0 87.054545 360.358182)">60 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: end; fill: #323a48" x="87.1569" y="360.2249" transform="rotate(-0 87.1569 360.2249)">60 ms</text>
     </g>
    </g>
    <g id="patch_26">
-    <path d="M 94.909091 463.418182 
-L 664.363636 463.418182 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #8c98aa; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 95.0085 463.2444 
+L 664.2495 463.2444 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #8c98aa; stroke-width: 1.5; stroke-linecap: round"/>
    </g>
    <g id="text_30">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="151.854545" y="486.64" transform="rotate(-0 151.854545 486.64)">v1.0</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="151.9326" y="486.4618" transform="rotate(-0 151.9326 486.4618)">v1.0</text>
     </g>
    </g>
    <g id="text_31">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="265.745455" y="486.64" transform="rotate(-0 265.745455 486.64)">v1.2</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="265.7808" y="486.4618" transform="rotate(-0 265.7808 486.4618)">v1.2</text>
     </g>
    </g>
    <g id="text_32">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="379.636364" y="486.64" transform="rotate(-0 379.636364 486.64)">v1.4</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="379.629" y="486.4618" transform="rotate(-0 379.629 486.4618)">v1.4</text>
     </g>
    </g>
    <g id="text_33">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="493.527273" y="486.64" transform="rotate(-0 493.527273 486.64)">v1.6</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="493.4772" y="486.4618" transform="rotate(-0 493.4772 486.4618)">v1.6</text>
     </g>
    </g>
    <g id="text_34">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="607.418182" y="486.64" transform="rotate(-0 607.418182 486.64)">v2.0</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 13px; font-family: 'drawlib-cjk-japanese-noto-sans-regular', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="607.3254" y="486.4618" transform="rotate(-0 607.3254 486.4618)">v2.0</text>
     </g>
    </g>
    <g id="patch_27">
-    <path d="M 151.854545 463.418182 
-L 151.854545 373.418182 
-L 265.745455 387.818182 
-L 379.636364 402.218182 
-L 493.527273 413.018182 
-L 607.418182 422.018182 
-L 607.418182 463.418182 
+    <path d="M 151.9326 463.2444 
+L 151.9326 373.27815 
+L 265.7808 387.67275 
+L 379.629 402.06735 
+L 493.4772 412.8633 
+L 607.3254 421.859925 
+L 607.3254 463.2444 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #4862da"/>
+" clip-path="url(#p08c9dec398)" style="fill: #4862da"/>
    </g>
    <g id="patch_28">
-    <path d="M 151.854545 373.418182 
-L 265.745455 387.818182 
-L 379.636364 402.218182 
-L 493.527273 413.018182 
-L 607.418182 422.018182 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke: #4862da; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 151.9326 373.27815 
+L 265.7808 387.67275 
+L 379.629 402.06735 
+L 493.4772 412.8633 
+L 607.3254 421.859925 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke: #4862da; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="patch_29">
-    <path d="M 151.854545 378.327273 
-C 153.156452 378.327273 154.40521 377.81002 155.325797 376.889433 
-C 156.246384 375.968847 156.763636 374.720088 156.763636 373.418182 
-C 156.763636 372.116276 156.246384 370.867517 155.325797 369.94693 
-C 154.40521 369.026344 153.156452 368.509091 151.854545 368.509091 
-C 150.552639 368.509091 149.303881 369.026344 148.383294 369.94693 
-C 147.462707 370.867517 146.945455 372.116276 146.945455 373.418182 
-C 146.945455 374.720088 147.462707 375.968847 148.383294 376.889433 
-C 149.303881 377.81002 150.552639 378.327273 151.854545 378.327273 
+    <path d="M 151.9326 378.1854 
+C 153.234018 378.1854 154.482308 377.668341 155.40255 376.7481 
+C 156.322791 375.827858 156.83985 374.579568 156.83985 373.27815 
+C 156.83985 371.976732 156.322791 370.728442 155.40255 369.8082 
+C 154.482308 368.887959 153.234018 368.3709 151.9326 368.3709 
+C 150.631182 368.3709 149.382892 368.887959 148.46265 369.8082 
+C 147.542409 370.728442 147.02535 371.976732 147.02535 373.27815 
+C 147.02535 374.579568 147.542409 375.827858 148.46265 376.7481 
+C 149.382892 377.668341 150.631182 378.1854 151.9326 378.1854 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #ffffff; stroke: #4862da; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #ffffff; stroke: #4862da; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_35">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="151.854545" y="357.845455" transform="rotate(-0 151.854545 357.845455)">50 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="151.9326" y="357.7107" transform="rotate(-0 151.9326 357.7107)">50 ms</text>
     </g>
    </g>
    <g id="patch_30">
-    <path d="M 265.745455 392.727273 
-C 267.047361 392.727273 268.296119 392.21002 269.216706 391.289433 
-C 270.137293 390.368847 270.654545 389.120088 270.654545 387.818182 
-C 270.654545 386.516276 270.137293 385.267517 269.216706 384.34693 
-C 268.296119 383.426344 267.047361 382.909091 265.745455 382.909091 
-C 264.443548 382.909091 263.19479 383.426344 262.274203 384.34693 
-C 261.353616 385.267517 260.836364 386.516276 260.836364 387.818182 
-C 260.836364 389.120088 261.353616 390.368847 262.274203 391.289433 
-C 263.19479 392.21002 264.443548 392.727273 265.745455 392.727273 
+    <path d="M 265.7808 392.58 
+C 267.082218 392.58 268.330508 392.062941 269.25075 391.1427 
+C 270.170991 390.222458 270.68805 388.974168 270.68805 387.67275 
+C 270.68805 386.371332 270.170991 385.123042 269.25075 384.2028 
+C 268.330508 383.282559 267.082218 382.7655 265.7808 382.7655 
+C 264.479382 382.7655 263.231092 383.282559 262.31085 384.2028 
+C 261.390609 385.123042 260.87355 386.371332 260.87355 387.67275 
+C 260.87355 388.974168 261.390609 390.222458 262.31085 391.1427 
+C 263.231092 392.062941 264.479382 392.58 265.7808 392.58 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #ffffff; stroke: #4862da; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #ffffff; stroke: #4862da; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_36">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="265.745455" y="372.245455" transform="rotate(-0 265.745455 372.245455)">42 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="265.7808" y="372.1053" transform="rotate(-0 265.7808 372.1053)">42 ms</text>
     </g>
    </g>
    <g id="patch_31">
-    <path d="M 379.636364 407.127273 
-C 380.93827 407.127273 382.187028 406.61002 383.107615 405.689433 
-C 384.028202 404.768847 384.545455 403.520088 384.545455 402.218182 
-C 384.545455 400.916276 384.028202 399.667517 383.107615 398.74693 
-C 382.187028 397.826344 380.93827 397.309091 379.636364 397.309091 
-C 378.334458 397.309091 377.085699 397.826344 376.165112 398.74693 
-C 375.244526 399.667517 374.727273 400.916276 374.727273 402.218182 
-C 374.727273 403.520088 375.244526 404.768847 376.165112 405.689433 
-C 377.085699 406.61002 378.334458 407.127273 379.636364 407.127273 
+    <path d="M 379.629 406.9746 
+C 380.930418 406.9746 382.178708 406.457541 383.09895 405.5373 
+C 384.019191 404.617058 384.53625 403.368768 384.53625 402.06735 
+C 384.53625 400.765932 384.019191 399.517642 383.09895 398.5974 
+C 382.178708 397.677159 380.930418 397.1601 379.629 397.1601 
+C 378.327582 397.1601 377.079292 397.677159 376.15905 398.5974 
+C 375.238809 399.517642 374.72175 400.765932 374.72175 402.06735 
+C 374.72175 403.368768 375.238809 404.617058 376.15905 405.5373 
+C 377.079292 406.457541 378.327582 406.9746 379.629 406.9746 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #ffffff; stroke: #4862da; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #ffffff; stroke: #4862da; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_37">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="379.636364" y="386.645455" transform="rotate(-0 379.636364 386.645455)">34 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="379.629" y="386.4999" transform="rotate(-0 379.629 386.4999)">34 ms</text>
     </g>
    </g>
    <g id="patch_32">
-    <path d="M 493.527273 417.927273 
-C 494.829179 417.927273 496.077938 417.41002 496.998524 416.489433 
-C 497.919111 415.568847 498.436364 414.320088 498.436364 413.018182 
-C 498.436364 411.716276 497.919111 410.467517 496.998524 409.54693 
-C 496.077938 408.626344 494.829179 408.109091 493.527273 408.109091 
-C 492.225367 408.109091 490.976608 408.626344 490.056021 409.54693 
-C 489.135435 410.467517 488.618182 411.716276 488.618182 413.018182 
-C 488.618182 414.320088 489.135435 415.568847 490.056021 416.489433 
-C 490.976608 417.41002 492.225367 417.927273 493.527273 417.927273 
+    <path d="M 493.4772 417.77055 
+C 494.778618 417.77055 496.026908 417.253491 496.94715 416.33325 
+C 497.867391 415.413008 498.38445 414.164718 498.38445 412.8633 
+C 498.38445 411.561882 497.867391 410.313592 496.94715 409.39335 
+C 496.026908 408.473109 494.778618 407.95605 493.4772 407.95605 
+C 492.175782 407.95605 490.927492 408.473109 490.00725 409.39335 
+C 489.087009 410.313592 488.56995 411.561882 488.56995 412.8633 
+C 488.56995 414.164718 489.087009 415.413008 490.00725 416.33325 
+C 490.927492 417.253491 492.175782 417.77055 493.4772 417.77055 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #ffffff; stroke: #4862da; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #ffffff; stroke: #4862da; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_38">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="493.527273" y="397.445455" transform="rotate(-0 493.527273 397.445455)">28 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="493.4772" y="397.29585" transform="rotate(-0 493.4772 397.29585)">28 ms</text>
     </g>
    </g>
    <g id="patch_33">
-    <path d="M 607.418182 426.927273 
-C 608.720088 426.927273 609.968847 426.41002 610.889433 425.489433 
-C 611.81002 424.568847 612.327273 423.320088 612.327273 422.018182 
-C 612.327273 420.716276 611.81002 419.467517 610.889433 418.54693 
-C 609.968847 417.626344 608.720088 417.109091 607.418182 417.109091 
-C 606.116276 417.109091 604.867517 417.626344 603.94693 418.54693 
-C 603.026344 419.467517 602.509091 420.716276 602.509091 422.018182 
-C 602.509091 423.320088 603.026344 424.568847 603.94693 425.489433 
-C 604.867517 426.41002 606.116276 426.927273 607.418182 426.927273 
+    <path d="M 607.3254 426.767175 
+C 608.626818 426.767175 609.875108 426.250116 610.79535 425.329875 
+C 611.715591 424.409633 612.23265 423.161343 612.23265 421.859925 
+C 612.23265 420.558507 611.715591 419.310217 610.79535 418.389975 
+C 609.875108 417.469734 608.626818 416.952675 607.3254 416.952675 
+C 606.023982 416.952675 604.775692 417.469734 603.85545 418.389975 
+C 602.935209 419.310217 602.41815 420.558507 602.41815 421.859925 
+C 602.41815 423.161343 602.935209 424.409633 603.85545 425.329875 
+C 604.775692 426.250116 606.023982 426.767175 607.3254 426.767175 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #ffffff; stroke: #4862da; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #ffffff; stroke: #4862da; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_39">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="607.418182" y="406.445455" transform="rotate(-0 607.418182 406.445455)">23 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="607.3254" y="406.292475" transform="rotate(-0 607.3254 406.292475)">23 ms</text>
     </g>
    </g>
    <g id="patch_34">
-    <path d="M 151.854545 463.418182 
-L 151.854545 429.218182 
-L 265.745455 436.418182 
-L 379.636364 441.818182 
-L 493.527273 447.218182 
-L 607.418182 452.618182 
-L 607.418182 463.418182 
+    <path d="M 151.9326 463.2444 
+L 151.9326 429.057225 
+L 265.7808 436.254525 
+L 379.629 441.6525 
+L 493.4772 447.050475 
+L 607.3254 452.44845 
+L 607.3254 463.2444 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #2a989a"/>
+" clip-path="url(#p08c9dec398)" style="fill: #2a989a"/>
    </g>
    <g id="patch_35">
-    <path d="M 151.854545 429.218182 
-L 265.745455 436.418182 
-L 379.636364 441.818182 
-L 493.527273 447.218182 
-L 607.418182 452.618182 
-" clip-path="url(#p2e7b678513)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #2a989a; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 151.9326 429.057225 
+L 265.7808 436.254525 
+L 379.629 441.6525 
+L 493.4772 447.050475 
+L 607.3254 452.44845 
+" clip-path="url(#p08c9dec398)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #2a989a; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_36">
-    <path d="M 147.927273 433.145455 
-L 147.927273 425.290909 
-L 155.781818 425.290909 
-L 155.781818 433.145455 
+    <path d="M 148.0068 432.983025 
+L 148.0068 425.131425 
+L 155.8584 425.131425 
+L 155.8584 432.983025 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #ffffff; stroke: #2a989a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #ffffff; stroke: #2a989a; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_40">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="151.854545" y="413.645455" transform="rotate(-0 151.854545 413.645455)">19 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="151.9326" y="413.489775" transform="rotate(-0 151.9326 413.489775)">19 ms</text>
     </g>
    </g>
    <g id="patch_37">
-    <path d="M 261.818182 440.345455 
-L 261.818182 432.490909 
-L 269.672727 432.490909 
-L 269.672727 440.345455 
+    <path d="M 261.855 440.180325 
+L 261.855 432.328725 
+L 269.7066 432.328725 
+L 269.7066 440.180325 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #ffffff; stroke: #2a989a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #ffffff; stroke: #2a989a; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_41">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="265.745455" y="420.845455" transform="rotate(-0 265.745455 420.845455)">15 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="265.7808" y="420.687075" transform="rotate(-0 265.7808 420.687075)">15 ms</text>
     </g>
    </g>
    <g id="patch_38">
-    <path d="M 375.709091 445.745455 
-L 375.709091 437.890909 
-L 383.563636 437.890909 
-L 383.563636 445.745455 
+    <path d="M 375.7032 445.5783 
+L 375.7032 437.7267 
+L 383.5548 437.7267 
+L 383.5548 445.5783 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #ffffff; stroke: #2a989a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #ffffff; stroke: #2a989a; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_42">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="379.636364" y="426.245455" transform="rotate(-0 379.636364 426.245455)">12 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="379.629" y="426.08505" transform="rotate(-0 379.629 426.08505)">12 ms</text>
     </g>
    </g>
    <g id="patch_39">
-    <path d="M 489.6 451.145455 
-L 489.6 443.290909 
-L 497.454545 443.290909 
-L 497.454545 451.145455 
+    <path d="M 489.5514 450.976275 
+L 489.5514 443.124675 
+L 497.403 443.124675 
+L 497.403 450.976275 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #ffffff; stroke: #2a989a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #ffffff; stroke: #2a989a; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_43">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="493.527273" y="431.645455" transform="rotate(-0 493.527273 431.645455)">9 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="493.4772" y="431.483025" transform="rotate(-0 493.4772 431.483025)">9 ms</text>
     </g>
    </g>
    <g id="patch_40">
-    <path d="M 603.490909 456.545455 
-L 603.490909 448.690909 
-L 611.345455 448.690909 
-L 611.345455 456.545455 
+    <path d="M 603.3996 456.37425 
+L 603.3996 448.52265 
+L 611.2512 448.52265 
+L 611.2512 456.37425 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #ffffff; stroke: #2a989a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p08c9dec398)" style="fill: #ffffff; stroke: #2a989a; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_44">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="607.418182" y="437.045455" transform="rotate(-0 607.418182 437.045455)">6 ms</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: middle; fill: #323a48" x="607.3254" y="436.881" transform="rotate(-0 607.3254 436.881)">6 ms</text>
     </g>
    </g>
    <g id="patch_41">
-    <path d="M 361.309091 339.054545 
-L 355.418182 339.054545 
-Q 353.454545 339.054545 353.454545 337.090909 
-L 353.454545 333.163636 
-Q 353.454545 331.2 355.418182 331.2 
-L 367.2 331.2 
-Q 369.163636 331.2 369.163636 333.163636 
-L 369.163636 337.090909 
-Q 369.163636 339.054545 367.2 339.054545 
+    <path d="M 361.3086 338.9274 
+L 355.4199 338.9274 
+Q 353.457 338.9274 353.457 336.9645 
+L 353.457 333.0387 
+Q 353.457 331.0758 355.4199 331.0758 
+L 367.1973 331.0758 
+Q 369.1602 331.0758 369.1602 333.0387 
+L 369.1602 336.9645 
+Q 369.1602 338.9274 367.1973 338.9274 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #4862da"/>
+" clip-path="url(#p08c9dec398)" style="fill: #4862da"/>
    </g>
    <g id="text_45">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="374.4" y="339.283523" transform="rotate(-0 374.4 339.283523)">p99 テール遅延</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="374.3946" y="339.15785" transform="rotate(-0 374.3946 339.15785)">p99 テール遅延</text>
     </g>
    </g>
    <g id="patch_42">
-    <path d="M 500.072727 339.054545 
-L 494.181818 339.054545 
-Q 492.218182 339.054545 492.218182 337.090909 
-L 492.218182 333.163636 
-Q 492.218182 331.2 494.181818 331.2 
-L 505.963636 331.2 
-Q 507.927273 331.2 507.927273 333.163636 
-L 507.927273 337.090909 
-Q 507.927273 339.054545 505.963636 339.054545 
+    <path d="M 500.0202 338.9274 
+L 494.1315 338.9274 
+Q 492.1686 338.9274 492.1686 336.9645 
+L 492.1686 333.0387 
+Q 492.1686 331.0758 494.1315 331.0758 
+L 505.9089 331.0758 
+Q 507.8718 331.0758 507.8718 333.0387 
+L 507.8718 336.9645 
+Q 507.8718 338.9274 505.9089 338.9274 
 z
-" clip-path="url(#p2e7b678513)" style="fill: #2a989a"/>
+" clip-path="url(#p08c9dec398)" style="fill: #2a989a"/>
    </g>
    <g id="text_46">
-    <g clip-path="url(#p2e7b678513)">
-     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="513.163636" y="339.283523" transform="rotate(-0 513.163636 339.283523)">p50 中央値</text>
+    <g clip-path="url(#p08c9dec398)">
+     <text style="font-size: 12.5px; font-family: 'drawlib-cjk-japanese-noto-sans-bold', 'Noto Sans CJK JP'; text-anchor: start; fill: #323a48" x="513.1062" y="339.15785" transform="rotate(-0 513.1062 339.15785)">p50 中央値</text>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p2e7b678513">
-   <rect x="0" y="0" width="720" height="523.636364"/>
+  <clipPath id="p08c9dec398">
+   <rect x="0.135" y="0" width="719.73" height="523.44"/>
   </clipPath>
  </defs>
 <!-- drawlib-svg-fonts: [{"family":"drawlib-phosphor-bold","rel_path":"_assets/fonts/phosphor/bold.ttf","src":"builtin:fonticons/phosphor/bold.ttf","format":"truetype"},{"family":"drawlib-cjk-japanese-noto-sans-bold","rel_path":"_assets/fonts/cjk_japanese_noto_sans/bold.otf","src":"builtin:fonts/cjk_japanese_noto_sans/bold.otf","format":"opentype"},{"family":"drawlib-cjk-japanese-noto-sans-regular","rel_path":"_assets/fonts/cjk_japanese_noto_sans/regular.otf","src":"builtin:fonts/cjk_japanese_noto_sans/regular.otf","format":"opentype"}] -->

@@ -57,39 +57,26 @@
     <link rel="stylesheet" href="style.css">
     
     
+    <link rel="stylesheet" href="../_assets/katex/katex.min.css">
+    <script defer src="../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body class="doc-body">
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Drawlib で構築されたクイックスタートガイド（<code>type = "doc"</code>）
-            </span>
-            <span class="demo-banner-links">
-                <a href="../../ja/index.html">User Guide</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/ja/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <strong>Quickstart</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/quickstart_ja.pdf">PDF</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/quickstart_ja.docx">DOCX</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     <main class="main-container">
         
         <div class="doc-topbar">
@@ -1307,7 +1294,7 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 <h2>4.3 ベクター接続線（<code>drawlib.lines</code>）と幾何計算（<code>drawlib.math</code>）</h2>
 <p>配置した図形同士を美しく結ぶため、<code>drawlib.lines</code> は多彩な 1 次元ストローク接続線を提供し、<code>drawlib.math</code> は三角関数の手計算を不要にする幾何計算ヘルパーを提供します。</p>
 <ul>
-<li><strong>直線・折れ線・角丸ルーティング（<code>line</code>, <code>lines</code>, <code>lines_curved</code>）</strong>: <code>line(xy1, xy2, *, style, arrow_head=&quot;-&gt;&quot;)</code> は 2 点間の直線、<code>lines(xys, ...)</code> は直角マンハッタン折れ線、<code>lines_curved(xys, r=3.5, ...)</code> は折れ線の各頂点を半径 <code>r</code> で自動的に丸めたフィレット経路を描画します（$r &lt; \frac{1}{2}\min |P_{i+1} - P_i|$ を満たす値を指定）。すべての線関数で <code>arrow_head</code>（<code>&quot;&quot;</code>, <code>&quot;-&quot;</code>, <code>&quot;-&gt;&quot;</code>, <code>&quot;&lt;-&quot;</code>, <code>&quot;&lt;-&gt;&quot;</code>）を利用できます。</li>
+<li><strong>直線・折れ線・角丸ルーティング（<code>line</code>, <code>lines</code>, <code>lines_curved</code>）</strong>: <code>line(xy1, xy2, *, style, arrow_head=&quot;-&gt;&quot;)</code> は 2 点間の直線、<code>lines(xys, ...)</code> は直角マンハッタン折れ線、<code>lines_curved(xys, r=3.5, ...)</code> は折れ線の各頂点を半径 <code>r</code> で自動的に丸めたフィレット経路を描画します（<span class="drawlib-math-inline" data-math="r &lt; \frac{1}{2}\min \|P_{i+1} - P_i\|">$r &lt; \frac{1}{2}\min \|P_{i+1} - P_i\|$</span> を満たす値を指定）。すべての線関数で <code>arrow_head</code>（<code>&quot;&quot;</code>, <code>&quot;-&quot;</code>, <code>&quot;-&gt;&quot;</code>, <code>&quot;&lt;-&quot;</code>, <code>&quot;&lt;-&gt;&quot;</code>）を利用できます。</li>
 <li><strong>円弧スプライン・ベジェ曲線（<code>line_curved</code>, <code>line_bezier1</code>, <code>line_bezier2</code>, <code>lines_bezier</code>, <code>line_arc</code>）</strong>: <code>line_curved(xy1, xy2, bend=0.22, ...)</code> は進行方向に対して左（<code>bend &gt; 0</code>）または右（<code>bend &lt; 0</code>）へ緩やかな弧を描き、リクエスト／レスポンスの往復表現に最適です。<code>lines_bezier(xy, path_points, ...)</code> は直線 <code>(x, y)</code>・二次ベジェ <code>(cp, end)</code>・三次ベジェ <code>(cp1, cp2, end)</code> を 1 本のパスに自在に連結できます。</li>
 <li><strong>座標補間・放射配置ヘルパー（<code>drawlib.math</code>）</strong>:
 <ul>
@@ -3972,7 +3959,7 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 <ul>
 <li><strong>枠幅を固定した段階表示（<code>show=False</code>）</strong>: <code>SmartArts</code>（<code>ChevronProcess</code>, <code>Table</code>, <code>GridLayout</code>, <code>Cycle</code>）の <code>show=False</code> や <code>Diagrams</code>（<code>FlowDiagram</code>, <code>ArchitectureDiagram</code>, <code>SequenceDiagram</code>）の <code>node.show = False</code> を使うと、非表示要素や接続エッジを隠しつつ配置スロットや列幅を 100% 固定したままステップ表示できます。</li>
 <li><strong>チャートの滑らかな伸長（<code>draw_ratio</code>）</strong>: <code>LineChart</code>・<code>BarChart</code>・<code>AreaChart</code>・<code>PieChart</code>・<code>GanttChart</code> の各データ系列は <code>s.draw_ratio</code>（<code>0.0</code>〜<code>1.0</code>）と <code>s.draw_direction</code>（<code>&quot;bottom_to_top&quot;</code> / <code>&quot;left_to_right&quot;</code>）を備え、軸目盛りを固定したままグラフを成長させられます。</li>
-<li><strong>座標・カラー補間とイージング</strong>: <code>drawlib.math.get_intermediate_points()</code> / <code>get_intermediate_path_points()</code> によるパケット移動（$t^2(3 - 2t)$ などのイージング比率併用）や、<code>drawlib.styles.get_intermediate_colors(c1, c2, num=..., include_ends=True)</code> による塗りのフェード遷移が標準関数だけで完結します。</li>
+<li><strong>座標・カラー補間とイージング</strong>: <code>drawlib.math.get_intermediate_points()</code> / <code>get_intermediate_path_points()</code> によるパケット移動（<span class="drawlib-math-inline" data-math="t^2(3 - 2t)">$t^2(3 - 2t)$</span> などのイージング比率併用）や、<code>drawlib.styles.get_intermediate_colors(c1, c2, num=..., include_ends=True)</code> による塗りのフェード遷移が標準関数だけで完結します。</li>
 </ul>
 <pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.anim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.canvas</span><span class="w"> </span><span class="kn">import</span> <span class="n">save</span><span class="p">,</span> <span class="n">setup</span>
@@ -4381,8 +4368,8 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 </tbody>
 </table>
 <h3>ピクセル幅指定（<code>width=...px</code>）を省略すべき数学的理由（<code>720pt</code> 法則）</h3>
-<p>Drawlib の描画エンジンは、<code>setup(width=W, height=H)</code> の論理幅 <code>W</code> が <code>100</code> でも <code>160</code> でも、画像全体の物理幅を常に <strong><code>10 inch = 720 pt</code></strong> に正規化して出力します。この画像が HTML 本文カラム（幅 $W_{\text{HTML}}$、通常 <code>880px〜960px</code>）に表示されるとき、図中の <code>text_size</code>（単位 <code>pt</code>）は以下の画面ピクセルサイズで描画されます。</p>
-<p>$$\text{画面上の描画文字サイズ (px)} = \text{text_size} \times \frac{W_{\text{HTML}}}{720}$$</p>
+<p>Drawlib の描画エンジンは、<code>setup(width=W, height=H)</code> の論理幅 <code>W</code> が <code>100</code> でも <code>160</code> でも、画像全体の物理幅を常に <strong><code>10 inch = 720 pt</code></strong> に正規化して出力します。この画像が HTML 本文カラム（幅 <span class="drawlib-math-inline" data-math="W_{\text{HTML}}">$W_{\text{HTML}}$</span>、通常 <code>880px〜960px</code>）に表示されるとき、図中の <code>text_size</code>（単位 <code>pt</code>）は以下の画面ピクセルサイズで描画されます。</p>
+<div class="drawlib-math-display" data-math="\text{画面上の描画文字サイズ (px)} = \text{text\_size} \times \frac{W_{\text{HTML}}}{720}">$$\text{画面上の描画文字サイズ (px)} = \text{text\_size} \times \frac{W_{\text{HTML}}}{720}$$</div>
 <ul>
 <li><strong>ピクセル幅上限を省略した場合（カラム幅 <code>100%</code> ≒ <code>900px</code>）</strong>: <code>text_size=11.0</code> は <code>11.0 × 900 / 720 = 13.75px</code> となり、<code>16px</code> の HTML 本文や A4 PDF の本文フォントと美しく調和します。</li>
 <li><strong>狭いピクセル幅を指定した場合（<code>width=500px</code> / <code>600px</code> — 禁止）</strong>: 画像が <code>500px</code> に縮小されると <code>text_size=11.0</code> がわずか <code>7.6px</code> に潰れ、単体 PNG では読めた文字が Web や PDF 上で判読不能になります。フェンスにはピクセル幅を指定せず、常に <code>text_size &gt;= 10.0</code> を維持してください。</li>

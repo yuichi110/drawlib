@@ -327,3 +327,24 @@ def text_vertical(
 | `xy` | `Coordinate` | *必須* | 基準アンカー座標 `(x, y)`（デフォルトは**中心 `(cx, cy)`**。縦方向の位置揃えは `valign` で指定）。 |
 | `text` | `str` | *必須* | 上から下へ縦方向に並べる文字列。 |
 | `style` | `Style` | *必須* | キーワード専用のテキスト `Style`（`text_size`、`text_color`、`text_font`、`valign`、`angle`、`text_bg_*`）。 |
+
+---
+
+## `def` text_latex(xy, text, *, style)
+
+Matplotlib 組み込みの `mathtext` エンジンを使用して、キャンバス上に LaTeX 数式をベクター描画します（`drawlib.text`）。外側の `$...$` や `$$...$$` デリミタは省略可能で自動正規化されます（通常の `text()` は `parse_math=False` のためリテラル `$` 記号はそのまま表示されます）。
+
+```python
+def text_latex(
+    xy: Coordinate,
+    text: str,
+    *,
+    style: Style,
+) -> None
+```
+
+| 引数 | 型 | デフォルト | 説明 |
+| :--- | :--- | :--- | :--- |
+| `xy` | `Coordinate` | *必須* | 基準アンカー座標 `(x, y)`（デフォルトは**中心 `(cx, cy)`**。`style.patch(halign=..., valign=...)` で変更可）。 |
+| `text` | `str` | *必須* | LaTeX 数式文字列（外側の `$...$` / `$$...$$` は省略可能）。 |
+| `style` | `Style` | *必須* | キーワード専用のテキスト `Style`（`text_size`、`text_color`、`halign`、`valign`、`angle`、`text_bg_*`）。 |

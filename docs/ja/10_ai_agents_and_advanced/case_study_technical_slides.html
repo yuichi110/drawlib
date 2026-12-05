@@ -70,35 +70,26 @@
     <link rel="stylesheet" href="../style.css">
     
     
+    <link rel="stylesheet" href="../../_assets/katex/katex.min.css">
+    <script defer src="../../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Drawlib で構築された公式ユーザーガイド（<code>type = "site"</code>）
-            </span>
-            <span class="demo-banner-links">
-                <strong>User Guide</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/ja/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/ja/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -124,7 +115,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.15</span>
+                    <span class="sidebar-version-text">v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -862,7 +853,7 @@
 <td style="text-align:center"><strong>7</strong></td>
 <td style="text-align:center">人間</td>
 <td style="text-align:left"><strong>変更・追加リクエスト</strong></td>
-<td style="text-align:left">より深い視覚表現（<code>GeoMap</code> による攻撃波や PDCA サイクル図など）や章構成の並び替え（PoW $\rightarrow$ EDoS）を指示します。</td>
+<td style="text-align:left">より深い視覚表現（<code>GeoMap</code> による攻撃波や PDCA サイクル図など）や章構成の並び替え（PoW <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> EDoS）を指示します。</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>8</strong></td>
@@ -974,14 +965,14 @@
 <h3>3.2. ステップ 5: AI の自律セルフレビューとブロック幅連動タイポグラフィ計算</h3>
 <p>初回スライド一式を生成した後、AI エージェントは自律マルチモーダルレビュー（<code>uv run drawlib rules show review-guide</code>）を実行します。</p>
 <p>本事例の制作過程で発見されルールとして体系化された重要な知見が、**ブロック幅を考慮したスライド用タイポグラフィ基準（Block-Width-Aware Slide Typography Standard）**です。Drawlib はすべての図を物理幅 <code>10インチ = 720pt</code> 基準で出力するため（<code>setup(width=W, height=H)</code> は論理座標グリッド単位を変えるのみ）、スライド上で最終的に描画される図内ラベルのピクセルサイズは、画像を配置する <code>::: block xy=(X, Y) width=Width height=Height</code> コンテナの横幅に比例します。</p>
-<p>$$\text{Rendered Slide Font Size (px)} = \text{text_size} \times \frac{\text{Block Width (px)}}{720}$$</p>
+<div class="drawlib-math-display" data-math="\text{Rendered Slide Font Size (px)} = \text{text\_size} \times \frac{\text{Block Width (px)}}{720}">$$\text{Rendered Slide Font Size (px)} = \text{text\_size} \times \frac{\text{Block Width (px)}}{720}$$</div>
 <p><code>1920×1080</code> ステージ上の <code>26px</code> のスライド本文テキストと並べたときに図内ラベルが小さく潰れて見えないよう、AI エージェントはブロック幅に応じた最小 <code>text_size</code> 基準を適用します。</p>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">スライドブロックの種別</th>
 <th style="text-align:center">代表的な <code>::: block</code> 幅</th>
-<th style="text-align:center">倍率 ($\text{Width}/720$)</th>
+<th style="text-align:center">倍率 (<span class="drawlib-math-inline" data-math="\text{Width}/720">$\text{Width}/720$</span>)</th>
 <th style="text-align:center">標準ラベル <code>text_size</code>（<code>約18〜22px</code>）</th>
 <th style="text-align:center">見出し・指標値 <code>text_size</code>（<code>約21〜28px</code>）</th>
 <th style="text-align:center">絶対下限（<code>&gt;= 16px</code>）</th>
@@ -1090,15 +1081,15 @@
 <ul>
 <li><strong>人間のレビュー（ステップ 6〜7）</strong>: 第2幕における攻防の推移を確認した著者は、防御側と攻撃側の双方が反復的なフィードバックループ（PDCA / OODA）を回している点に注目しました。
 <ul>
-<li><em>防御側の5ステップ</em>: (1) オリジンへ到達した攻撃トラフィックを分析 $\rightarrow$ (2) ボット共通の特徴（Tell）を特定 $\rightarrow$ (3) 誤検知ゼロのフィルタ条件を設計 $\rightarrow$ (4) 設定を適用 $\rightarrow$ (5) 遮断効果を測定。</li>
-<li><em>攻撃側の5ステップ</em>: (1) 正規ユーザーのアクセスフローを解析 $\rightarrow$ (2) 低コスト・高負荷な攻撃対象を選定 $\rightarrow$ (3) 複数パターンのプローブを並列送信 $\rightarrow$ (4) <code>200</code> と <code>403</code>/<code>429</code> の応答差分から WAF ルールを推測 $\rightarrow$ (5) ブロックされていない死角へ全力フラッドを集中。</li>
+<li><em>防御側の5ステップ</em>: (1) オリジンへ到達した攻撃トラフィックを分析 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> (2) ボット共通の特徴（Tell）を特定 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> (3) 誤検知ゼロのフィルタ条件を設計 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> (4) 設定を適用 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> (5) 遮断効果を測定。</li>
+<li><em>攻撃側の5ステップ</em>: (1) 正規ユーザーのアクセスフローを解析 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> (2) 低コスト・高負荷な攻撃対象を選定 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> (3) 複数パターンのプローブを並列送信 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> (4) <code>200</code> と <code>403</code>/<code>429</code> の応答差分から WAF ルールを推測 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> (5) ブロックされていない死角へ全力フラッドを集中。</li>
 </ul>
 </li>
 <li><strong>AI の実装（ステップ 8）</strong>: エージェントは第2幕の冒頭に2枚連続のスライド（<code>02_defender_cycle.md</code> と <code>03_attacker_cycle.md</code>）を追加し、完全に同一な正五角形の5ノード <code>Cycle</code> レイアウトで描画しました。これにより、ページを送った瞬間に双方のループ構造の対称性が視覚的に際立ちます。さらに第4幕で <code>Cycle</code> 図形が重複して単調になるのを避けるため、スライド26（<code>05_threat_actor_profile.md</code>）を3段のフォレンジック比較カード構成へと同時にリファクタリングしました。</li>
 </ul>
 <h3>4.2. イテレーション 2: 4枚連続の <code>GeoMap</code> 攻撃シーケンスへの刷新</h3>
 <ul>
-<li><strong>人間のレビュー（ステップ 6〜7）</strong>: 当初、国別 IP ブロックが突破された経緯は4段階の <code>ChevronProcess</code> を使った1枚の要約スライドにまとめられていました。これに対し著者は、<code>drawlib.smartarts.GeoMap</code> を使った連続スライドへと発展させ、ボット群が<strong>中国 $\rightarrow$ アジア近隣諸国 $\rightarrow$ 全世界（120か国以上） $\rightarrow$ 日本国内</strong>へと踏み台を次々に乗り換えていく様子を臨場感たっぷりに描くよう指示しました。</li>
+<li><strong>人間のレビュー（ステップ 6〜7）</strong>: 当初、国別 IP ブロックが突破された経緯は4段階の <code>ChevronProcess</code> を使った1枚の要約スライドにまとめられていました。これに対し著者は、<code>drawlib.smartarts.GeoMap</code> を使った連続スライドへと発展させ、ボット群が<strong>中国 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> アジア近隣諸国 <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> 全世界（120か国以上） <span class="drawlib-math-inline" data-math="\rightarrow">$\rightarrow$</span> 日本国内</strong>へと踏み台を次々に乗り換えていく様子を臨場感たっぷりに描くよう指示しました。</li>
 <li><strong>AI の実装（ステップ 8）</strong>: エージェントは1枚の要約スライドを4枚連続のビジュアルシーケンス（<code>05_geo_wave1_china.md</code> 〜 <code>08_geo_wave4_japan.md</code>）へ刷新しました。<code>GeoMap.World.Asia</code>、<code>GeoMap.World.All</code>、<code>GeoMap.Countries.Japan</code> に <code>lonlat_to_xy()</code> と東京（<code>139.69, 35.69</code>）へ収束する曲線軌道（<code>line_curved</code>）を組み合わせ、各マップ上部に現在地を示す4ステップの進行インジケータバーを配置しました。</li>
 </ul>
 <h3>4.3. イテレーション 3: ストーリー順序の再編と「攻撃目的の変容」ブリッジスライドの挿入</h3>

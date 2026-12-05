@@ -70,35 +70,26 @@
     <link rel="stylesheet" href="../style.css">
     
     
+    <link rel="stylesheet" href="../../_assets/katex/katex.min.css">
+    <script defer src="../../_assets/katex/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.__DRAWLIB_SKIP_KATEX__ || typeof katex === 'undefined') return;
+            document.querySelectorAll('.drawlib-math-inline, .drawlib-math-display').forEach(function(el) {
+                var tex = el.getAttribute('data-math');
+                if (tex === null) return;
+                var isDisplay = el.classList.contains('drawlib-math-display');
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            });
+        });
+    </script>
+    <style>
+        .drawlib-math-display {
+            overflow-x: auto; overflow-y: hidden; margin: 1em 0; text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="demo-banner" role="region" aria-label="Portal Navigation">
-        <div class="demo-banner-inner">
-            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
-            <span class="demo-banner-text">
-                Official User Guide (<code>type = "site"</code>) built with Drawlib
-            </span>
-            <span class="demo-banner-links">
-                <strong>User Guide</strong>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../api/index.html">API Reference</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../architecture/index.html">Architecture</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../quickstart/en/index.html">Quickstart</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../jupyter/en/index.html">Jupyter / Colab</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
-                <span class="demo-banner-sep">·</span>
-                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </span>
-        </div>
-    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -124,7 +115,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.15</span>
+                    <span class="sidebar-version-text">v0.3.16</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -848,23 +839,23 @@
 <td style="text-align:left"><strong>Box Plot</strong> <em>(default)</em></td>
 <td style="text-align:center"><code>True</code></td>
 <td style="text-align:center"><code>False</code></td>
-<td style="text-align:left">Draws Q1–Q3 interquartile boxes, median strokes, T-cap whiskers, and isolated outlier markers (<code>show_outliers=True</code>). Ideal for large samples ($N \ge 30$) and multi-series comparisons.</td>
+<td style="text-align:left">Draws Q1–Q3 interquartile boxes, median strokes, T-cap whiskers, and isolated outlier markers (<code>show_outliers=True</code>). Ideal for large samples (<span class="drawlib-math-inline" data-math="N \ge 30">$N \ge 30$</span>) and multi-series comparisons.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Strip / Jitter Plot</strong></td>
 <td style="text-align:center"><code>False</code></td>
 <td style="text-align:center"><code>True</code></td>
-<td style="text-align:left">Draws every raw sample point with deterministic transverse jitter (<code>jitter=0.45</code>, or <code>jitter=0.0</code> for a 1D aligned strip). Ideal when sample count is small ($N &lt; 15$) and quartiles alone would hide clustering.</td>
+<td style="text-align:left">Draws every raw sample point with deterministic transverse jitter (<code>jitter=0.45</code>, or <code>jitter=0.0</code> for a 1D aligned strip). Ideal when sample count is small (<span class="drawlib-math-inline" data-math="N &lt; 15">$N &lt; 15$</span>) and quartiles alone would hide clustering.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Box + Strip Hybrid Overlay</strong></td>
 <td style="text-align:center"><code>True</code></td>
 <td style="text-align:center"><code>True</code></td>
-<td style="text-align:left">Overlays raw sample markers directly atop Q1–Q3 boxes and whiskers while automatically suppressing duplicate outlier circles. Ideal for $N = 5 \sim 30$ engineering benchmarks and PoC evaluations.</td>
+<td style="text-align:left">Overlays raw sample markers directly atop Q1–Q3 boxes and whiskers while automatically suppressing duplicate outlier circles. Ideal for <span class="drawlib-math-inline" data-math="N = 5 \sim 30">$N = 5 \sim 30$</span> engineering benchmarks and PoC evaluations.</td>
 </tr>
 </tbody>
 </table>
-<h3>Deterministic Jitter &amp; Mean Markers ($N = 10$ Benchmark)</h3>
+<h3>Deterministic Jitter &amp; Mean Markers (<span class="drawlib-math-inline" data-math="N = 10">$N = 10$</span> Benchmark)</h3>
 <p>When plotting raw samples in strip or hybrid mode, <code>BoxChart</code> computes transverse jitter offsets via isolated 32-bit prime mixing keyed by <code>(jitter_seed, series_idx, category_idx)</code>:</p>
 <ul>
 <li><strong>100% Git-Deterministic</strong>: Identical inputs and <code>jitter_seed=42</code> produce byte-identical coordinates across machines and Python processes.</li>
@@ -937,7 +928,7 @@
 <h2>2. Whisker Modes (<code>iqr</code>, <code>min_max</code>, <code>percentile</code>) &amp; Outlier Control</h2>
 <p>When raw numerical sequences (<code>Sequence[float]</code>) are passed to <code>add_series(...)</code>, <code>BoxChart</code> computes inclusive linear-interpolated quartiles (<code>q1</code>, <code>median</code>, <code>q3</code>) and determines lower/upper whisker endpoints (<code>min</code>, <code>max</code>) and <code>outliers</code> according to <code>whisker_mode</code>:</p>
 <ol>
-<li><strong><code>whisker_mode=&quot;iqr&quot;</code> <em>(default)</em></strong>: Applies standard Tukey fences $[Q_1 - k \cdot \text{IQR},\ Q_3 + k \cdot \text{IQR}]$ where $\text{IQR} = Q_3 - Q_1$ and <code>iqr_k=1.5</code>. Whiskers snap to the furthest observed inlier samples inside the fences, and any values outside are plotted as individual outlier markers (<code>show_outliers=True</code>, <code>outlier_shape=&quot;circle&quot;</code>).</li>
+<li><strong><code>whisker_mode=&quot;iqr&quot;</code> <em>(default)</em></strong>: Applies standard Tukey fences <span class="drawlib-math-inline" data-math="[Q_1 - k \cdot \text{IQR},\ Q_3 + k \cdot \text{IQR}]">$[Q_1 - k \cdot \text{IQR},\ Q_3 + k \cdot \text{IQR}]$</span> where <span class="drawlib-math-inline" data-math="\text{IQR} = Q_3 - Q_1">$\text{IQR} = Q_3 - Q_1$</span> and <code>iqr_k=1.5</code>. Whiskers snap to the furthest observed inlier samples inside the fences, and any values outside are plotted as individual outlier markers (<code>show_outliers=True</code>, <code>outlier_shape=&quot;circle&quot;</code>).</li>
 <li><strong><code>whisker_mode=&quot;min_max&quot;</code></strong>: Extends whiskers across the full <code>0%–100%</code> observed sample range (<code>min(values)</code> to <code>max(values)</code>), producing no separate outlier markers.</li>
 <li><strong><code>whisker_mode=&quot;percentile&quot;</code></strong>: Places whisker caps directly at <code>whisker_percentiles=(low_p, high_p)</code> (default <code>(5.0, 95.0)</code> for <code>p5–p95</code>, clamped to enclose <code>[q1, q3]</code>), isolating extreme bottom/top tail spikes outside that percentile band as outliers.</li>
 </ol>
