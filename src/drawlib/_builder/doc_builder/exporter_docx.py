@@ -36,6 +36,7 @@ from drawlib._builder._common import (
 from drawlib._builder.doc_builder.compiler.base import validate_markdown_links
 from drawlib._builder.doc_builder.detector import detect_document_type
 from drawlib._builder.doc_builder.highlight import resolve_lexer
+from drawlib._builder.doc_builder.math_plugin import register_math_plugin
 from drawlib._builder.doc_builder.merger import _extract_title, expand_input_files
 from drawlib._builder.doc_builder.processor import DrawlibBlockProcessor
 from drawlib._builder.doc_builder.processor.options import (
@@ -171,6 +172,7 @@ class _DocxChapterRenderer:
         self.heading_anchors: dict[str, str] = {}
         self._bookmark_id_seq = 1
         self._md = MarkdownIt("gfm-like", {"html": True, "linkify": False, "typographer": True})
+        register_math_plugin(self._md)
 
     def next_bookmark_id(self) -> int:
         """Allocate a unique OpenXML bookmark integer ID."""
@@ -367,6 +369,12 @@ class _DocxChapterRenderer:
                 raw_html = child.content.strip().lower()
                 if raw_html.startswith("<br"):
                     paragraph.add_run().add_break()
+            elif ctype == "math_inline":
+                run = paragraph.add_run(f"${child.content}$")
+                set_run_fonts(run, self.theme.mono_font, self.theme.east_asia_font)
+                run.font.size = Pt((font_size_pt * 0.95) if font_size_pt else 10.0)
+                if base_color:
+                    run.font.color.rgb = RGBColor(*base_color)
             elif ctype == "code_inline":
                 if active_href:
                     ext_url, int_anchor = _resolve_link_target(
@@ -770,7 +778,30 @@ class _DocxChapterRenderer:
                 i += 3
                 continue
 
+            if tt == "math_block":
+                from docx.shared import Pt  # noqa: PLC0415
+
+                from drawlib._builder.doc_builder._docx_xml import set_run_fonts  # noqa: PLC0415
+
+                math_para = self.doc.add_paragraph()
+                run = math_para.add_run(f"$${tok.content}$$")
+                set_run_fonts(run, self.theme.mono_font, self.theme.east_asia_font)
+                run.font.size = Pt(10.0)
+                i += 1
+                continue
+
             if tt in {"fence", "code_block"}:
+                if tt == "fence" and (tok.info or "").strip().lower() == "math":
+                    from docx.shared import Pt  # noqa: PLC0415
+
+                    from drawlib._builder.doc_builder._docx_xml import set_run_fonts  # noqa: PLC0415
+
+                    math_para = self.doc.add_paragraph()
+                    run = math_para.add_run(f"$${tok.content.strip(chr(10))}$$")
+                    set_run_fonts(run, self.theme.mono_font, self.theme.east_asia_font)
+                    run.font.size = Pt(10.0)
+                    i += 1
+                    continue
                 if tt == "fence" and _is_drawlib_fence(tok.info):
                     drawlib_counter += 1
                     info_rest = tok.info.strip()[len("drawlib") :].strip()

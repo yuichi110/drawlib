@@ -13,10 +13,12 @@ from __future__ import annotations
 
 from drawlib._core.l4_canvas import (
     text,
+    text_latex,
     text_vertical,
 )
 
 __all__ = [
     "text",
+    "text_latex",
     "text_vertical",
 ]

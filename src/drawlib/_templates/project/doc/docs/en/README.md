@@ -12,7 +12,7 @@ This directory contains multi-chapter specification or technical report document
     - `00_cover.md`: Document title/cover page.
     - `01_overview.md`: Overview chapter.
     - `02_design.md`: Technical design chapter.
-  - `_assets/`: Shared image assets across locales (`favicon.png`, `linux.png`).
+  - `_assets/`: Shared image assets across locales (`favicon.png`, `ogp.png`).
   - `build.sh`: Master build script to run standard builds (HTML, PDF, Markdown, Images).
   - `build_html.sh`: Fast HTML preview compiler.
   - `build_pdf.sh`: Print-ready vector PDF compiler.

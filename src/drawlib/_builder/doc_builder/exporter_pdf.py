@@ -15,12 +15,15 @@ import contextlib
 import datetime
 import os
 import re
+import tempfile
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from drawlib._builder._common.browser import (
     import_sync_playwright,
     launch_headless_chromium,
 )
+from drawlib._builder.doc_builder.katex import has_math_elements
 
 if TYPE_CHECKING:
     from playwright.sync_api import Page
@@ -130,11 +133,21 @@ def export_html_to_pdf(
             browser = launch_headless_chromium(p, context_label="PDF Export")
             try:
                 page = browser.new_page()
-                page.set_content(html_content, wait_until="networkidle")
-                # Wait for all WebFonts (e.g. Noto Sans JP) to be fully loaded and decoded before rendering PDF
-                with contextlib.suppress(Exception):
-                    page.evaluate("() => document.fonts.ready")
-                _write_page_pdf(page, abs_output, prefer_css_page_size=prefer_css_page_size)
+                if has_math_elements(html_content) or "katex.min.js" in html_content:
+                    with tempfile.TemporaryDirectory() as tmp_dir:
+                        tmp_html = os.path.join(tmp_dir, "document.html")
+                        with open(tmp_html, "w", encoding="utf-8") as f:
+                            f.write(html_content)
+                        page.goto(Path(tmp_html).resolve().as_uri(), wait_until="networkidle")
+                        with contextlib.suppress(Exception):
+                            page.evaluate("() => document.fonts.ready")
+                        _write_page_pdf(page, abs_output, prefer_css_page_size=prefer_css_page_size)
+                else:
+                    page.set_content(html_content, wait_until="networkidle")
+                    # Wait for all WebFonts (e.g. Noto Sans JP) to be fully loaded and decoded before rendering PDF
+                    with contextlib.suppress(Exception):
+                        page.evaluate("() => document.fonts.ready")
+                    _write_page_pdf(page, abs_output, prefer_css_page_size=prefer_css_page_size)
             finally:
                 browser.close()
     except Exception as err:

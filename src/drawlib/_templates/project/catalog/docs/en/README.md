@@ -20,7 +20,7 @@ This directory contains the Markdown catalog pages, embedded Drawlib diagrams, a
     - `00_overview.md`: System overview, authentication, and topology (`# H1` category + `## H2` sections).
     - `01_users.md`: REST endpoints with semantic HTTP method badges (`GET`, `POST`, `DELETE`).
     - `02_models.md`: SDK classes, helper functions, and relational data schemas (`class`, `def`).
-  - `_assets/`: Shared static assets (`favicon.png`, `logo.png`, `logo_dark.png`).
+  - `_assets/`: Shared static assets (`favicon.png`, `ogp.png`, `_logo.png`, `_logo_dark.png`).
   - `styles.py` / `utils.py`: Shared Drawlib theme tokens and reusable diagram helpers.
   - `style.css` / `template.html`: Responsive 2-column catalog stylesheet and Jinja2 layout template.
   - `build.sh`, `build_html.sh`, `build_markdown.sh`, `build_image.sh`, `serve.sh`: Build & preview scripts.

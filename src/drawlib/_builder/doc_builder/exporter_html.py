@@ -18,6 +18,7 @@ from typing import Any, Literal
 from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup
 
+from drawlib._builder.doc_builder.katex import get_katex_file_uri, inject_katex_into_html
 from drawlib._templates import get_css, localize_css_for_language
 from drawlib._templates.langs import get_language_config
 
@@ -274,10 +275,11 @@ def render_pdf_document(
         html_dir=lang_cfg.direction,
         font_link_html=Markup(lang_cfg.font_link_html),  # noqa: S704
     )
-    return _ensure_i18n_head_metadata(
+    rendered = _ensure_i18n_head_metadata(
         rendered=rendered,
         html_lang=lang_cfg.code,
         html_dir=lang_cfg.direction,
         font_link_html=lang_cfg.font_link_html,
         alternate_links=None,
     )
+    return inject_katex_into_html(rendered, get_katex_file_uri())

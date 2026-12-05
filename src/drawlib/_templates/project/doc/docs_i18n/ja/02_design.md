@@ -22,7 +22,7 @@ connect((32, 24), (43, 24), label="HTTPS")
 connect((67, 24), (78, 24), label="SQL")
 
 # Embedded local image asset from doc_src/_assets/ directory
-image((55, 41), width=8, image="_assets/linux.png")
+image((55, 41), width=8, image="_assets/favicon.png")
 ```
 
 システムはクライアントアクセス、Linux ホスト上で稼働するアプリケーションロジック、および永続化ストレージに責務を分離しています。

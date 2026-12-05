@@ -70,6 +70,7 @@ from drawlib._builder.doc_builder.i18n import (
     rebase_html_relative_urls,
     validate_i18n_project,
 )
+from drawlib._builder.doc_builder.katex import prepare_html_with_katex
 from drawlib._builder.doc_builder.processor import DrawlibBlockProcessor
 from drawlib._builder.doc_builder.progress import check_document_output_duplicates
 from drawlib._templates import get_css, get_html_readme, localize_css_for_language
@@ -797,6 +798,7 @@ def _compile_jupyter_locales(
                     seo_meta_html=seo_meta_html,
                     css_target="jupyter",
                 )
+                rendered_html = prepare_html_with_katex(rendered_html, out_dir_abs, dest_html_abs)
                 os.makedirs(os.path.dirname(dest_html_abs), exist_ok=True)
                 with open(dest_html_abs, "w", encoding="utf-8") as out_f:
                     out_f.write(rendered_html)

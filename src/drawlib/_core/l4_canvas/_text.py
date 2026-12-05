@@ -63,6 +63,52 @@ class CanvasTextFeature(CanvasBase):
                 rotation_mode="anchor",
                 fontproperties=fp,
                 bbox=bx,
+                parse_math=False,
+                **options,
+            )
+        )
+
+    @validate_call
+    def text_latex(
+        self,
+        xy: Coordinate,
+        text: str,
+        *,
+        style: Style,
+    ) -> None:
+        """Draw LaTeX math text on the canvas using Matplotlib mathtext.
+
+        Args:
+            xy: Coordinates (x, y) of the text anchor point.
+            text: LaTeX math expression string (outer ``$...$`` delimiters are optional).
+            style: Style of the text (required).
+        """
+        style.validate_for("text")
+        angle: Angle = style.angle if style.angle is not None else 0.0
+        x, y = ShapeUtils.apply_xy_shift(xy, angle, style)
+
+        stripped = text.strip()
+        if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) >= 4:
+            math_text = f"${stripped[2:-2].strip()}$"
+        elif stripped.startswith("$") and stripped.endswith("$") and len(stripped) >= 2:
+            math_text = stripped
+        else:
+            math_text = f"${text}$"
+
+        options = TextUtils.get_text_options(style)
+        fp = TextUtils.get_font_properties(style)
+        bx = TextUtils.get_bbox_dict(style)
+
+        self._artists.append(
+            Text(
+                x=x,
+                y=y,
+                text=math_text,
+                rotation=angle,
+                rotation_mode="anchor",
+                fontproperties=fp,
+                bbox=bx,
+                parse_math=True,
                 **options,
             )
         )

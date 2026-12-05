@@ -20,7 +20,7 @@
     - `00_overview.md`: システム概要、認証方式、トポロジ図（`# H1` カテゴリ + `## H2` セクション）。
     - `01_users.md`: REST エンドポイント定義（`GET`、`POST`、`DELETE` セマンティックバッジ付き）。
     - `02_models.md`: SDK クラス・関数・ER データモデル定義（`class`、`def` バッジ付き）。
-  - `_assets/`: 共通静的アセット（`favicon.png`、`logo.png`、`logo_dark.png`）。
+  - `_assets/`: 共通静的アセット（`favicon.png`、`ogp.png`、`_logo.png`、`_logo_dark.png`）。
   - `styles.py` / `utils.py`: 共通スタイル定義と再利用可能な描画ヘルパー。
   - `style.css` / `template.html`: 2 カラムカタログ・リファレンス用 CSS と Jinja2 テンプレート。
   - `build.sh`, `build_html.sh`, `build_markdown.sh`, `build_image.sh`, `serve.sh`: ビルド・プレビュー用スクリプト。

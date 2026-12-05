@@ -219,7 +219,7 @@ uv run drawlib rules show api                  # Complete API index & symbol che
 | **`lib-anim`** | `drawlib.anim` | `Animation(fps)`, `add()`, `save()` (APNG & Animated WebP), `fps` / `frame_rate`. |
 | **`lib-shapes`** | `drawlib.shapes` | 30 geometric primitives (`rectangle`, `circle`, `cylinder`, `cube`, `document`, `cloud`, `brace`, `gear`, `math_symbol`, `arrow`, etc.). |
 | **`lib-lines`** | `drawlib.lines` | `line()`, `lines()`, `line_curved()`, `lines_curved()`, `line_arc()`, Bezier curves, arrowheads. |
-| **`lib-text`** | `drawlib.text` | `text()`, `text_vertical()`, alignment (`halign`, `valign`), rotation, and font sizing helpers. |
+| **`lib-text`** | `drawlib.text` | `text()`, `text_latex()`, `text_vertical()`, alignment (`halign`, `valign`), rotation, and font sizing helpers. |
 | **`lib-preset-colors`** | `drawlib.preset_colors` | `DefaultColors`, `GoogleColors`, `MonochromeColors`, `CssColors`, RGB/RGBA tuples. |
 | **`lib-styles`** | `drawlib.styles` | `Styles` and `Colors` dynamic facade and `styles.py` / `utils.py` injection architecture. |
 | **`lib-preset-styles`** | `drawlib.preset_styles` | 10 orthogonal style modifiers (`Flat`, `Neutral`, `Outline`, `Dashed`, etc.) across 6 themes. |

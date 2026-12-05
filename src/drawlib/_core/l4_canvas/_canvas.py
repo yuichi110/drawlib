@@ -492,6 +492,7 @@ wedge = canvas.wedge
 
 # text
 text = canvas.text
+text_latex = canvas.text_latex
 text_vertical = canvas.text_vertical
 
 # dutil

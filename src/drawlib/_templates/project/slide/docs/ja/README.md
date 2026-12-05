@@ -12,7 +12,7 @@
     - `01_title.md`: タイトルスライド。
     - `02_agenda.md`: アジェンダスライド。
     - `03_architecture.md`: アーキテクチャ・図版スライド。
-  - `_assets/`: 全言語で共有される画像アセット (`favicon.png`, `linux.png`)。
+  - `_assets/`: 全言語で共有される画像アセット (`favicon.png`, `ogp.png`)。
   - `build.sh`: 標準ビルド（HTML, PDF, Images）を一括実行するマスタービルドスクリプト。
   - `build_html.sh`: HTML スライドデッキの高速ビルド。
   - `build_pdf.sh`: 提出・配布用ベクター PDF ビルド (1スライド1ページ)。

@@ -12,7 +12,7 @@ This directory contains slide Markdown files and drawing code compiled into an i
     - `01_title.md`: Title slide.
     - `02_agenda.md`: Agenda slide.
     - `03_architecture.md`: Architecture and diagram slide.
-  - `_assets/`: Shared image assets across locales (`favicon.png`, `linux.png`).
+  - `_assets/`: Shared image assets across locales (`favicon.png`, `ogp.png`).
   - `build.sh`: Master build script to run standard builds (HTML, PDF, Images).
   - `build_html.sh`: Fast interactive HTML deck compiler.
   - `build_pdf.sh`: Vector presentation PDF compiler (1 slide per page).

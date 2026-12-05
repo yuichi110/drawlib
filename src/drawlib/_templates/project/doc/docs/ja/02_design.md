@@ -22,7 +22,7 @@ connect((32, 24), (43, 24), label="HTTPS")
 connect((67, 24), (78, 24), label="SQL")
 
 # doc_src/_assets/ 配下のローカル画像アセットの埋め込み
-image((55, 41), width=8, image="_assets/linux.png")
+image((55, 41), width=8, image="_assets/favicon.png")
 ```
 
 システムはクライアントアクセス、Linux ホスト上で稼働するアプリケーションロジック、および永続化データベースに責務を分離しています。

@@ -11,7 +11,7 @@ All public text functions and types are imported from standard Drawlib modules:
 
 ```python
 # Primary text rendering functions
-from drawlib.text import text, text_vertical
+from drawlib.text import text, text_latex, text_vertical
 
 # Style and color types
 from drawlib.preset_colors import (
@@ -75,6 +75,20 @@ text_vertical(
 ```
 
 > **Rule for Vertical Text**: `style.halign` must be `"center"`. If another alignment is specified, Drawlib will issue a warning and automatically patch it to `"center"` to ensure glyph centerlines remain aligned.
+
+### 2.3. `text_latex()` Specification
+`text_latex()` renders LaTeX mathematical expressions on the canvas using Matplotlib's built-in `mathtext` engine (outer `$...$` delimiters are optional and normalized automatically). Meanwhile, standard `text()` and shape labels set `parse_math=False` so literal `$` characters (such as `$100` or `$HOME`) never trigger unintended math parsing.
+
+```python
+text_latex(
+    xy: tuple[float, float],
+    text: str,
+    *,
+    style: Style | None = None,
+) -> None
+```
+
+> **Supported LaTeX Subset (`mathtext`)**: Standard inline expressions such as fractions (`\frac{a}{b}`), roots (`\sqrt{x}`), sums/integrals (`\sum`, `\int`), Greek symbols (`\alpha`, `\pi`), and sub/superscripts (`x_i^2`) are supported without external LaTeX binaries. Complex multi-line LaTeX environments (e.g. `\begin{matrix}` or `\cases`) are not supported by Matplotlib `mathtext`.
 
 > [!TIP]
 > ### Best Practice: Adjusting Font Size and Text Attributes via `style.patch()`

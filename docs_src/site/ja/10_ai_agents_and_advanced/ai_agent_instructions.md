@@ -219,7 +219,7 @@ uv run drawlib rules show api                  # Complete API index & symbol che
 | **`lib-anim`** | `drawlib.anim` | `Animation(fps)`、`add()`、`save()`（APNG・アニメーション WebP）、`fps` / `frame_rate`。 |
 | **`lib-shapes`** | `drawlib.shapes` | 30種類の幾何プリミティブ（`rectangle`、`circle`、`cylinder`、`cube`、`document`、`cloud`、`brace`、`gear`、`math_symbol`、`arrow` など）。 |
 | **`lib-lines`** | `drawlib.lines` | `line()`、`lines()`、`line_curved()`、`lines_curved()`、`line_arc()`、ベジェ曲線、矢尻スタイル。 |
-| **`lib-text`** | `drawlib.text` | `text()`、`text_vertical()`、配置揃え（`halign`、`valign`）、回転、フォントサイズ補助関数。 |
+| **`lib-text`** | `drawlib.text` | `text()`、`text_latex()`、`text_vertical()`、配置揃え（`halign`、`valign`）、回転、フォントサイズ補助関数。 |
 | **`lib-preset-colors`** | `drawlib.preset_colors` | `DefaultColors`、`GoogleColors`、`MonochromeColors`、`CssColors`、RGB / RGBA タプル。 |
 | **`lib-styles`** | `drawlib.styles` | `Styles`・`Colors` の動的ファサード、および `styles.py` / `utils.py` 注入アーキテクチャ。 |
 | **`lib-preset-styles`** | `drawlib.preset_styles` | 6つのテーマにわたる10種類の直交スタイル修飾子（`Flat`、`Neutral`、`Outline`、`Dashed` など）。 |

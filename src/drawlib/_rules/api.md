@@ -98,7 +98,7 @@ from drawlib.lines import (
     lines_curved,
     lines_bezier,
 )
-from drawlib.text import text, text_vertical
+from drawlib.text import text, text_latex, text_vertical
 
 # 4. High-Level Diagrams & Auto-Layout Graphs
 from drawlib.graph import (
@@ -432,7 +432,8 @@ Renders single-line or multi-line strings with explicit anchor alignments and ro
 
 | Function | Parameters | Description |
 | :--- | :--- | :--- |
-| `text(xy, text, ...)` | `(xy, text, *, style)` | Standard horizontal text string. Alignments and rotation controlled via `style.halign`, `style.valign`, and `style.angle`. |
+| `text(xy, text, ...)` | `(xy, text, *, style)` | Standard horizontal text string (`parse_math=False`, so literal `$100` is safe). Alignments and rotation controlled via `style.halign`, `style.valign`, and `style.angle`. |
+| `text_latex(xy, text, ...)` | `(xy, text, *, style)` | LaTeX math expression rendered via Matplotlib `mathtext` (outer `$...$` optional). |
 | `text_vertical(xy, text, ...)` | `(xy, text, *, style)` | Vertically stacked characters (ideal for East Asian scripts or vertical axis labels). |
 
 - **`style.halign` Options**: `"left"`, `"center"`, `"right"`
@@ -442,7 +443,7 @@ Renders single-line or multi-line strings with explicit anchor alignments and ro
 ```drawlib code=show file=text_typography.png
 from drawlib.canvas import setup
 from drawlib.styles import Styles
-from drawlib.text import text, text_vertical
+from drawlib.text import text, text_latex, text_vertical
 
 setup(width=120, height=45)
 
@@ -769,10 +770,10 @@ setup(width=100, height=45)
 rectangle((50, 22), width=85, height=36, style=Styles.LightFlat)
 
 # 1. Original bitmap image loaded from _rules/_assets/
-image((32, 22), width=24, image="_assets/linux.png")
+image((32, 22), width=24, image="_assets/favicon.png")
 
 # 2. Image manipulated with Dimage effect (grayscale)
-image((68, 22), width=24, image=Dimage("_assets/linux.png").grayscale())
+image((68, 22), width=24, image=Dimage("_assets/favicon.png").grayscale())
 ```
 
 ### 10.3 Custom Typography & Fonts (`drawlib.fonts`)

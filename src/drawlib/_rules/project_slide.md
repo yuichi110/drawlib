@@ -127,6 +127,7 @@ slide_src/
   - **Special Excluded Files**: `README.md` (`readme.markdown`) is automatically excluded, while `navbar.md` is forbidden inside `slide` locale directories (`navbar.md` belongs exclusively to `site` projects).
 - **Pure Markdown & Zero Frontmatter**: Do not add YAML frontmatter (`---`) at the top of slide files. Every visual element on a slide is placed inside one or more `::: block` containers.
 - **Relative Paths Only (No Absolute Paths or file:// URLs)**: All markdown links, Markdown image references (`![logo](../_assets/logo.png)` from `en/*.md` or `../../_assets/logo.png` from `en/00_opening/*.md`), and diagram asset references (`image("_assets/logo.png")` inside Python ````drawlib```` blocks, which walks up ancestor folders automatically) must use relative paths. Never write machine-specific absolute paths (`/usr/...`, `/home/...`, `C:\...`) or `file://` URLs in slide source files.
+- **Math Equations (KaTeX)**: Inline (`$...$`) and display (`$$...$$`, ```` ```math ````) LaTeX formulas render automatically in HTML and PDF decks via bundled KaTeX (while `.pptx` exports preserve plain LaTeX text cleanly).
 
 ---
 

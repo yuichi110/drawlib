@@ -110,9 +110,8 @@ html[data-theme="dark"] .nb-status-pill {
     margin: 1.5rem 0;
     padding: 1.25rem;
     background-color: #ffffff;
-    border: 1px solid var(--rtd-border-color);
+    border: 1px solid rgba(148, 163, 184, 0.35);
     border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
 .drawlib-figure.align-left {
@@ -142,7 +141,6 @@ html[data-theme="dark"] .nb-status-pill {
 html[data-theme="dark"] .drawlib-image,
 html[data-theme="dark"] .drawlib-figure {
     background-color: #f8fafc;
-    border-color: #334155;
 }
 
 details.drawlib-code-fold {

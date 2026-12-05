@@ -12,7 +12,7 @@
     - `00_cover.md`: 表紙 / カバーページ。
     - `01_overview.md`: 概要章。
     - `02_design.md`: 設計章。
-  - `_assets/`: 全言語で共有される画像アセット (`favicon.png`, `linux.png`)。
+  - `_assets/`: 全言語で共有される画像アセット (`favicon.png`, `ogp.png`)。
   - `build.sh`: 標準ビルド（HTML, PDF, Markdown, Images）を一括実行するマスタービルドスクリプト。
   - `build_html.sh`: HTML の高速ビルド。
   - `build_pdf.sh`: 印刷・提出用ベクター PDF ビルド。

@@ -21,7 +21,7 @@
     - `index.md`: トップページ。
     - `architecture/index.md`: アーキテクチャ解説ページ。
     - `workflow/index.md`: ワークフロー解説ページ。
-  - `_assets/`: 全言語で共有される静的アセット (`favicon.png`, `linux.png`, `_logo.png`, `_logo_dark.png`)。
+  - `_assets/`: 全言語で共有される静的アセット (`favicon.png`, `ogp.png`, `_logo.png`, `_logo_dark.png`)。
   - `build.sh`: HTML、Markdown、画像を順次ビルドするマスター統合スクリプト。
   - `build_html.sh`: 静的 HTML サイトのビルドスクリプト。
   - `build_markdown.sh`: GitHub 閲覧用 Markdown のビルドスクリプト。
@@ -150,6 +150,8 @@ service_card((50, 25), "認証ゲートウェイ")
 
 - **ブラウザタブのファビコン (`_assets/favicon.png`)**:
   - デフォルトで配置されています。全 HTML ページの `<head>` 内でブラウザタブ用アイコンとして自動適用されます。
+- **ソーシャルプレビュー / OGP 画像 (`_assets/ogp.png`)**:
+  - 1200×630 の見本 OGP 画像が最初から配置されています。`drawlib.toml` の `[seo]` セクションを有効化する際は、自前のプロジェクト用バナー画像に差し替えてご利用ください。
 - **ヘッダーブランドの表示切り替え**:
   - **テキスト表示（デフォルト）**: デフォルトでは、`navbar.md` の最初の `# 見出し 1` に設定されたタイトル文字列がそのままサイドバー上部に表示されます。
   - **画像ロゴ表示**: `_assets/logo.png`（ライトモード用）および `_assets/logo_dark.png`（ダークモード用）を配置すると、自動的にテキストから画像ロゴ表示へ切り替わります。

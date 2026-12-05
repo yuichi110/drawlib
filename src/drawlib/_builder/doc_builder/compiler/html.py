@@ -68,6 +68,7 @@ from drawlib._builder.doc_builder.i18n import (
     validate_i18n_project,
     validate_i18n_site,
 )
+from drawlib._builder.doc_builder.katex import prepare_html_with_katex
 from drawlib._builder.doc_builder.navbar import (
     NavbarSection,
     parse_navbar_markdown,
@@ -832,6 +833,7 @@ def _build_i18n_doc_html(
             css_lang=lang,
             seo_meta_html=seo_meta_html,
         )
+        full_html = prepare_html_with_katex(full_html, out_dir_abs, lang_index_dest)
         os.makedirs(lang_out_dir, exist_ok=True)
         with open(lang_index_dest, "w", encoding="utf-8") as f:
             f.write(full_html)
@@ -895,6 +897,7 @@ def _build_i18n_doc_html(
         css_lang=default_lang,
         seo_meta_html=root_seo_html,
     )
+    root_html = prepare_html_with_katex(root_html, out_dir_abs, root_dest_abs)
     os.makedirs(out_dir_abs, exist_ok=True)
     with open(root_dest_abs, "w", encoding="utf-8") as f:
         f.write(root_html)
@@ -1347,6 +1350,7 @@ def _compile_single_html_file(
         seo_meta_html=seo_meta_html,
     )
 
+    full_html = prepare_html_with_katex(full_html, out_dir_abs or os.path.dirname(dest_abs), dest_abs)
     os.makedirs(os.path.dirname(dest_abs), exist_ok=True)
     with open(dest_abs, "w", encoding="utf-8") as f:
         f.write(full_html)
@@ -1837,6 +1841,7 @@ def _render_single_catalog_page_html(
         css_target="catalog",
         extra_context=extra_ctx,
     )
+    full_html = prepare_html_with_katex(full_html, out_dir_abs, dest_abs)
     os.makedirs(dest_dir, exist_ok=True)
     with open(dest_abs, "w", encoding="utf-8") as out_f:
         out_f.write(full_html)

@@ -178,6 +178,8 @@ Choose the ```` ```drawlib ```` visibility attribute based on the document's pur
 5. **Strictly Relative Links & Asset References (No Absolute Paths or `file://` URLs)**:
    - Cross-chapter references within `<lang>/` use `[Chapter 2](02_details.md)`, and Markdown image links to root static assets use `![Fig](../_assets/arch.png)` (while Python drawing code inside ````drawlib```` blocks uses `"_assets/arch.png"` directly).
    - Never write local filesystem absolute paths (`/usr/...`, `/home/...`, `/Users/...`, `C:\...`) or `file:///` URLs. Prohibited paths are rejected at build time.
+6. **Math Equations (KaTeX)**:
+   - Inline (`$...$`) and display (`$$...$$`, ```` ```math ````) LaTeX formulas render automatically in HTML and A4 PDF via bundled KaTeX (while `.docx` exports preserve plain LaTeX text cleanly).
 
 ---
 

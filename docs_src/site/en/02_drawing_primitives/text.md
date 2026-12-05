@@ -87,6 +87,46 @@ text_vertical((55, 27.5), "基盤構成図", style=Styles.WhiteBold.patch(text_s
 save()
 ```
 
+### 2.3. LaTeX Math Text (`text_latex`)
+
+`text_latex()` renders mathematical expressions as crisp vector glyphs on the diagram canvas using Matplotlib's built-in `mathtext` engine. Outer `$...$` or `$$...$$` delimiters are optional and normalized automatically. Meanwhile, standard `text()` and shape labels set `parse_math=False`, ensuring literal dollar signs such as `$100` or `$HOME` never trigger accidental math parsing.
+
+```drawlib code=show align=center file=text_latex.png caption="Rendering math formulas with text_latex() vs. literal '$' signs in text()"
+from drawlib.canvas import save, setup
+from drawlib.shapes import rectangle
+from drawlib.styles import Styles
+from drawlib.text import text, text_latex
+
+setup(width=120, height=58)
+
+# 1. Standard text() safely preserves literal '$' signs (parse_math=False)
+rectangle(
+    (60, 44),
+    width=96,
+    height=14,
+    style=Styles.Neutral.patch(shape_r=2.0),
+    text="Standard text(): $100 and $200 / $HOME stay literal",
+    text_style=Styles.DarkBold.patch(text_size=11.0),
+)
+
+# 2. Render math formulas with text_latex() (outer '$' is optional)
+text((18, 25), "Quadratic:", style=Styles.MutedBold.patch(text_size=10.5, halign="left"))
+text_latex(
+    (66, 25),
+    r"x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}",
+    style=Styles.PrimaryBold.patch(text_size=13.0),
+)
+
+text((18, 10), "Summation:", style=Styles.MutedBold.patch(text_size=10.5, halign="left"))
+text_latex(
+    (66, 10),
+    r"$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$",
+    style=Styles.DarkBold.patch(text_size=13.0),
+)
+
+save()
+```
+
 ---
 
 ## 3. Typography & Background Attributes on `Style`

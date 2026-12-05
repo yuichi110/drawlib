@@ -21,7 +21,7 @@ This directory contains the source Markdown files, drawing code, and configurati
     - `index.md`: Root landing page.
     - `architecture/index.md`: Architecture chapter page.
     - `workflow/index.md`: Workflow chapter page.
-  - `_assets/`: Shared static assets across locales (`favicon.png`, `linux.png`, `_logo.png`, `_logo_dark.png`).
+  - `_assets/`: Shared static assets across locales (`favicon.png`, `ogp.png`, `_logo.png`, `_logo_dark.png`).
   - `build.sh`: Master build script (runs HTML, Markdown, and Image builds).
   - `build_html.sh`: Static HTML website build script.
   - `build_markdown.sh`: Rendered Markdown build script.
@@ -150,6 +150,8 @@ The sidebar brand header supports both text titles and custom graphical logos:
 
 - **Browser Tab Favicon (`_assets/favicon.png`)**:
   - Present by default. Automatically linked in the `<head>` of all HTML pages as the browser tab icon.
+- **Social Preview / OGP Banner (`_assets/ogp.png`)**:
+  - A 1200×630 starter OGP image is included by default. Replace it with your own project banner when enabling `[seo]` in `drawlib.toml`.
 - **Header Brand Display**:
   - **Text Mode (Default)**: By default, the sidebar header displays the text title defined by the first `# Heading 1` in `navbar.md`.
   - **Image Logo Mode**: If you place `logo.png` (light mode) and optional `logo_dark.png` (dark mode) in `_assets/`, the HTML site automatically renders the image logos instead of text.

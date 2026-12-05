@@ -14,7 +14,7 @@ import os
 from drawlib.canvas import clear, save
 from drawlib.fonts import FontFile
 from drawlib.styles import Colors, Styles
-from drawlib.text import text, text_vertical
+from drawlib.text import text, text_latex, text_vertical
 
 # ruff: noqa: F403, F405
 
@@ -106,3 +106,18 @@ class TestCanvasText:
         )
 
         save(f"{OUTPUT_DIR}test_text_vertical.png")
+
+    def test_text_latex_and_literal_dollar_handling(self) -> None:
+        """Verify text_latex renders mathtext while text() keeps literal '$' signs."""
+        clear()
+        s_def = default_styles.Primary
+
+        # Literal dollar signs in text() must not trigger mathtext parsing
+        text((50, 75), "Prices: $100 and $200 ($HOME)", style=s_def)
+
+        # text_latex() works with or without outer '$' / '$$'
+        text_latex((50, 50), r"\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}", style=s_def.patch(text_size=14))
+        text_latex((50, 30), r"$E = mc^2$", style=s_def.patch(text_size=12))
+        text_latex((50, 15), r"$$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$$", style=s_def.patch(text_size=12))
+
+        save(f"{OUTPUT_DIR}test_text_latex.png")

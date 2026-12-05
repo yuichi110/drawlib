@@ -52,6 +52,7 @@ from drawlib._builder.doc_builder.i18n import (
     rebase_html_relative_urls,
     validate_i18n_project,
 )
+from drawlib._builder.doc_builder.katex import prepare_html_with_katex
 from drawlib._builder.doc_builder.processor import DrawlibBlockProcessor
 from drawlib._builder.doc_builder.processor.options import parse_block_info
 from drawlib._slide._assets import deploy_slide_assets, format_asset_markup
@@ -682,6 +683,7 @@ def _render_locale_index_html(
         "</html>\n"
     )
 
+    html_content = prepare_html_with_katex(html_content, output_abs, lang_index_abs)
     with open(lang_index_abs, "w", encoding="utf-8") as f:
         f.write(html_content)
     return lang_index_abs

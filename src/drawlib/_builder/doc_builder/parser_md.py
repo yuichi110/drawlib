@@ -16,6 +16,7 @@ import re
 from markdown_it import MarkdownIt
 
 from drawlib._builder.doc_builder.highlight import pygments_highlight
+from drawlib._builder.doc_builder.math_plugin import register_math_plugin
 
 
 def rewrite_relative_md_links(html: str) -> str:
@@ -56,5 +57,6 @@ def parse_markdown_to_html(markdown_text: str) -> str:
             "highlight": pygments_highlight,
         },
     )
+    register_math_plugin(md)
     raw_html = md.render(markdown_text)
     return rewrite_relative_md_links(raw_html)

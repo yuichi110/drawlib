@@ -87,6 +87,46 @@ text_vertical((55, 27.5), "基盤構成図", style=Styles.WhiteBold.patch(text_s
 save()
 ```
 
+### 2.3. LaTeX 数式テキスト (`text_latex`)
+
+`text_latex()` は Matplotlib 組み込みの `mathtext` エンジンを使用して、図面キャンバス上に数式をベクター描画します。外側の `$...$` や `$$...$$` デリミタは省略可能で、自動的に正規化されます。一方、通常の `text()` や図形内テキストでは `parse_math=False` が適用されるため、`$100` や `$HOME` のような通常の `$` 記号が数式として誤解釈されることはありません。
+
+```drawlib code=show align=center file=text_latex.png caption="text_latex() による数式描画と text() でのリテラル $ 記号の使い分け"
+from drawlib.canvas import save, setup
+from drawlib.shapes import rectangle
+from drawlib.styles import Styles
+from drawlib.text import text, text_latex
+
+setup(width=120, height=58)
+
+# 1. Standard text() safely preserves literal '$' signs (parse_math=False)
+rectangle(
+    (60, 44),
+    width=96,
+    height=14,
+    style=Styles.Neutral.patch(shape_r=2.0),
+    text="Standard text(): $100 and $200 / $HOME stay literal",
+    text_style=Styles.DarkBold.patch(text_size=11.0),
+)
+
+# 2. Render math formulas with text_latex() (outer '$' is optional)
+text((18, 25), "Quadratic:", style=Styles.MutedBold.patch(text_size=10.5, halign="left"))
+text_latex(
+    (66, 25),
+    r"x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}",
+    style=Styles.PrimaryBold.patch(text_size=13.0),
+)
+
+text((18, 10), "Summation:", style=Styles.MutedBold.patch(text_size=10.5, halign="left"))
+text_latex(
+    (66, 10),
+    r"$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$",
+    style=Styles.DarkBold.patch(text_size=13.0),
+)
+
+save()
+```
+
 ---
 
 ## 3. `Style` のタイポグラフィ・背景属性

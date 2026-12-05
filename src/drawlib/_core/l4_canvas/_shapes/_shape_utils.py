@@ -293,6 +293,7 @@ class ShapeUtils:
             horizontalalignment="center",
             verticalalignment="center",
             fontproperties=TextUtils.get_font_properties(style),
+            parse_math=False,
             **options,
         )
 

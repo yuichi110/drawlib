@@ -191,6 +191,7 @@ $$\text{Rendered CSS Font Size (px)} = \text{text\_size} \times \frac{\text{Disp
 - **No Absolute Paths or `file://` URLs**: Never write local filesystem absolute paths (`/usr/...`, `/home/...`, `/Users/...`, `C:\...`) or `file:///` URLs in documentation Markdown. All links and image paths must be relative or inline code.
 - **Distinction from Agent Chat**: While the AI assistant uses `file:///` links when conversing with the user in chat responses for clickable local IDE navigation, repository documentation files published on the web or GitHub must never contain `file:///` or machine-specific absolute paths.
 - **Automated Build Validation**: `drawlib build` automatically scans all links and images and aborts with line numbers if any forbidden `file://` or absolute filesystem path is detected.
+- **Math Equations (KaTeX)**: Inline (`$...$`) and display (`$$...$$`, ```` ```math ````) LaTeX equations are automatically rendered offline via bundled KaTeX on HTML pages containing math.
 
 ---
 

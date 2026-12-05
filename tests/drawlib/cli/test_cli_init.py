@@ -106,7 +106,7 @@ def test_cli_init_doc_default(tmp_path: Path) -> None:
     assert not (tmp_path / "doc_src" / "00_cover.md").exists()
     assert (tmp_path / "doc_src" / "template.html").is_file()
     assert (tmp_path / "doc_src" / "style.css").is_file()
-    assert (tmp_path / "doc_src" / "_assets" / "linux.png").is_file()
+    assert (tmp_path / "doc_src" / "_assets" / "ogp.png").is_file()
     assert (tmp_path / "doc_src" / "_assets" / "favicon.png").is_file()
 
     for script in [
@@ -153,7 +153,7 @@ def test_cli_init_site_default(tmp_path: Path) -> None:
     assert (tmp_path / "docs_src" / "en" / "architecture" / "index.md").is_file()
     assert (tmp_path / "docs_src" / "en" / "workflow" / "index.md").is_file()
     assert not (tmp_path / "docs_src" / "index.md").exists()
-    assert (tmp_path / "docs_src" / "_assets" / "linux.png").is_file()
+    assert (tmp_path / "docs_src" / "_assets" / "ogp.png").is_file()
     assert (tmp_path / "docs_src" / "_assets" / "favicon.png").is_file()
 
     for script in ["build.sh", "build_html.sh", "build_markdown.sh", "build_image.sh", "serve.sh"]:
@@ -183,8 +183,8 @@ def test_cli_init_slide_default(tmp_path: Path) -> None:
     assert (tmp_path / "slide_src" / "en" / "02_agenda.md").is_file()
     assert (tmp_path / "slide_src" / "en" / "03_architecture.md").is_file()
     assert not (tmp_path / "slide_src" / "01_title.md").exists()
-    assert "../_assets/linux.png" in (tmp_path / "slide_src" / "en" / "01_title.md").read_text(encoding="utf-8")
-    assert (tmp_path / "slide_src" / "_assets" / "linux.png").is_file()
+    assert "../_assets/favicon.png" in (tmp_path / "slide_src" / "en" / "01_title.md").read_text(encoding="utf-8")
+    assert (tmp_path / "slide_src" / "_assets" / "ogp.png").is_file()
     assert (tmp_path / "slide_src" / "_assets" / "favicon.png").is_file()
 
     for script in ["build.sh", "build_html.sh", "build_pdf.sh", "build_pptx.sh", "build_image.sh", "serve.sh"]:
@@ -215,7 +215,7 @@ def test_cli_init_images_default(tmp_path: Path) -> None:
     assert (tmp_path / "images_src" / "utils.py").is_file()
     assert (tmp_path / "images_src" / "sample1.py").is_file()
     assert (tmp_path / "images_src" / "sample2.py").is_file()
-    assert (tmp_path / "images_src" / "_assets" / "linux.png").is_file()
+    assert (tmp_path / "images_src" / "_assets" / "ogp.png").is_file()
     assert (tmp_path / "images_src" / "_assets" / "favicon.png").is_file()
 
     for script in ["build.sh", "build_image.sh"]:

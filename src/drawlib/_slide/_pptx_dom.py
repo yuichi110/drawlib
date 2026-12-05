@@ -1210,6 +1210,7 @@ def _build_slide_elements(
 
 def _prepare_stage_page(page: Page, index_html_path: str) -> int:
     """Load compiled slide HTML at 1920x1080 and return slide count."""
+    page.add_init_script("window.__DRAWLIB_SKIP_KATEX__ = true;")
     file_uri = Path(os.path.abspath(index_html_path)).as_uri()
     page.goto(file_uri, wait_until="domcontentloaded", timeout=15000)
     page.add_style_tag(content=_STAGE_OVERRIDE_CSS)
