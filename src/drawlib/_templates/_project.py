@@ -26,7 +26,9 @@ PROJECT_TYPES: Final[dict[str, str]] = {
     "site": "Multi-page documentation website with sidebar navigation and search.",
     "catalog": "Multi-page searchable catalog & reference website with H1/H2 sidebar navigation and semantic badges.",
     "slide": "16:9 presentation slide deck with modular SmartArts and vector diagrams.",
-    "jupyter": "Illustrated Jupyter Notebook (.ipynb) & Google Colab tutorials with HTML preview and AI Dry-Run.",
+    "jupyter": (
+        "Illustrated Jupyter Notebook (.ipynb) & Google Colab tutorials with HTML preview, PDF report, and AI Dry-Run."
+    ),
     "images": "Standalone Python illustration scripts compiled into images.",
 }
 

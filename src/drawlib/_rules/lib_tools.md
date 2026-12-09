@@ -84,7 +84,7 @@ build_markdown(
 ```
 
 ### 2.3. PDF Build (`build_pdf`)
-Compiles a `doc` project directory, `slide` project directory, or standalone Markdown/HTML file directly to print-ready vector PDF(s) using headless Chromium via Playwright (`playwright` is a standard dependency, and `chromium-headless-shell` downloads automatically on first `build_pdf` or `build_pptx` run). For `doc` and `slide` project directories, emits `<base>_<lang>.pdf` per configured locale and returns the `default_lang` PDF path:
+Compiles a `doc` project directory, `slide` project directory, `jupyter` project directory, or standalone Markdown/HTML file directly to print-ready vector PDF(s) using headless Chromium via Playwright (`playwright` is a standard dependency, and `chromium-headless-shell` downloads automatically on first `build_pdf` or `build_pptx` run). For `doc`, `slide`, and `jupyter` project directories, emits `<base>_<lang>.pdf` per configured locale and returns the `default_lang` PDF path (`generate_index` defaults to `True` for `jupyter` directories—auto-generating Page 1 `[project].title` + Agenda TOC—and `False` for `doc`/single files):
 
 ```python
 from drawlib.tools import build_pdf

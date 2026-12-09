@@ -187,7 +187,26 @@ def _compile_single_file_pdf(
         raise ValueError(f'Unsupported input file "{input_abs}". Expected .md or .html.')
 
     search_dir = os.path.dirname(input_abs)
-    doc_lang, _, proj_root = resolve_doc_locale_and_root(input_abs)
+    doc_lang, manifest, proj_root = resolve_doc_locale_and_root(input_abs)
+    if manifest is not None and manifest.project.type == "jupyter" and ext in {".md", ".markdown"}:
+        from drawlib._builder.doc_builder.compiler.jupyter import build_single_jupyter_pdf  # noqa: PLC0415
+
+        return build_single_jupyter_pdf(
+            src_abs=input_abs,
+            output_file=output_file,
+            manifest=manifest,
+            proj_root=proj_root,
+            lang=doc_lang,
+            title=title,
+            page_break=page_break,
+            generate_index=generate_index,
+            styles_path=styles_path,
+            utils_path=utils_path,
+            no_cache=no_cache,
+            timestamp=timestamp,
+            static_frame=static_frame,
+        )
+
     styles_abs, utils_abs = resolve_styles_and_utils(search_dir, styles_path, utils_path)
     template_file: str | None = None
     css_file: str | None = None
@@ -234,7 +253,7 @@ def build_pdf(
     input_dir: str | None = None,
     title: str | None = None,
     page_break: bool = True,
-    generate_index: bool = False,
+    generate_index: bool | None = None,
     static_frame: Literal["first", "last"] | int = "last",
     styles_path: str | None = None,
     utils_path: str | None = None,
@@ -242,18 +261,21 @@ def build_pdf(
     timestamp: bool = False,
     workers: int | Literal["auto"] = "auto",
 ) -> str:
-    """Compile a ``doc`` project, ``slide`` project, or standalone Markdown/HTML file into vector PDF(s).
+    """Compile a ``doc``, ``slide``, or ``jupyter`` project, or standalone Markdown/HTML file into vector PDF(s).
 
-    For ``doc`` and ``slide`` project directories (``[i18n]`` in ``drawlib.toml``), compiles one
+    For ``doc``, ``slide``, and ``jupyter`` project directories (``[i18n]`` in ``drawlib.toml``), compiles one
     ``<base>_<lang>.pdf`` per configured locale and returns the ``default_lang`` PDF path.
 
     Args:
-        input_path (Optional[str]): ``doc`` or ``slide`` project directory, or standalone ``.md``/``.html`` file.
+        input_path (Optional[str]): ``doc``, ``slide``, or ``jupyter`` project directory, or standalone
+            ``.md``/``.html`` file.
         output_file (Optional[str]): Destination PDF file path (or base path/directory for project builds).
         input_dir (Optional[str]): Alias for input_path.
-        title (Optional[str]): Document or presentation title override.
-        page_break (bool): Insert CSS page breaks between merged chapters. Defaults to True.
-        generate_index (bool): Generate a Table of Contents between 1st and 2nd documents.
+        title (Optional[str]): Document, presentation, or notebook report title override.
+        page_break (bool): Insert CSS page breaks between merged chapters/notebooks. Defaults to True.
+        generate_index (Optional[bool]): Generate a Table of Contents. Defaults to False for ``doc``/single files
+            (inserted between 1st and 2nd chapters) and True for ``jupyter`` project directories (auto-generated on
+            Page 1 with ``[project].title``).
         static_frame (Literal["first", "last"] | int): Frame ('first', 'last', or integer index)
             extracted from animated diagrams.
         styles_path (Optional[str]): Path to custom styles.py script.
@@ -283,7 +305,7 @@ def build_pdf(
             output_file=output_file,
             title=title,
             page_break=page_break,
-            generate_index=generate_index,
+            generate_index=bool(generate_index) if generate_index is not None else False,
             styles_path=styles_path,
             utils_path=utils_path,
             no_cache=no_cache,
@@ -305,7 +327,7 @@ def build_pdf(
         raise ValueError(
             f'Missing required "drawlib.toml" in "{input_dir_abs}". '
             "PDF directory builds require a Drawlib project manifest "
-            '(run "drawlib init project doc" or "drawlib init project slide").'
+            '(run "drawlib init project doc", "drawlib init project slide", or "drawlib init project jupyter").'
         )
 
     if manifest.project.type in {"site", "catalog"}:
@@ -318,15 +340,27 @@ def build_pdf(
             f'Input directory "{input_dir_abs}" is an "images" script project (drawlib.toml). '
             'Please use "drawlib build image" instead of "drawlib build pdf".'
         )
-    if manifest.project.type == "jupyter":
-        raise ValueError(
-            f'Input directory "{input_dir_abs}" is a "jupyter" notebook project (drawlib.toml). '
-            'Please use "drawlib build jupyter" (for .ipynb) or "drawlib build html" (for HTML preview + .ipynb) '
-            'instead of "drawlib build pdf".'
-        )
 
     dir_name = os.path.basename(input_dir_abs.rstrip(os.sep))
     raw_stem = dir_name[:-4] if dir_name.endswith("_src") else dir_name
+
+    if manifest.project.type == "jupyter":
+        from drawlib._builder.doc_builder.compiler.jupyter import build_jupyter_pdf  # noqa: PLC0415
+
+        return build_jupyter_pdf(
+            input_dir_abs=input_dir_abs,
+            output_file=output_file,
+            base_name=raw_stem or "jupyter",
+            title=title,
+            page_break=page_break,
+            generate_index=True if generate_index is None else generate_index,
+            styles_path=styles_path,
+            utils_path=utils_path,
+            no_cache=no_cache,
+            timestamp=timestamp,
+            static_frame=resolved_static_frame,
+            workers=eff_workers,
+        )
 
     if manifest.project.type == "slide":
         return _build_i18n_slide_pdfs(
@@ -350,7 +384,7 @@ def build_pdf(
         base_name=raw_stem or "document",
         title=title,
         page_break=page_break,
-        generate_index=generate_index,
+        generate_index=bool(generate_index) if generate_index is not None else False,
         styles_path=styles_path,
         utils_path=utils_path,
         no_cache=no_cache,

@@ -215,6 +215,9 @@ def render_pdf_document(
     custom_css_path: str | None = None,
     template_path: str | None = None,
     lang: str = "en",
+    *,
+    css_content_override: str | None = None,
+    body_class: str = "pdf-document",
 ) -> str:
     """Render merged HTML document for PDF compilation using template and pdf_css.
 
@@ -224,6 +227,8 @@ def render_pdf_document(
         custom_css_path (Optional[str]): PDF CSS preset or path to custom CSS file.
         template_path (Optional[str]): File path to template.html.
         lang (str): Canonical language code for CSS font localization and HTML metadata.
+        css_content_override (Optional[str]): Pre-synthesized CSS content string overriding ``custom_css_path``.
+        body_class (str): Space-separated CSS classes for the ``<body>`` element in the default template.
 
     Returns:
         str: Complete HTML string ready for headless PDF export.
@@ -250,7 +255,7 @@ def render_pdf_document(
             "    </style>\n"
             "    {% endif %}\n"
             "</head>\n"
-            '<body class="pdf-document">\n'
+            '<body class="{{ body_class | default(\'pdf-document\') }}">\n'
             '    <div class="main-content">\n'
             "        {{ body | safe }}\n"
             "    </div>\n"
@@ -259,12 +264,17 @@ def render_pdf_document(
         )
 
     lang_cfg = get_language_config(lang)
-    custom_css_content = get_pdf_css(custom_css_path=custom_css_path, lang=lang)
+    custom_css_content = (
+        css_content_override
+        if css_content_override is not None
+        else get_pdf_css(custom_css_path=custom_css_path, lang=lang)
+    )
 
     rendered = template.render(
         title=title,
         body=Markup(body_html),  # noqa: S704
         custom_css=Markup(custom_css_content),  # noqa: S704
+        body_class=body_class,
         css_href=None,
         nav_items=[],
         nav_sections=[],

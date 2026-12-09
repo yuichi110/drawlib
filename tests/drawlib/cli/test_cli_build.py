@@ -422,6 +422,28 @@ def test_cli_build_pdf_slide_project_multi_locale(tmp_path: Path) -> None:
     assert expected_ja.is_file() and expected_ja.stat().st_size > 0
 
 
+def test_cli_build_pdf_jupyter_project_multi_locale(tmp_path: Path) -> None:
+    """Test CLI build pdf compiles a multi-locale jupyter project into merged <stem>_<lang>.pdf reports."""
+    if not _is_playwright_available():
+        pytest.skip("Playwright or headless Chromium not available")
+
+    res_init = run_drawlib_cli(["init", "project", "jupyter", "nb_report", "-l", "en,ja"], cwd=str(tmp_path))
+    assert res_init.returncode == 0, res_init.stderr
+
+    src_dir = tmp_path / "nb_report_src"
+    out_pdf = tmp_path / "nb_report.pdf"
+    expected_en = tmp_path / "nb_report_en.pdf"
+    expected_ja = tmp_path / "nb_report_ja.pdf"
+
+    res = run_drawlib_cli(["build", "pdf", str(src_dir), "-o", str(out_pdf)], cwd=str(tmp_path))
+    assert res.returncode == 0, res.stderr
+    assert "Successfully compiled PDF" in res.stdout
+    assert str(expected_en) in res.stdout
+    assert str(expected_ja) in res.stdout
+    assert expected_en.is_file() and expected_en.read_bytes().startswith(b"%PDF-")
+    assert expected_ja.is_file() and expected_ja.read_bytes().startswith(b"%PDF-")
+
+
 def test_cli_build_image_from_markdown(tmp_path: Path) -> None:
     """Test CLI build image extracts and renders drawlib blocks from Markdown files."""
     doc_dir = tmp_path / "doc_src"

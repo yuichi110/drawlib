@@ -1,8 +1,8 @@
 # Jupyter & Colab Notebook Project Guide (`drawlib init project jupyter`)
 
-The `jupyter` starter template brings **"Illustrated Notebook & Google Colab as Code"** to Drawlib. Instead of versioning monolithic, diff-hostile `.ipynb` JSON files with stale binary outputs, you author narrative prose, architectural diagrams (```` ```drawlib ````), and interactive Python exercises (```` ```python ```` or ```` ```drawlib cell=code ````) in clean Markdown (`jupyter_src/<lang>/**/*.md`)—compiling from a single `drawlib.toml` through an **in-process AI Dry-Run engine** into three dedicated deliverables: **standalone self-contained `.ipynb` notebooks (`drawlib build jupyter` -> `jupyter_jupyter/`)**, a **2-column HTML preview site with bundled `.ipynb` downloads (`drawlib build html` -> `jupyter_html/`)**, and **extracted diagram images (`drawlib build image` -> `jupyter_images/`)**:
+The `jupyter` starter template brings **"Illustrated Notebook & Google Colab as Code"** to Drawlib. Instead of versioning monolithic, diff-hostile `.ipynb` JSON files with stale binary outputs, you author narrative prose, architectural diagrams (```` ```drawlib ````), and interactive Python exercises (```` ```python ```` or ```` ```drawlib cell=code ````) in clean Markdown (`jupyter_src/<lang>/**/*.md`)—compiling from a single `drawlib.toml` through an **in-process AI Dry-Run engine** into four dedicated deliverables: **standalone self-contained `.ipynb` notebooks (`drawlib build jupyter` -> `jupyter_jupyter/`)**, a **2-column HTML preview site with bundled `.ipynb` downloads (`drawlib build html` -> `jupyter_html/`)**, a **merged A4 client-shareable PDF report (`drawlib build pdf` -> `jupyter_<lang>.pdf`)**, and **extracted diagram images (`drawlib build image` -> `jupyter_images/`)**:
 
-```drawlib code=fold align=center file=project_jupyter_compilation_pipeline.png caption="How Markdown Notebook Sources Compile Through the In-Process AI Dry-Run Engine into Standalone .ipynb, HTML Preview, and Image Targets"
+```drawlib code=fold align=center file=project_jupyter_compilation_pipeline.png caption="How Markdown Notebook Sources Compile Through the In-Process AI Dry-Run Engine into Standalone .ipynb, HTML Preview, PDF Report, and Image Targets"
 from drawlib.canvas import save, setup
 from drawlib.icons import phosphor
 from drawlib.lines import line
@@ -10,65 +10,62 @@ from drawlib.shapes import rectangle
 from drawlib.styles import Styles
 from drawlib.text import text
 
-setup(width=128, height=62)
+setup(width=132, height=66)
 
 # Left: Markdown Notebook Source
-rectangle((20.5, 31), width=33, height=52, style=Styles.Neutral.patch(shape_r=2.0))
-phosphor.file_code((10.0, 49.0), width=4.4, style=Styles.PrimaryBold)
-text((23.0, 49.0), "jupyter_src/<lang>/", style=Styles.DarkBold.patch(text_size=10.5))
+rectangle((20.5, 33), width=33, height=56, style=Styles.Neutral.patch(shape_r=2.0))
+phosphor.file_code((10.0, 52.0), width=4.4, style=Styles.PrimaryBold)
+text((23.0, 52.0), "jupyter_src/<lang>/", style=Styles.DarkBold.patch(text_size=10.5))
 text(
-    (20.5, 36.2),
+    (20.5, 38.0),
     "01_tutorial.md\n• Narrative + # H1 / ## H2\n• ```drawlib (diagram)\n• ```python (code cell)",
     style=Styles.Dark.patch(text_size=10.0),
 )
 rectangle(
-    (20.5, 13.5),
+    (20.5, 14.0),
     width=28.5,
-    height=8.2,
+    height=8.4,
     style=Styles.PrimaryNeutral.patch(shape_r=1.2),
     text="styles.py & drawlib.toml",
     text_style=Styles.DarkBold.patch(text_size=10.0),
 )
 
 # Middle: In-Process AI Dry-Run Engine
-line((37.0, 31), (43.5, 31), arrow_head="->", style=Styles.DarkBold)
-rectangle((61.0, 31), width=35, height=52, style=Styles.PrimaryFlat.patch(shape_r=2.0))
-phosphor.play_circle((49.0, 49.0), width=4.6, style=Styles.WhiteBold)
-text((63.5, 49.0), "AI Dry-Run Engine", style=Styles.WhiteBold.patch(text_size=10.6))
+line((37.0, 33), (43.5, 33), arrow_head="->", style=Styles.DarkBold)
+rectangle((61.0, 33), width=35, height=56, style=Styles.PrimaryFlat.patch(shape_r=2.0))
+phosphor.play_circle((49.0, 52.0), width=4.6, style=Styles.WhiteBold)
+text((63.5, 52.0), "AI Dry-Run Engine", style=Styles.WhiteBold.patch(text_size=10.6))
 text(
-    (61.0, 33.8),
-    "Sequential shared globals\n• Executes code cells\n• Captures stdout & expr\n• Captures show() / save()\n• Fails on Geometry Warn",
+    (61.0, 36.2),
+    "Sequential shared globals\n• Executes code cells\n• Captures stdout & expr\n• Captures show() / save()\n• Checks Geometry Warn",
     style=Styles.White.patch(text_size=10.0),
 )
 rectangle(
-    (61.0, 13.5),
+    (61.0, 14.0),
     width=29.5,
-    height=7.8,
+    height=8.4,
     style=Styles.White.patch(shape_r=1.2),
     text="--dry-run Verification",
     text_style=Styles.PrimaryBold.patch(text_size=10.0),
 )
 
-# Right: 3 Dedicated Build Targets
-line((78.5, 31), (82.5, 31), style=Styles.DarkBold)
-line((82.5, 13.0), (82.5, 49.0), style=Styles.DarkBold)
-for ty in (49.0, 31.0, 13.0):
-    line((82.5, ty), (87.0, ty), arrow_head="->", style=Styles.DarkBold)
+# Right: 4 Dedicated Build Targets
+line((78.5, 33), (83.0, 33), style=Styles.DarkBold)
+line((83.0, 11.2), (83.0, 54.8), style=Styles.DarkBold)
+for ty in (54.8, 40.3, 25.7, 11.2):
+    line((83.0, ty), (89.5, ty), arrow_head="->", style=Styles.DarkBold)
 
-rectangle((105.5, 49.0), width=37, height=15.0, style=Styles.PrimaryNeutral.patch(shape_r=1.6))
-phosphor.notebook((95.0, 52.2), width=3.8, style=Styles.PrimaryBold)
-text((108.5, 52.2), "build jupyter", style=Styles.DarkBold.patch(text_size=10.2))
-text((105.5, 45.2), "jupyter_jupyter/<lang>/*.ipynb\n.ipynb only (Drive + Colab)", style=Styles.Dark.patch(text_size=9.5))
-
-rectangle((105.5, 31.0), width=37, height=15.0, style=Styles.SecondaryNeutral.patch(shape_r=1.6))
-phosphor.globe((95.0, 34.2), width=3.8, style=Styles.PrimaryBold)
-text((108.5, 34.2), "build html", style=Styles.DarkBold.patch(text_size=10.2))
-text((105.5, 27.2), "jupyter_html/<lang>/*.html\nIn[n]/Out[n] + bundled .ipynb", style=Styles.Dark.patch(text_size=9.5))
-
-rectangle((105.5, 13.0), width=37, height=15.0, style=Styles.Neutral.patch(shape_r=1.6))
-phosphor.images((95.0, 16.2), width=3.8, style=Styles.PrimaryBold)
-text((108.5, 16.2), "build image", style=Styles.DarkBold.patch(text_size=10.2))
-text((105.5, 9.2), "jupyter_images/<stem>/*.png\nExtracted diagram assets", style=Styles.Dark.patch(text_size=9.5))
+targets = [
+    (54.8, "build jupyter", "jupyter_jupyter/<lang>/*.ipynb", Styles.PrimaryNeutral, phosphor.notebook),
+    (40.3, "build html", "jupyter_html/ (HTML + .ipynb)", Styles.SecondaryNeutral, phosphor.globe),
+    (25.7, "build pdf", "jupyter_<lang>.pdf (Client PDF)", Styles.PrimaryNeutral, phosphor.file_pdf),
+    (11.2, "build image", "jupyter_images/<stem>/*.png", Styles.Neutral, phosphor.images),
+]
+for ty, label, desc, box_style, icon_fn in targets:
+    rectangle((109.0, ty), width=39.0, height=12.4, style=box_style.patch(shape_r=1.6))
+    icon_fn((95.0, ty + 2.4), width=3.6, style=Styles.PrimaryBold)
+    text((99.0, ty + 2.4), label, style=Styles.DarkBold.patch(text_size=10.2, halign="left"))
+    text((109.0, ty - 2.6), desc, style=Styles.Dark.patch(text_size=9.5))
 
 save()
 ```
@@ -83,7 +80,7 @@ Maintaining tutorials, data-science guides, and hands-on workshops directly insi
 | :--- | :--- |
 | **Noisy Git Diffs**: Base64 PNG blobs and execution counters clutter pull requests. | **Clean Markdown Source (`jupyter_src/<lang>/*.md`)**: Author plain-text Markdown with fenced ```` ```drawlib ```` and ```` ```python ```` blocks; `.ipynb` and HTML outputs are deterministic build artifacts. |
 | **Broken Cells & Stale Outputs**: Out-of-order manual cell execution leaves hidden state bugs. | **In-Process AI Dry-Run (`execute = true` / `--dry-run`)**: Executes every notebook top-to-bottom in a fresh shared `globals` namespace on build, failing immediately on any exception or `[Geometry Warning]`. |
-| **Separate Web Docs vs. Notebooks**: Teams duplicate effort maintaining web tutorials and Colab notebooks. | **Multi-Target Output from One `drawlib.toml`**: Compile standalone `.ipynb`-only folders (`drawlib build jupyter` -> `jupyter_jupyter/`) for Google Drive / Colab sharing, a 2-column HTML preview bundled with `.ipynb` downloads (`drawlib build html` -> `jupyter_html/`), or standalone PNGs (`drawlib build image` -> `jupyter_images/`). |
+| **Separate Web Docs, Notebooks & Reports**: Teams duplicate effort maintaining web tutorials, Colab notebooks, and client PDFs. | **Multi-Target Output from One `drawlib.toml`**: Compile standalone `.ipynb`-only folders (`drawlib build jupyter` -> `jupyter_jupyter/`), a 2-column HTML preview bundled with `.ipynb` downloads (`drawlib build html` -> `jupyter_html/`), merged client-shareable A4 PDF reports (`drawlib build pdf` -> `jupyter_<lang>.pdf`), or standalone PNGs (`drawlib build image` -> `jupyter_images/`). |
 | **Multi-Locale Duplication**: Translating `.ipynb` notebooks into English and Japanese is error-prone. | **Native `[i18n]` Support (`-l en,ja`)**: Unified `<src_dir>/<lang>/` directories with automatic language switcher and per-locale `.ipynb` outputs. |
 
 > **Live Showcase & Private Sharing:** Explore Drawlib's own 6-chapter bilingual interactive tutorial built with `type = "jupyter"` at [`https://www.drawlib.com/jupyter/`](https://www.drawlib.com/jupyter/en/). You can also explore [FastAPI Getting Started (Google Drive / Colab)](https://drive.google.com/drive/folders/1dPZ0bikr9EY2VXQX2OCHhL3He9jxX2kH?usp=drive_link) as a live Google Drive-hosted showcase. Need to distribute notebooks privately to clients or internal teams without a public GitHub repository? See the dedicated **[Jupyter Sharing via Google Drive & Colab (`rclone`)](./jupyter_google_drive.md)** guide.
@@ -104,12 +101,13 @@ uv run drawlib init project jupyter tutorials -l en,ja -s google
 # Fast AI Dry-Run verification (executes all cells, checks [Geometry Warning], writes no files):
 uv run drawlib build jupyter jupyter_src/ --dry-run
 
-# Build all targets (HTML + bundled .ipynb in jupyter_html/, .ipynb-only in jupyter_jupyter/, PNGs in jupyter_images/):
+# Build all targets (HTML + bundled .ipynb, standalone .ipynb, merged PDF report, extracted PNGs):
 ./jupyter_src/build.sh
 
 # Or build individual targets:
 ./jupyter_src/build_jupyter.sh   # -> jupyter_jupyter/<lang>/*.ipynb (standalone .ipynb only)
 ./jupyter_src/build_html.sh      # -> jupyter_html/ (2-column HTML preview + bundled .ipynb)
+./jupyter_src/build_pdf.sh       # -> jupyter_<lang>.pdf (merged client-shareable A4 PDF report)
 ./jupyter_src/build_image.sh     # -> jupyter_images/ (extracted diagram PNGs)
 
 # Validate HTML preview links and bundled .ipynb assets headlessly:
@@ -129,9 +127,10 @@ jupyter_src/
 ├── en/                        # Locale notebook source directory (sorted naturally: 01_, 02_, ...)
 │   ├── 01_sample_notebook.md  # Notebook 1: Markdown narrative + drawlib diagrams + python code cells
 │   └── README.md              # Authoring guide (automatically excluded from notebook compilation)
-├── build.sh                   # Master build script (runs build_html.sh, build_jupyter.sh & build_image.sh)
+├── build.sh                   # Master build script (runs build_html.sh, build_jupyter.sh, build_pdf.sh & build_image.sh)
 ├── build_html.sh              # Compile 2-column HTML preview + bundled .ipynb -> jupyter_html/
 ├── build_jupyter.sh           # Compile standalone .ipynb notebooks ONLY -> jupyter_jupyter/
+├── build_pdf.sh               # Compile merged A4 client report PDF per locale -> jupyter_<lang>.pdf
 ├── build_image.sh             # Extract rendered diagram images -> jupyter_images/
 └── serve.sh                   # Local HTTP preview server (drawlib serve jupyter_html/)
 ```
@@ -151,6 +150,8 @@ jupyter_html/                  # `drawlib build html` — 2-column HTML preview 
 │   └── 01_sample_notebook.ipynb # Bundled executable Jupyter Notebook (linked relatively from HTML)
 ├── images/                    # Shared diagram images across locales
 └── _assets/                   # Static assets & favicon
+
+jupyter_en.pdf                 # `drawlib build pdf` — Merged A4 client report PDF (Page 1 title & Agenda + page breaks)
 
 jupyter_images/                # `drawlib build image` — Extracted diagram images
 └── 01_sample_notebook/
@@ -346,7 +347,7 @@ show()  # Displays inline in Jupyter/Colab and is captured by drawlib build jupy
 
 ## 6. CLI Build Targets & In-Process AI Dry-Run Verification
 
-Use `drawlib build jupyter`, `drawlib build html`, and `drawlib build image` depending on your delivery target:
+Use `drawlib build jupyter`, `drawlib build html`, `drawlib build pdf`, and `drawlib build image` depending on your delivery target:
 
 ```bash
 # 1. Fast in-process AI Dry-Run (executes all cells, checks [Geometry Warning], writes no files):
@@ -358,7 +359,12 @@ uv run drawlib build jupyter jupyter_src/ -o jupyter_jupyter/
 # 3. 2-column HTML preview site + bundled .ipynb downloads -> jupyter_html/:
 uv run drawlib build html jupyter_src/ -o jupyter_html/
 
-# 4. Extracted diagram PNGs -> jupyter_images/:
+# 4. Merged A4 client-shareable PDF report per locale -> jupyter_<lang>.pdf:
+#    (Auto Page 1 title & Agenda TOC, page breaks between ASCII-sorted notebooks,
+#     Markdown <details> expanded automatically, drawlib code=fold hidden)
+uv run drawlib build pdf jupyter_src/ -o jupyter.pdf
+
+# 5. Extracted diagram PNGs -> jupyter_images/:
 uv run drawlib build image jupyter_src/ -o jupyter_images/
 ```
 

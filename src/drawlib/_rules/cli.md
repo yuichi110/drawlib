@@ -217,7 +217,7 @@ drawlib build markdown docs_src/ -o docs_markdown/ -f webp
 
 ### 1.3 `drawlib build pdf` (Headless Vector PDF Compilation)
 
-Compiles a `doc` project directory, a `slide` presentation directory, or a standalone Markdown document directly into high-fidelity vector PDF(s) using headless Chromium. For `doc` and `slide` project directories, `-o <stem>.pdf` always emits locale-suffixed `<stem>_<lang>.pdf` files for every locale in `[i18n].langs` (even when `langs = ["en"]` -> `<stem>_en.pdf`).
+Compiles a `doc`, `slide`, or `jupyter` project directory, or a standalone Markdown/HTML document directly into high-fidelity vector PDF(s) using headless Chromium. For `doc`, `slide`, and `jupyter` project directories, `-o <stem>.pdf` always emits locale-suffixed `<stem>_<lang>.pdf` files for every locale in `[i18n].langs` (even when `langs = ["en"]` -> `<stem>_en.pdf`).
 
 #### Syntax:
 ```bash
@@ -225,15 +225,15 @@ drawlib build pdf <INPUT> [OPTIONS]
 ```
 
 #### Arguments:
-- `<INPUT>`: `doc` project directory (`doc_src/`), `slide` presentation directory (`slide_src/`), or standalone Markdown file (`.md`).
+- `<INPUT>`: `doc` project directory (`doc_src/`), `slide` presentation directory (`slide_src/`), `jupyter` notebook project directory (`jupyter_src/`), or standalone Markdown file (`.md`).
 
 #### Options:
 | Option | Shorthand | Type | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `--output` | `-o` | `<path>` | `<stem>.pdf` | Base destination PDF path (`<stem>_<lang>.pdf` for project directories; exact path for single `.md` files). |
-| `--title` | | `<str>` | Extracted from H1 | Overall document title override for the merged PDF. |
-| `--generate-index / --no-generate-index` | | flag | `False` | Generate a localized index (Table of Contents) and insert it between the 1st and 2nd chapters (`doc`). |
-| `--page-break / --no-page-break` | | flag | `True` | Insert CSS page breaks (`page-break-before: always`) between merged chapters (`doc`). |
+| `--title` | | `<str>` | `[project].title` / H1 | Overall document title override for the merged PDF. |
+| `--generate-index / --no-generate-index` | | flag | `None` (`doc`: `False`, `jupyter`: `True`) | Generate a localized Table of Contents (`doc`: inserted between 1st & 2nd chapters; `jupyter`: auto-generated on Page 1 with `[project].title` listing all ASCII-sorted notebooks). |
+| `--page-break / --no-page-break` | | flag | `True` | Insert CSS page breaks (`page-break-before: always`) between merged chapters/notebooks (`doc`, `jupyter`). |
 | `--styles` | `-s` | `<path>` | `None` | Path to Python styles script (e.g. `styles.py`). |
 | `--utils` | `-u` | `<path>` | `None` | Path to Python utils script (e.g. `utils.py`). |
 | `--no-cache` | | flag | `False` | Force clean diagram generation ignoring SQLite cache. |
@@ -241,7 +241,8 @@ drawlib build pdf <INPUT> [OPTIONS]
 | `--static-frame` | | `first \| last \| <int>` | `last` | Default frame extracted as a static PNG when a diagram block uses `Animation()` (supports `"first"`, `"last"`, or 0-based/negative integer frame index; per-block `static_frame=...` fence attribute takes priority). |
 | `--workers` | `-w` | `auto \| <int>` | `auto` | Parallel worker process count (`auto` uses `1 <= (CPU cores - 1) <= 8`, honoring `DRAWLIB_BUILD_WORKERS`; `1` runs sequentially). |
 
-> **Mandatory Files**: `doc` and `slide` directory builds require `drawlib.toml` (with `[i18n]`), plus `template.html` and `style.css` for `doc` projects. Run `drawlib init project <doc|slide>` to scaffold them.
+> **Mandatory Files**: `doc`, `slide`, and `jupyter` directory builds require `drawlib.toml` (with `[i18n]`), plus `template.html` and `style.css` for `doc` projects. Run `drawlib init project <doc|slide|jupyter>` to scaffold them.
+> **Jupyter Report PDF Behavior**: For `jupyter` projects, notebooks are merged in ASCII ascending order with page breaks between files, Page 1 auto-generates `[project].title` and a localized Agenda TOC, Markdown `<details>` foldables are expanded automatically, and `drawlib code=fold` source blocks remain hidden.
 
 #### Zero-Config Headless Chromium Engine:
 Drawlib renders PDFs using Playwright (installed automatically as a standard dependency of `drawlib`) and a headless Chromium browser instance (`chromium-headless-shell`, `page.pdf()`). This guarantees identical layout across all operating systems, accurate web font loading, and background CSS rendering:
@@ -256,6 +257,9 @@ drawlib build pdf spec.md -o output.pdf
 
 # Compile doc_src/ project chapters into comprehensive_guide_<lang>.pdf with Table of Contents:
 drawlib build pdf doc_src/ -o comprehensive_guide.pdf --page-break --generate-index
+
+# Compile jupyter_src/ notebooks into merged client-shareable report_<lang>.pdf (auto Page 1 Agenda + page breaks):
+drawlib build pdf jupyter_src/ -o report.pdf
 ```
 
 ---

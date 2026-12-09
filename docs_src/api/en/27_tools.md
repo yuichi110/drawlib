@@ -287,7 +287,7 @@ build_markdown(
 
 ## `def` build_pdf(input_path=None, output_file=None, *, ...)
 
-Compile a `doc` project directory, `slide` project directory, or standalone Markdown/HTML file into print-ready vector PDF(s) via headless Chromium (`playwright`). Project directory builds emit `<base>_<lang>.pdf` for every configured locale.
+Compile a `doc`, `slide`, or `jupyter` project directory, or standalone Markdown/HTML file into print-ready vector PDF(s) via headless Chromium (`playwright`). Project directory builds emit `<base>_<lang>.pdf` for every configured locale.
 
 ```python
 from drawlib.tools import build_pdf
@@ -299,7 +299,7 @@ build_pdf(
     input_dir: str | None = None,
     title: str | None = None,
     page_break: bool = True,
-    generate_index: bool = False,
+    generate_index: bool | None = None,
     styles_path: str | None = None,
     utils_path: str | None = None,
     no_cache: bool = False,
@@ -311,12 +311,12 @@ build_pdf(
 
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `input_path` | `str \| None` | `None` | `doc` or `slide` project directory, or standalone `.md`/`.html` file path. |
+| `input_path` | `str \| None` | `None` | `doc`, `slide`, or `jupyter` project directory, or standalone `.md`/`.html` file path. |
 | `output_file` | `str \| None` | `None` | Destination PDF file path (or base path/directory for multi-locale project builds). |
 | `input_dir` | `str \| None` | `None` | Keyword alias for `input_path`. |
-| `title` | `str \| None` | `None` | Document or presentation title override. |
-| `page_break` | `bool` | `True` | Insert CSS page breaks between merged `doc` chapters. |
-| `generate_index` | `bool` | `False` | Insert a localized Table of Contents between the 1st and 2nd `doc` chapters. |
+| `title` | `str \| None` | `None` | Document, presentation, or notebook report title override. |
+| `page_break` | `bool` | `True` | Insert CSS page breaks between merged `doc` chapters or `jupyter` notebooks. |
+| `generate_index` | `bool \| None` | `None` | Generate a localized Table of Contents (`doc` / single file default: `False`, inserted between 1st & 2nd chapters; `jupyter` directory default: `True`, auto-generated on Page 1 with `[project].title`). |
 | `styles_path` | `str \| None` | `None` | Optional path to a custom `styles.py` script. |
 | `utils_path` | `str \| None` | `None` | Optional path to a custom `utils.py` script. |
 | `no_cache` | `bool` | `False` | Bypass the SQLite build image cache. |

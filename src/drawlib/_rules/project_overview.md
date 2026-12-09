@@ -65,7 +65,7 @@ Drawlib features 6 project starter templates tailored to distinct authoring and 
 | **`site`** | `docs_src/<lang>/**/*.md`<br>+ `<lang>/navbar.md` | `docs_html/` (`<lang>/` + root `index.html`)<br>`docs_markdown/` (`<lang>/` + root `index.md`)<br>`docs_images/` (Extracted PNGs) | User wants a **multi-page documentation website** with a persistent navigation sidebar (portals, guides, wikis). | `project-site` |
 | **`catalog`** | `catalog_src/<lang>/**/*.md`<br>*(no `navbar.md`)* | `catalog_html/` (`<lang>/` + root redirect)<br>`catalog_markdown/<lang>/` (GitHub MD)<br>`catalog_images/` (Extracted PNGs) | User wants an **enumerated 2-column catalog or API / CLI / schema / service reference** (`1 MD = 1 HTML`, `# H1` category + `## H2` item list + semantic badges + `/` filter). | `project-catalog` |
 | **`slide`** | `slide_src/<lang>/*.md` | `slide_html/` (`<lang>/index.html` + redirect)<br>`slide_<lang>.pdf` (16:9 vector PDF)<br>`slide_images/` (Extracted SVGs)<br>*(+ on-demand `slide_<lang>.pptx` via `build pptx`)* | User wants a **16:9 widescreen presentation deck** with `1920×1080` stage blocks, speaker notes, Presenter View, or editable MS PowerPoint `.pptx`. | `project-slide` |
-| **`jupyter`** | `jupyter_src/<lang>/**/*.md`<br>*(no `navbar.md`)* | `jupyter_html/` (HTML preview + bundled `.ipynb` + `images/`)<br>`jupyter_jupyter/` (standalone `<lang>/**/*.ipynb` only)<br>`jupyter_images/` (Extracted PNGs) | User wants **interactive Jupyter / Google Colab notebooks** combining illustrated Markdown narratives with executable Python cells and AI dry-run verification. | `project-jupyter` |
+| **`jupyter`** | `jupyter_src/<lang>/**/*.md`<br>*(no `navbar.md`)* | `jupyter_html/` (HTML preview + bundled `.ipynb` + `images/`)<br>`jupyter_jupyter/` (standalone `<lang>/**/*.ipynb` only)<br>`jupyter_<lang>.pdf` (merged A4 report PDF)<br>`jupyter_images/` (Extracted PNGs) | User wants **interactive Jupyter / Google Colab notebooks** combining illustrated Markdown narratives with executable Python cells, client-shareable PDF reports, and AI dry-run verification. | `project-jupyter` |
 
 ```drawlib align=center code=fold file=project_archetypes_overview.png caption="Drawlib's Five Project Archetypes & Compilation Deliverables"
 from drawlib.canvas import save, setup
@@ -195,7 +195,7 @@ Place static logos, custom `.ttf`/`.otf` font files, or reference screenshots in
 ### 3.7. Modular Build Scripts (`build_*.sh`) & On-Demand Office Exports
 Each project scaffolds focused shell scripts alongside the master `build.sh`:
 - **`build_html.sh`**: Fast HTML compilation for rapid browser verification.
-- **`build_pdf.sh`**: Headless Chromium print to vector PDF (`doc` -> `<target>_<lang>.pdf` and `slide` -> `<target>_<lang>.pdf`).
+- **`build_pdf.sh`**: Headless Chromium print to vector PDF (`doc` -> `<target>_<lang>.pdf`, `slide` -> `<target>_<lang>.pdf`, and `jupyter` -> `<target>_<lang>.pdf`).
 - **`build_docx.sh`**: On-demand editable MS Word export (`doc` -> `<target>_<lang>.docx`; pre-scaffolded with `+x`, not invoked by `build.sh`).
 - **`build_pptx.sh`**: On-demand editable 16:9 MS PowerPoint export (`slide` -> `<target>_<lang>.pptx`; pre-scaffolded with `+x`, not invoked by `build.sh`).
 - **`build_markdown.sh`**: GitHub-Flavored Markdown compilation (`doc`, `site`, and `catalog`).

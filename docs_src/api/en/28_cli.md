@@ -114,7 +114,7 @@ drawlib build COMMAND [ARGS]...
 | [`drawlib build image`](#drawlib-build-image) | Standalone `.png`, `.webp`, `.gif`, `.jpg`, or `.pdf` illustrations from `.py` scripts. |
 | [`drawlib build jupyter`](#drawlib-build-jupyter) | Interactive Jupyter Notebooks (`.ipynb`) with sequential in-process AI dry-run execution. |
 | [`drawlib build markdown`](#drawlib-build-markdown) | Rendered Markdown files with `drawlib` code fences replaced by `<img>` / `![]()` tags. |
-| [`drawlib build pdf`](#drawlib-build-pdf) | Print-ready vector PDF compiled via Headless Chromium (`doc`, `.md`, or `slide`). |
+| [`drawlib build pdf`](#drawlib-build-pdf) | Print-ready vector PDF compiled via Headless Chromium (`doc`, `slide`, `jupyter`, or `.md`). |
 | [`drawlib build pptx`](#drawlib-build-pptx) | Editable Microsoft PowerPoint (`.pptx`) presentation deck (`960×540 pt` 16:9). |
 | [`drawlib build slide`](#drawlib-build-slide) | Interactive 16:9 HTML presentation deck with speaker notes and animations. |
 
@@ -252,7 +252,7 @@ uv run drawlib build markdown doc_src -o doc_markdown -f png
 
 ## `cmd` drawlib build pdf
 
-Compile a directory of Markdown chapters (`doc` project), a single Markdown file, or a 16:9 slide presentation directory (`slide` project) into a print-ready vector PDF via Playwright Headless Chromium. Automatically switches to slide PDF rendering when `[project].type = "slide"` is detected in `drawlib.toml`.
+Compile a `doc`, `slide`, or `jupyter` project directory, or a single Markdown/HTML file, into a print-ready vector PDF via Playwright Headless Chromium. Automatically switches to 16:9 slide PDF mode for `[project].type = "slide"` and merged client-report notebook PDF mode for `[project].type = "jupyter"` (auto-generating Page 1 with `[project].title` and Agenda TOC, page breaks between ASCII-sorted notebooks, expanded Markdown `<details>`, and omitted `drawlib code=fold` blocks).
 
 ```bash
 drawlib build pdf [OPTIONS] INPUT
@@ -262,14 +262,17 @@ uv run drawlib build pdf doc_src -o specification.pdf --generate-index
 
 # Build a 16:9 landscape PDF handout from a slide project
 uv run drawlib build pdf slide_src -o presentation.pdf
+
+# Build a merged A4 report PDF from a jupyter project (auto Page 1 Agenda + page breaks)
+uv run drawlib build pdf jupyter_src -o report.pdf
 ```
 
 | Argument / Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `INPUT` | `str` *(required)* | — | Markdown chapter directory, single `.md` file, or `slide` presentation directory. |
-| `-o, --output` | `str \| None` | `None` | Output PDF file path (or base path/directory for multi-locale `doc` / `slide` projects). |
-| `--page-break / --no-page-break` | `bool` | `True` | Insert CSS page breaks between merged Markdown chapters (`doc` mode). |
-| `--generate-index / --no-generate-index` | `bool` | `False` | Generate a Table of Contents and insert it between the 1st and 2nd documents (`doc` mode). |
+| `INPUT` | `str` *(required)* | — | `doc`, `slide`, or `jupyter` project directory, or single `.md`/`.html` file. |
+| `-o, --output` | `str \| None` | `None` | Output PDF file path (or base path/directory for multi-locale `doc` / `slide` / `jupyter` projects). |
+| `--page-break / --no-page-break` | `bool` | `True` | Insert CSS page breaks between merged Markdown chapters/notebooks (`doc`, `jupyter`). |
+| `--generate-index / --no-generate-index` | `bool \| None` | `None` | Generate a Table of Contents (`doc` default: `False`, between 1st & 2nd chapters; `jupyter` default: `True`, Page 1 title & Agenda). |
 | `--title` | `str \| None` | `None` | Document title override embedded in PDF metadata. |
 | `-s, --styles` | `str \| None` | `None` | Path to Python `styles.py` script. |
 | `-u, --utils` | `str \| None` | `None` | Path to Python `utils.py` script. |

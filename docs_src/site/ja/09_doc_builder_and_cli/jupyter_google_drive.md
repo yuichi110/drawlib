@@ -104,7 +104,7 @@ save()
 
 顧客向けの分析プレイブック・社内研修教材・検証手順書などを配布する際、機密保持やセキュリティポリシーの都合で GitHub の公開リポジトリを利用できないケースは多くあります。環境依存の FUSE マウントではなく、OS・CI を問わず動作する **`rclone`** と Drawlib の `jupyter` プロジェクトを組み合わせることで、安全かつ再現性の高いクローズド配布フローを実現できます。
 
-- **`.ipynb` のみのクリーンな出力（`drawlib build jupyter`）**: Drawlib は単一の `drawlib.toml` から、`drawlib build jupyter`（**`.ipynb` のみ**を `jupyter_jupyter/<lang>/**/*.ipynb` に出力、HTML/CSS/外部画像なし）、`drawlib build html`（2 カラム HTML プレビュー＋同梱 `.ipynb` を `jupyter_html/` に出力）、`drawlib build image`（図解 PNG を `jupyter_images/` に抽出）を明確に使い分けられます。Google Drive 共有時は `build_jupyter.sh` を使うだけで `.ipynb` のみのクリーンな出力フォルダが得られます。
+- **`.ipynb` のみのクリーンな出力（`drawlib build jupyter`）＋顧客向けレポート PDF（`drawlib build pdf`）**: Drawlib は単一の `drawlib.toml` から、`drawlib build jupyter`（**`.ipynb` のみ**を `jupyter_jupyter/<lang>/**/*.ipynb` に出力、HTML/CSS/外部画像なし）、`drawlib build html`（2 カラム HTML プレビュー＋同梱 `.ipynb` を `jupyter_html/` に出力）、`drawlib build pdf`（1 ページ目自動目次＋章間改ページ付きの結合 A4 レポート PDF `jupyter_<lang>.pdf` を出力）、`drawlib build image`（図解 PNG を `jupyter_images/` に抽出）を明確に使い分けられます。Google Drive 共有時は `build_jupyter.sh` で `.ipynb` のみのクリーンなフォルダを同期しつつ、Colab を開かずに閲覧したい非エンジニア顧客向けに `build_pdf.sh` のレポート PDF を併せて共有することもできます。
 - **`.ipynb` 単体で 100% 自己完結**: `cell=markdown` の ```` ```drawlib ```` 図解およびローカル Markdown 画像（`_assets/...`）はすべて **Base64 Data URI**（`<img src="data:image/...;base64,..." />`）として `.ipynb` 内に自動埋め込みされるため、外部画像サーバー不要で Google Colab 上にそのまま表示されます。
 - **利用者の実行セルを Drawlib 非依存にできる**: `drawlib_cell_mode = "markdown"`（既定）により、アーキテクチャ解説図の生成にのみ Drawlib を使い、利用者が Colab 上で実行する Python セルは標準ライブラリ・Pandas・クラウド SDK 等だけで完結させられます（利用者側での `pip install drawlib` は不要）。
 - **共有リンクを壊さずに最新化（`rclone copy`）**: `rclone copy` による上書き更新では Google Drive 上の **File ID が維持** されるため、顧客やチームへ共有済みのリンク URL を変更することなく継続的に最新化できます。

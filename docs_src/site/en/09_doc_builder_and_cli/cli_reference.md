@@ -979,17 +979,18 @@ drawlib build markdown docs_src/ -o docs/ [OPTIONS]
 - **Overwrite Protection**: Refuses to overwrite source files in-place (`src_abs == dest_abs`). Always compile to a distinct output directory (e.g. `docs/` or `docs_markdown/`).
 
 ### 4.3 `drawlib build pdf`
-Merges Markdown chapters, single Markdown files, or 16:9 slide decks into a high-fidelity vector PDF using headless Chromium via Playwright (`chromium-headless-shell` is automatically installed on first run, or pre-downloaded via `drawlib cache download --browser`).
+Merges Markdown chapters (`doc`), 16:9 slide decks (`slide`), Jupyter notebook reports (`jupyter`, merging ASCII-sorted notebooks with Page 1 auto Agenda, expanded Markdown `<details>`, and hidden `drawlib code=fold`), or single Markdown files into a high-fidelity vector PDF using headless Chromium via Playwright (`chromium-headless-shell` is automatically installed on first run, or pre-downloaded via `drawlib cache download --browser`).
 
 ```bash
 drawlib build pdf doc_src/ -o report.pdf --toc --page-break
+drawlib build pdf jupyter_src/ -o jupyter.pdf
 ```
 
 | Option | Shorthand | Default | Description |
 |---|---|---|---|
-| `--output` | `-o` | `<base>_<lang>.pdf` | Destination PDF file path (emits `<base>_<lang>.pdf` per locale for `doc` / `slide` directories). |
-| `--title` | | Extracted from H1 | Overall document title displayed on cover and running headers. |
-| `--generate-index` | `--toc` | `False` | Insert an automated Table of Contents between the 1st (`00_cover.md`) and 2nd chapter. |
+| `--output` | `-o` | `<base>_<lang>.pdf` | Destination PDF file path (emits `<base>_<lang>.pdf` per locale for `doc` / `slide` / `jupyter` directories). |
+| `--title` | | Extracted from `[project].title` / H1 | Overall document title displayed on cover and running headers. |
+| `--generate-index` / `--no-generate-index` | `--toc` | `True` for `jupyter`, `False` for `doc` | Insert an automated Table of Contents (Page 1 Agenda for `jupyter`; between 1st and 2nd chapter for `doc`). |
 | `--page-break` / `--no-page-break` | | `True` | Insert CSS page breaks (`page-break-before: always`) between chapters. |
 | `--styles` / `--utils` | `-s` / `-u` | Auto-resolved | Path to `styles.py` and `utils.py`. |
 | `--no-cache` | | `False` | Bypass `.drawlib/cache.db` and re-render all diagrams. |

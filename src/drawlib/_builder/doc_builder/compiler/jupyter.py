@@ -11,8 +11,10 @@
 
 from __future__ import annotations
 
+import html
 import importlib.resources
 import os
+import re
 import tempfile
 from typing import Any, Literal
 
@@ -48,6 +50,7 @@ from drawlib._builder.doc_builder.compiler.base import (
     copy_directory_assets,
     extract_title,
     resolve_doc_locale_and_root,
+    resolve_multi_locale_dest,
     validate_markdown_images,
     validate_markdown_links,
 )
@@ -55,7 +58,7 @@ from drawlib._builder.doc_builder.compiler.html import (
     resolve_favicon_href,
     resolve_logo_hrefs,
 )
-from drawlib._builder.doc_builder.exporter_html import render_html_document
+from drawlib._builder.doc_builder.exporter_html import render_html_document, render_pdf_document
 from drawlib._builder.doc_builder.exporter_jupyter import (
     NotebookExecutionResult,
     NotebookSegment,
@@ -65,6 +68,7 @@ from drawlib._builder.doc_builder.exporter_jupyter import (
     render_notebook_body_html,
     write_ipynb_file,
 )
+from drawlib._builder.doc_builder.exporter_pdf import export_html_to_pdf
 from drawlib._builder.doc_builder.i18n import (
     build_language_switcher_context,
     rebase_html_relative_urls,
@@ -126,6 +130,7 @@ def _render_markdown_mode_drawlib_segments(
     source_abs: str,
     progress: FileBuildProgress | None = None,
     cache_images_dir: str | None = None,
+    static_frame: Literal["first", "last"] | int | None = None,
 ) -> None:
     """Render all ``cell_mode == 'markdown'`` Drawlib diagram segments to their target image files."""
     file_dir = os.path.dirname(source_abs)
@@ -160,6 +165,15 @@ def _render_markdown_mode_drawlib_segments(
                 cache_target_file=cache_target,
                 no_cache=block_no_cache,
             )
+            if static_frame is not None:
+                block_static_frame = (
+                    seg.drawlib_options.static_frame
+                    if (seg.drawlib_options and seg.drawlib_options.static_frame is not None)
+                    else static_frame
+                )
+                from drawlib._slide.compiler import _flatten_slide_animation_in_place  # noqa: PLC0415
+
+                _flatten_slide_animation_in_place(seg.target_img_path, block_static_frame)
             if progress is not None:
                 progress.update(step_idx, total_steps, done=False)
     finally:
@@ -877,3 +891,737 @@ def _compile_jupyter_locales(
             tmp_holder.cleanup()
         if render_tmp_holder is not None:
             render_tmp_holder.cleanup()
+
+
+_JUPYTER_PDF_EXTRA_CSS = """\
+/* Jupyter Report PDF Layout Overrides */
+.jupyter-pdf-document .main-content {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.jupyter-pdf-document .jupyter-pdf-cover {
+    padding: 1.25rem 0 0.5rem 0;
+}
+
+.jupyter-pdf-document .jupyter-pdf-header {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 2px solid var(--rtd-brand-color);
+}
+
+.jupyter-pdf-document .jupyter-pdf-title {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 0 0 0.65rem 0;
+    padding-bottom: 0;
+    border-bottom: none;
+    color: var(--rtd-heading-color);
+}
+
+.jupyter-pdf-document .jupyter-pdf-description {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--rtd-muted-color);
+}
+
+.jupyter-pdf-document .pdf-toc {
+    padding: 0.25rem 0;
+}
+
+.jupyter-pdf-document .pdf-toc h2 {
+    font-size: 1.3rem;
+    color: var(--rtd-heading-color);
+    margin-top: 0;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.jupyter-pdf-document .pdf-toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.jupyter-pdf-document .pdf-toc li {
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed var(--rtd-border-color);
+    font-size: 0.98rem;
+}
+
+.jupyter-pdf-document .pdf-toc li:last-child {
+    border-bottom: none;
+}
+
+.jupyter-pdf-document .pdf-toc a {
+    color: var(--rtd-text-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.jupyter-pdf-document .pdf-toc code {
+    font-size: 0.88em;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background-color: var(--rtd-surface-bg);
+}
+
+.jupyter-pdf-document .jupyter-notebook {
+    display: block;
+    margin-bottom: 0;
+}
+
+.jupyter-pdf-document .nb-toolbar,
+.jupyter-pdf-document details.drawlib-code-details,
+.jupyter-pdf-document details.drawlib-code-fold {
+    display: none !important;
+}
+
+.jupyter-pdf-document .nb-cell {
+    display: block;
+    margin-bottom: 0.95rem;
+}
+
+.jupyter-pdf-document .nb-cell:last-child {
+    margin-bottom: 0;
+}
+
+.jupyter-pdf-document .nb-code-cell {
+    overflow: visible !important;
+    box-shadow: none !important;
+    border-radius: 8px;
+    break-inside: auto;
+    page-break-inside: auto;
+}
+
+.jupyter-pdf-document .nb-code-cell-compact {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.jupyter-pdf-document .nb-input {
+    display: flex;
+    align-items: stretch;
+    border-radius: 7px 7px 0 0;
+    break-inside: auto;
+    page-break-inside: auto;
+}
+
+.jupyter-pdf-document .nb-input-compact {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.jupyter-pdf-document .nb-input:only-child {
+    border-radius: 7px;
+}
+
+.jupyter-pdf-document .nb-output {
+    display: flex;
+    align-items: stretch;
+    border-radius: 0 0 7px 7px;
+    break-inside: auto;
+    page-break-inside: auto;
+}
+
+.jupyter-pdf-document .nb-output-compact {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.jupyter-pdf-document .nb-prompt {
+    flex: 0 0 5.1rem;
+    padding: 0.65rem 0.5rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
+}
+
+.jupyter-pdf-document .nb-input .nb-prompt {
+    border-top-left-radius: 7px;
+}
+
+.jupyter-pdf-document .nb-input:only-child .nb-prompt {
+    border-bottom-left-radius: 7px;
+}
+
+.jupyter-pdf-document .nb-output .nb-prompt {
+    border-bottom-left-radius: 7px;
+}
+
+.jupyter-pdf-document .nb-code-area pre,
+.jupyter-pdf-document .nb-source pre {
+    padding: 0.65rem 0.85rem !important;
+    font-size: 0.74rem !important;
+    line-height: 1.45 !important;
+    break-inside: auto;
+    page-break-inside: auto;
+}
+
+.jupyter-pdf-document .nb-output-area {
+    display: block;
+    padding: 0.65rem 0.85rem;
+}
+
+.jupyter-pdf-document .nb-stream-stdout,
+.jupyter-pdf-document .nb-execute-result {
+    margin-bottom: 0.5rem !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.74rem !important;
+    line-height: 1.45 !important;
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    break-inside: auto;
+    page-break-inside: auto;
+}
+
+.jupyter-pdf-document .nb-output-area > :last-child {
+    margin-bottom: 0 !important;
+}
+
+.jupyter-pdf-document .drawlib-figure {
+    margin: 1.1rem 0;
+    padding: 0.9rem;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.jupyter-pdf-document .drawlib-figure img {
+    max-width: 100%;
+    max-height: 210mm;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.jupyter-pdf-document .nb-output-figure {
+    margin: 0.35rem 0 !important;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.jupyter-pdf-document .nb-output-figure img {
+    max-width: 100%;
+    max-height: 200mm;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.jupyter-pdf-document .nb-markdown-cell details:not(.drawlib-code-details):not(.drawlib-code-fold) {
+    margin: 0.85rem 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--rtd-border-color);
+    border-left: 3px solid var(--rtd-brand-color);
+    border-radius: 6px;
+    background-color: var(--rtd-surface-bg);
+    overflow: visible !important;
+    break-inside: auto;
+    page-break-inside: auto;
+}
+
+.jupyter-pdf-document .nb-markdown-cell details:not(.drawlib-code-details):not(.drawlib-code-fold) > summary {
+    display: list-item !important;
+    font-weight: 600;
+    color: var(--rtd-heading-color);
+    margin-bottom: 0.45rem;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+.jupyter-pdf-document .nb-markdown-cell details:not(.drawlib-code-details):not(.drawlib-code-fold) > :last-child {
+    margin-bottom: 0;
+}
+"""
+
+
+def _compose_jupyter_pdf_css(proj_root: str, style_name: str, lang: str) -> str:
+    """Synthesize self-contained CSS for Jupyter PDF rendering with A4 print overrides."""
+    cand_css = os.path.join(proj_root, "style.css")
+    if os.path.isfile(cand_css):
+        with open(cand_css, "r", encoding="utf-8") as cf:
+            base_css = localize_css_for_language(cf.read(), lang=lang)
+    else:
+        try:
+            base_css = get_css(name=style_name, target="jupyter", lang=lang)
+        except ValueError:
+            base_css = get_css(name="default", target="jupyter", lang=lang)
+
+    res = importlib.resources.files("drawlib._templates")
+    parts: list[str] = [base_css]
+    if ".jupyter-notebook" not in base_css:
+        parts.append(res.joinpath("css", "targets", "jupyter.css").read_text(encoding="utf-8"))
+    parts.append(res.joinpath("css", "targets", "pdf.css").read_text(encoding="utf-8"))
+    parts.append(_JUPYTER_PDF_EXTRA_CSS)
+    return "\n\n".join(parts)
+
+
+def _format_pdf_inline_code(text: str) -> str:
+    """Escape HTML in a heading/TOC label and format inline backtick spans as ``<code>``."""
+    escaped = html.escape(text)
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
+
+
+def _build_jupyter_pdf_cover_html(
+    *,
+    report_title: str,
+    description: str,
+    toc_title: str,
+    toc_entries: list[tuple[str, str]],
+    page_break: bool,
+) -> str:
+    """Build Page 1 project title header and auto-generated Agenda TOC for a Jupyter PDF."""
+    esc_title = _format_pdf_inline_code(report_title)
+    esc_toc_title = html.escape(toc_title)
+    header_lines = [
+        '  <header class="jupyter-pdf-header">',
+        f'    <h1 class="jupyter-pdf-title">{esc_title}</h1>',
+    ]
+    if description.strip():
+        header_lines.append(f'    <p class="jupyter-pdf-description">{html.escape(description.strip())}</p>')
+    header_lines.append("  </header>")
+
+    toc_items = "\n".join(
+        f'      <li><a href="#{html.escape(anc, quote=True)}">{_format_pdf_inline_code(nb_title)}</a></li>'
+        for anc, nb_title in toc_entries
+    )
+    toc_block = (
+        '  <nav class="pdf-toc jupyter-pdf-toc">\n'
+        f"    <h2>{esc_toc_title}</h2>\n"
+        "    <ul>\n"
+        f"{toc_items}\n"
+        "    </ul>\n"
+        "  </nav>"
+    )
+    break_attr = ' style="page-break-after: always; break-after: page;"' if page_break else ""
+    return (
+        f'<section class="jupyter-pdf-cover"{break_attr}>\n'
+        + "\n".join(header_lines)
+        + f"\n{toc_block}\n</section>"
+    )
+
+
+def _rewrite_jupyter_pdf_chapter_links(
+    chapter_html: str,
+    chapter_anchors: dict[str, str],
+    current_rel_dir: str,
+) -> str:
+    """Rewrite relative cross-notebook links (.md/.html/.ipynb) to merged PDF chapter anchors."""
+
+    def _repl(match: re.Match[str]) -> str:
+        href_target = match.group(1)
+        clean_target = href_target.split("?")[0].split("#")[0]
+        joined = os.path.normpath(os.path.join(current_rel_dir, clean_target)).replace("\\", "/")
+        if joined.startswith("./"):
+            joined = joined[2:]
+        if joined in chapter_anchors:
+            return f'href="#{chapter_anchors[joined]}"'
+        base_target = os.path.basename(clean_target)
+        if base_target in chapter_anchors:
+            return f'href="#{chapter_anchors[base_target]}"'
+        return match.group(0)
+
+    return re.sub(
+        r'href=["\'](?!https?://|//|#)([^"\']+\.(?:md|html|ipynb))(#[^"\']*)?["\']',
+        _repl,
+        chapter_html,
+        flags=re.IGNORECASE,
+    )
+
+
+def build_jupyter_pdf(
+    input_dir_abs: str,
+    output_file: str | None = None,
+    *,
+    base_name: str,
+    title: str | None = None,
+    page_break: bool = True,
+    generate_index: bool = True,
+    styles_path: str | None = None,
+    utils_path: str | None = None,
+    no_cache: bool = False,
+    timestamp: bool = False,
+    static_frame: Literal["first", "last"] | int = "last",
+    workers: int = 1,
+) -> str:
+    """Compile all locales of a ``jupyter`` project into merged ``<base>_<lang>.pdf`` reports.
+
+    Invoked by ``build_pdf()`` when ``drawlib.toml`` declares ``[project].type = "jupyter"``.
+    Markdown notebooks are merged in ASCII ascending order with page breaks between files,
+    an auto-generated Page 1 title & Agenda TOC, expanded Markdown ``<details>`` sections,
+    and omitted ``drawlib`` ``code=fold`` source blocks.
+
+    Returns:
+        str: Absolute path of the default-locale PDF file.
+    """
+    abs_in = os.path.abspath(input_dir_abs)
+    manifest, i18n_cfg, jupyter_cfg, ordered_langs, locale_files = _validate_jupyter_project_dir(abs_in, "png")
+    default_parent = os.path.dirname(abs_in)
+    cache = BuildImageCache(enabled=not no_cache)
+    locale_styles_utils: dict[str, tuple[str | None, str | None]] = {
+        lc: resolve_styles_and_utils(os.path.join(abs_in, lc), styles_path, utils_path) for lc in ordered_langs
+    }
+
+    with tempfile.TemporaryDirectory(prefix="drawlib_jupyter_pdf_") as render_root_abs:
+        all_disp_names: list[str] = []
+        max_blocks = 0
+        for lang in ordered_langs:
+            lang_tasks: list[tuple[str, str, bool]] = []
+            lang_disp: list[str] = []
+            lang_shared_dirs: list[str | None] = []
+            for rel_path in locale_files[lang]:
+                src_abs = os.path.join(abs_in, lang, *rel_path.split("/"))
+                rel_stem, _ = os.path.splitext(rel_path)
+                dest_abs = os.path.join(render_root_abs, lang, f"{rel_stem}.html")
+                shared_dir = os.path.join(render_root_abs, "images", *rel_stem.split("/"))
+                disp = f"/{lang}/{rel_path}"
+                all_disp_names.append(disp)
+                lang_tasks.append((src_abs, dest_abs, True))
+                lang_disp.append(disp)
+                lang_shared_dirs.append(shared_dir)
+
+            loc_max = check_document_output_duplicates(
+                tasks=lang_tasks,
+                display_names=lang_disp,
+                image_format="png",
+                embed_images=False,
+                shared_images_dirs=lang_shared_dirs,
+            )
+            max_blocks = max(max_blocks, loc_max)
+
+        cache_target_root = os.path.join(default_parent, f"{base_name}_pdf_images")
+        if workers > 1 and jupyter_cfg.drawlib_cell_mode == "markdown":
+            jobs: list[BlockRenderJob] = []
+            for lang in ordered_langs:
+                loc_styles, loc_utils = locale_styles_utils[lang]
+                lang_render_dir = os.path.join(render_root_abs, lang)
+                for rel_path in locale_files[lang]:
+                    src_abs = os.path.join(abs_in, lang, *rel_path.split("/"))
+                    rel_stem, _ = os.path.splitext(rel_path)
+                    dest_abs = os.path.join(lang_render_dir, f"{rel_stem}.html")
+                    shared_dir = os.path.join(render_root_abs, "images", *rel_stem.split("/"))
+                    canonical_cache_dir = os.path.join(cache_target_root, *rel_stem.split("/"))
+                    raw_jobs = collect_standard_document_block_jobs(
+                        src_abs=src_abs,
+                        dest_abs=dest_abs,
+                        is_md=True,
+                        image_format="png",
+                        embed_images=False,
+                        styles_path=loc_styles,
+                        utils_path=loc_utils,
+                        project_root=abs_in,
+                        shared_images_dir=shared_dir,
+                        require_file=True,
+                        no_cache_global=no_cache,
+                    )
+                    for raw_job in raw_jobs:
+                        target_base = os.path.basename(raw_job.target_abs_path or raw_job.cache_target_file)
+                        jobs.append(
+                            build_block_render_job(
+                                code=raw_job.code,
+                                source_filename=raw_job.source_filename,
+                                working_dir=raw_job.working_dir,
+                                line_number=raw_job.line_number,
+                                target_abs_path=raw_job.target_abs_path,
+                                cache_target_file=os.path.join(canonical_cache_dir, target_base),
+                                image_format=raw_job.image_format,
+                                styles_path=loc_styles,
+                                utils_path=loc_utils,
+                                project_root=abs_in,
+                                no_cache_global=no_cache,
+                                no_cache_block=(not raw_job.read_cache and not no_cache),
+                            )
+                        )
+            prerender_document_blocks(jobs, cache=cache, workers=workers)
+
+        total_files = len(all_disp_names)
+        name_width = max((len(n) for n in all_disp_names), default=0)
+        image_width = len(str(max(max_blocks, 0)))
+        global_step = 0
+        generated_paths: dict[str, str] = {}
+
+        for lang in ordered_langs:
+            rel_files = locale_files[lang]
+            loc_styles, loc_utils = locale_styles_utils[lang]
+            lang_cfg = get_language_config(lang)
+            processor = DrawlibBlockProcessor(
+                styles_path=loc_styles,
+                utils_path=loc_utils,
+                no_cache=no_cache,
+                cache=cache,
+                project_root=abs_in,
+            )
+
+            chapter_anchors: dict[str, str] = {}
+            ordered_anchors: list[str] = []
+            for c_idx, rel_path in enumerate(rel_files, start=1):
+                rel_stem, _ = os.path.splitext(rel_path)
+                stem_base = os.path.basename(rel_stem)
+                slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", stem_base).strip("-").lower() or f"notebook-{c_idx}"
+                anchor_id = f"chapter-{c_idx}-{slug}"
+                ordered_anchors.append(anchor_id)
+                chapter_anchors[rel_path] = anchor_id
+                chapter_anchors[f"{rel_stem}.html"] = anchor_id
+                chapter_anchors[f"{rel_stem}.ipynb"] = anchor_id
+                chapter_anchors.setdefault(os.path.basename(rel_path), anchor_id)
+                chapter_anchors.setdefault(f"{stem_base}.md", anchor_id)
+                chapter_anchors.setdefault(f"{stem_base}.html", anchor_id)
+                chapter_anchors.setdefault(f"{stem_base}.ipynb", anchor_id)
+
+            chapters_html: list[str] = []
+            toc_entries: list[tuple[str, str]] = []
+
+            for c_idx, (rel_path, anchor_id) in enumerate(zip(rel_files, ordered_anchors), start=1):
+                global_step += 1
+                src_abs = os.path.join(abs_in, lang, *rel_path.split("/"))
+                rel_stem, _ = os.path.splitext(rel_path)
+                render_dest_dir = os.path.dirname(os.path.join(render_root_abs, lang, f"{rel_stem}.html"))
+                shared_dir = os.path.join(render_root_abs, "images", *rel_stem.split("/"))
+                canonical_cache_dir = os.path.join(cache_target_root, *rel_stem.split("/"))
+                doc_base_name = os.path.basename(rel_stem)
+
+                with open(src_abs, "r", encoding="utf-8") as f:
+                    content = f.read()
+
+                validate_markdown_links(src_abs, content)
+                validate_markdown_images(src_abs, content)
+
+                nb_title = extract_title(content, os.path.basename(src_abs))
+                toc_entries.append((anchor_id, nb_title))
+
+                segments = parse_notebook_segments(
+                    content,
+                    doc_base_name=doc_base_name,
+                    output_dir=render_dest_dir,
+                    shared_images_dir=shared_dir,
+                    default_format="png",
+                    default_drawlib_cell_mode=jupyter_cfg.drawlib_cell_mode,
+                    require_file=True,
+                )
+
+                md_drawlib_count = sum(
+                    1 for s in segments if s.kind == "drawlib" and s.cell_mode == "markdown"
+                )
+                progress = FileBuildProgress(
+                    global_step,
+                    total_files,
+                    file_name=f"/{lang}/{rel_path}",
+                    name_width=name_width,
+                    image_width=image_width,
+                )
+                progress.update(0, md_drawlib_count, done=False)
+
+                _render_markdown_mode_drawlib_segments(
+                    segments,
+                    processor=processor,
+                    source_abs=src_abs,
+                    progress=progress,
+                    cache_images_dir=canonical_cache_dir,
+                    static_frame=static_frame,
+                )
+
+                exec_result: NotebookExecutionResult | None = None
+                if jupyter_cfg.execute:
+                    exec_result = execute_notebook_cells(
+                        segments,
+                        source_path=src_abs,
+                        styles_path=loc_styles,
+                        utils_path=loc_utils,
+                        project_root=abs_in,
+                        doc_base_name=doc_base_name,
+                        output_dir=None,
+                    )
+
+                progress.update(md_drawlib_count, md_drawlib_count, done=True)
+
+                nb_body_html = render_notebook_body_html(
+                    segments,
+                    execution_result=exec_result,
+                    include_toolbar=False,
+                    for_pdf=True,
+                    source_dir=os.path.dirname(src_abs),
+                    project_root=abs_in,
+                )
+                current_rel_dir = os.path.dirname(rel_path)
+                nb_body_html = _rewrite_jupyter_pdf_chapter_links(
+                    nb_body_html,
+                    chapter_anchors,
+                    current_rel_dir,
+                )
+
+                break_style = (
+                    ' style="page-break-before: always; break-before: page;"'
+                    if (page_break and c_idx > 1)
+                    else ""
+                )
+                esc_anchor = html.escape(anchor_id, quote=True)
+                chapters_html.append(
+                    f'<section id="{esc_anchor}" class="pdf-chapter jupyter-pdf-chapter"{break_style}>\n'
+                    f"{nb_body_html}\n"
+                    "</section>"
+                )
+
+            resolved_title = (
+                (title.strip() if title else "")
+                or manifest.project.title.strip()
+                or (toc_entries[0][1] if toc_entries else "")
+                or "Drawlib Notebooks"
+            )
+            body_parts: list[str] = []
+            if generate_index and toc_entries:
+                cover_html = _build_jupyter_pdf_cover_html(
+                    report_title=resolved_title,
+                    description=resolve_localized_description(manifest, lang),
+                    toc_title=lang_cfg.toc_title,
+                    toc_entries=toc_entries,
+                    page_break=page_break,
+                )
+                body_parts.append(cover_html)
+            body_parts.extend(chapters_html)
+            combined_body = "\n\n".join(body_parts)
+
+            composed_css = _compose_jupyter_pdf_css(abs_in, manifest.project.style, lang=lang)
+            full_html = render_pdf_document(
+                body_html=combined_body,
+                title=resolved_title,
+                template_path=None,
+                lang=lang,
+                css_content_override=composed_css,
+                body_class="pdf-document jupyter-pdf-document",
+            )
+
+            dest_abs = resolve_multi_locale_dest(default_parent, base_name, output_file, lang, ".pdf")
+            os.makedirs(os.path.dirname(dest_abs), exist_ok=True)
+            export_html_to_pdf(full_html, dest_abs, timestamp=timestamp)
+            generated_paths[lang] = dest_abs
+
+    return generated_paths[i18n_cfg.default_lang]
+
+
+def build_single_jupyter_pdf(
+    src_abs: str,
+    output_file: str | None = None,
+    *,
+    manifest: ProjectManifest,
+    proj_root: str,
+    lang: str,
+    title: str | None = None,
+    page_break: bool = True,
+    generate_index: bool = False,
+    styles_path: str | None = None,
+    utils_path: str | None = None,
+    no_cache: bool = False,
+    timestamp: bool = False,
+    static_frame: Literal["first", "last"] | int = "last",
+) -> str:
+    """Compile a single Markdown notebook inside a ``jupyter`` project into a PDF report."""
+    with open(src_abs, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    validate_markdown_links(src_abs, content)
+    validate_markdown_images(src_abs, content)
+
+    search_dir = os.path.dirname(src_abs)
+    loc_styles, loc_utils = resolve_styles_and_utils(search_dir, styles_path, utils_path)
+    jupyter_cfg = manifest.jupyter or JupyterConfig()
+    doc_base_name = os.path.splitext(os.path.basename(src_abs))[0]
+    nb_title = extract_title(content, os.path.basename(src_abs))
+
+    if output_file:
+        if os.path.isdir(output_file) or output_file.endswith((os.sep, "/")):
+            dest_abs = os.path.abspath(os.path.join(output_file, f"{doc_base_name}.pdf"))
+        else:
+            dest_abs = os.path.abspath(output_file)
+    else:
+        dest_abs = os.path.join(search_dir, f"{doc_base_name}.pdf")
+
+    with tempfile.TemporaryDirectory(prefix="drawlib_jupyter_pdf_single_") as tmp_dir:
+        canonical_cache_dir = os.path.join(os.path.dirname(dest_abs), f"{doc_base_name}_pdf_images")
+        segments = parse_notebook_segments(
+            content,
+            doc_base_name=doc_base_name,
+            output_dir=tmp_dir,
+            default_format="png",
+            default_drawlib_cell_mode=jupyter_cfg.drawlib_cell_mode,
+            require_file=True,
+        )
+        processor = DrawlibBlockProcessor(
+            styles_path=loc_styles,
+            utils_path=loc_utils,
+            no_cache=no_cache,
+            project_root=proj_root,
+        )
+        _render_markdown_mode_drawlib_segments(
+            segments,
+            processor=processor,
+            source_abs=src_abs,
+            cache_images_dir=canonical_cache_dir,
+            static_frame=static_frame,
+        )
+
+        exec_result: NotebookExecutionResult | None = None
+        if jupyter_cfg.execute:
+            exec_result = execute_notebook_cells(
+                segments,
+                source_path=src_abs,
+                styles_path=loc_styles,
+                utils_path=loc_utils,
+                project_root=proj_root,
+                doc_base_name=doc_base_name,
+                output_dir=None,
+            )
+
+        nb_body_html = render_notebook_body_html(
+            segments,
+            execution_result=exec_result,
+            include_toolbar=False,
+            for_pdf=True,
+            source_dir=search_dir,
+            project_root=proj_root,
+        )
+
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", doc_base_name).strip("-").lower() or "notebook-1"
+    anchor_id = f"chapter-1-{slug}"
+    esc_anchor = html.escape(anchor_id, quote=True)
+    chapter_section = f'<section id="{esc_anchor}" class="pdf-chapter jupyter-pdf-chapter">\n{nb_body_html}\n</section>'
+
+    resolved_title = (
+        (title.strip() if title else "")
+        or nb_title
+        or manifest.project.title.strip()
+        or "Drawlib Notebook"
+    )
+    body_parts: list[str] = []
+    if generate_index:
+        lang_cfg = get_language_config(lang)
+        cover_title = (title.strip() if title else "") or manifest.project.title.strip() or nb_title
+        body_parts.append(
+            _build_jupyter_pdf_cover_html(
+                report_title=cover_title,
+                description=resolve_localized_description(manifest, lang),
+                toc_title=lang_cfg.toc_title,
+                toc_entries=[(anchor_id, nb_title)],
+                page_break=page_break,
+            )
+        )
+    body_parts.append(chapter_section)
+    combined_body = "\n\n".join(body_parts)
+
+    composed_css = _compose_jupyter_pdf_css(proj_root, manifest.project.style, lang=lang)
+    full_html = render_pdf_document(
+        body_html=combined_body,
+        title=resolved_title,
+        template_path=None,
+        lang=lang,
+        css_content_override=composed_css,
+        body_class="pdf-document jupyter-pdf-document",
+    )
+
+    os.makedirs(os.path.dirname(dest_abs), exist_ok=True)
+    export_html_to_pdf(full_html, dest_abs, timestamp=timestamp)
+    return dest_abs

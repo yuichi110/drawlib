@@ -689,16 +689,21 @@ def _resolve_confined_local_image(
     if not clean_path:
         return None
 
-    joined = os.path.normpath(os.path.join(source_dir, clean_path))
-    real_target = os.path.realpath(joined)
     confine_root = os.path.realpath(project_root) if project_root else os.path.realpath(source_dir)
-    try:
-        common = os.path.commonpath([confine_root, real_target])
-    except ValueError:
-        return None
-    if common != confine_root or not os.path.isfile(real_target):
-        return None
-    return real_target
+    candidate_bases = [source_dir]
+    if project_root and os.path.realpath(project_root) != os.path.realpath(source_dir):
+        candidate_bases.append(project_root)
+
+    for base_dir in candidate_bases:
+        joined = os.path.normpath(os.path.join(base_dir, clean_path))
+        real_target = os.path.realpath(joined)
+        try:
+            common = os.path.commonpath([confine_root, real_target])
+        except ValueError:
+            continue
+        if common == confine_root and os.path.isfile(real_target):
+            return real_target
+    return None
 
 
 def _inline_local_markdown_images(
@@ -913,10 +918,62 @@ def write_ipynb_file(ipynb_dict: dict[str, Any], output_path: str) -> None:
         f.write("\n")
 
 
-def _render_drawlib_markdown_figure_html(seg: NotebookSegment) -> str:
+_HTML_CODE_BLOCK_RE = re.compile(r"(?is)<pre\b[^>]*>.*?</pre>|<code\b[^>]*>.*?</code>")
+_HTML_DETAILS_OPEN_TAG_RE = re.compile(r"<details\b([^>]*)>", re.IGNORECASE)
+_HTML_OPEN_ATTR_RE = re.compile(r"(?:^|\s)open(?:\s*=|\s|$)", re.IGNORECASE)
+
+
+def expand_markdown_details_tags(html_fragment: str) -> str:
+    """Add the ``open`` attribute to collapsible ``<details>`` tags outside code blocks.
+
+    Drawlib's own ``drawlib-code-details`` / ``drawlib-code-fold`` containers are
+    deliberately excluded so diagram source folds remain collapsed/omitted while
+    notebook author ``<details>`` sections are expanded for static PDF readers.
+
+    Args:
+        html_fragment: Rendered HTML body snippet from Markdown prose.
+
+    Returns:
+        str: HTML snippet with non-Drawlib ``<details>`` tags marked ``open``.
+    """
+    if "<details" not in html_fragment.lower():
+        return html_fragment
+
+    protected: list[str] = []
+
+    def _mask_code(match: re.Match[str]) -> str:
+        idx = len(protected)
+        protected.append(match.group(0))
+        return f"__DRAWLIB_DETAILS_CODE_MASK_{idx}__"
+
+    def _open_details(match: re.Match[str]) -> str:
+        raw_attrs = match.group(1) or ""
+        attrs_lower = raw_attrs.lower()
+        if "drawlib-code-details" in attrs_lower or "drawlib-code-fold" in attrs_lower:
+            return match.group(0)
+        if _HTML_OPEN_ATTR_RE.search(raw_attrs):
+            return match.group(0)
+        return f"<details{raw_attrs} open>"
+
+    masked = _HTML_CODE_BLOCK_RE.sub(_mask_code, html_fragment)
+    expanded = _HTML_DETAILS_OPEN_TAG_RE.sub(_open_details, masked)
+    for idx, original in enumerate(protected):
+        expanded = expanded.replace(f"__DRAWLIB_DETAILS_CODE_MASK_{idx}__", original)
+    return expanded
+
+
+def _render_drawlib_markdown_figure_html(
+    seg: NotebookSegment,
+    *,
+    for_pdf: bool = False,
+) -> str:
     """Render a ``cell=markdown`` Drawlib diagram block into HTML figure + optional code fold/show."""
     opts = seg.drawlib_options or DrawlibBlockOptions()
-    esc_src = html.escape(seg.rel_img_path, quote=True)
+    if for_pdf and seg.target_img_path:
+        data_uri = _encode_image_file_as_data_uri(seg.target_img_path)
+        esc_src = html.escape(data_uri if data_uri is not None else seg.rel_img_path, quote=True)
+    else:
+        esc_src = html.escape(seg.rel_img_path, quote=True)
     esc_alt = html.escape(opts.caption or os.path.basename(seg.rel_img_path), quote=True)
 
     style_parts: list[str] = []
@@ -927,27 +984,30 @@ def _render_drawlib_markdown_figure_html(seg: NotebookSegment) -> str:
     style_attr = f' style="{" ".join(style_parts)}"' if style_parts else ""
 
     align_cls = f" align-{opts.align}" if opts.align in {"left", "center", "right"} else " align-center"
+    loading_attr = "" if for_pdf else ' loading="lazy"'
     fig_parts = [
         f'<figure class="drawlib-image drawlib-figure{align_cls}">',
-        f'  <img src="{esc_src}" alt="{esc_alt}"{style_attr} loading="lazy">',
+        f'  <img src="{esc_src}" alt="{esc_alt}"{style_attr}{loading_attr}>',
     ]
     if opts.caption:
         fig_parts.append(f'  <figcaption class="drawlib-caption">{html.escape(opts.caption)}</figcaption>')
     fig_parts.append("</figure>")
 
-    if opts.code in {"show", "fold"}:
+    if opts.code == "show":
         highlighted = pygments_highlight(seg.source, "python")
         code_inner = highlighted if highlighted else html.escape(seg.source)
         code_block = f'<pre><code class="language-python">{code_inner}</code></pre>'
-        if opts.code == "fold":
-            fig_parts.append(
-                '<details class="drawlib-code-details drawlib-code-fold">\n'
-                "  <summary>View Drawlib Python Code</summary>\n"
-                f"  {code_block}\n"
-                "</details>"
-            )
-        else:
-            fig_parts.append(f'<div class="drawlib-code-show">{code_block}</div>')
+        fig_parts.append(f'<div class="drawlib-code-show">{code_block}</div>')
+    elif opts.code == "fold" and not for_pdf:
+        highlighted = pygments_highlight(seg.source, "python")
+        code_inner = highlighted if highlighted else html.escape(seg.source)
+        code_block = f'<pre><code class="language-python">{code_inner}</code></pre>'
+        fig_parts.append(
+            '<details class="drawlib-code-details drawlib-code-fold">\n'
+            "  <summary>View Drawlib Python Code</summary>\n"
+            f"  {code_block}\n"
+            "</details>"
+        )
 
     return "\n".join(fig_parts)
 
@@ -958,6 +1018,10 @@ def render_notebook_body_html(
     execution_result: NotebookExecutionResult | None = None,
     ipynb_href: str = "",
     colab_url: str = "",
+    include_toolbar: bool = True,
+    for_pdf: bool = False,
+    source_dir: str | None = None,
+    project_root: str | None = None,
 ) -> str:
     """Render notebook segments and dry-run outputs into a Jupyter/Colab-style HTML body.
 
@@ -966,36 +1030,42 @@ def render_notebook_body_html(
         execution_result: Optional dry-run execution results for code cells.
         ipynb_href: Relative href to the companion ``.ipynb`` file for download button.
         colab_url: Optional ``Open in Colab`` URL.
+        include_toolbar: Whether to include the top Colab/download/status toolbar. Defaults to True.
+        for_pdf: If True, inline images as Base64 Data URIs without ``loading="lazy"``, omit
+            ``drawlib`` ``code=fold`` blocks, and expand Markdown ``<details>`` sections.
+        source_dir: Optional source Markdown directory for inlining local images when ``for_pdf=True``.
+        project_root: Optional project root directory for local image path confinement.
 
     Returns:
-        str: HTML body string containing the notebook action toolbar and cells.
+        str: HTML body string containing the notebook cells (and optional action toolbar).
     """
     parts: list[str] = ['<div class="jupyter-notebook">']
 
     # Top Notebook Action Toolbar
-    toolbar_items: list[str] = []
-    if colab_url:
-        esc_colab = html.escape(colab_url, quote=True)
-        toolbar_items.append(
-            f'<a class="nb-btn nb-btn-colab" href="{esc_colab}" target="_blank" rel="noopener noreferrer">'
-            f'<img src="{_COLAB_BADGE_DATA_URI}" alt="Open In Colab">'
-            "</a>"
-        )
-    if ipynb_href:
-        esc_ipynb = html.escape(ipynb_href, quote=True)
-        esc_dl_name = html.escape(os.path.basename(ipynb_href), quote=True)
-        toolbar_items.append(
-            f'<a class="nb-btn nb-btn-download" href="{esc_ipynb}" download="{esc_dl_name}">'
-            "⬇ Download .ipynb"
-            "</a>"
-        )
-    if execution_result is not None and execution_result.executed_cell_count > 0:
-        cnt = execution_result.executed_cell_count
-        label = "cell" if cnt == 1 else "cells"
-        toolbar_items.append(f'<span class="nb-status-pill">✓ Dry-Run Verified ({cnt} {label})</span>')
+    if include_toolbar:
+        toolbar_items: list[str] = []
+        if colab_url:
+            esc_colab = html.escape(colab_url, quote=True)
+            toolbar_items.append(
+                f'<a class="nb-btn nb-btn-colab" href="{esc_colab}" target="_blank" rel="noopener noreferrer">'
+                f'<img src="{_COLAB_BADGE_DATA_URI}" alt="Open In Colab">'
+                "</a>"
+            )
+        if ipynb_href:
+            esc_ipynb = html.escape(ipynb_href, quote=True)
+            esc_dl_name = html.escape(os.path.basename(ipynb_href), quote=True)
+            toolbar_items.append(
+                f'<a class="nb-btn nb-btn-download" href="{esc_ipynb}" download="{esc_dl_name}">'
+                "⬇ Download .ipynb"
+                "</a>"
+            )
+        if execution_result is not None and execution_result.executed_cell_count > 0:
+            cnt = execution_result.executed_cell_count
+            label = "cell" if cnt == 1 else "cells"
+            toolbar_items.append(f'<span class="nb-status-pill">✓ Dry-Run Verified ({cnt} {label})</span>')
 
-    if toolbar_items:
-        parts.append('  <div class="nb-toolbar">\n    ' + "\n    ".join(toolbar_items) + "\n  </div>")
+        if toolbar_items:
+            parts.append('  <div class="nb-toolbar">\n    ' + "\n    ".join(toolbar_items) + "\n  </div>")
 
     md_html_chunks: list[str] = []
     exec_counter = 0
@@ -1010,11 +1080,23 @@ def render_notebook_body_html(
 
     for seg_idx, seg in enumerate(segments):
         if seg.kind == "markdown":
-            md_html_chunks.append(parse_markdown_to_html(seg.source))
+            md_src = (
+                _inline_local_markdown_images(
+                    seg.source,
+                    source_dir=source_dir,
+                    project_root=project_root,
+                )
+                if for_pdf
+                else seg.source
+            )
+            rendered_md = parse_markdown_to_html(md_src)
+            if for_pdf:
+                rendered_md = expand_markdown_details_tags(rendered_md)
+            md_html_chunks.append(rendered_md)
             continue
 
         if seg.kind == "drawlib" and seg.cell_mode == "markdown":
-            md_html_chunks.append(_render_drawlib_markdown_figure_html(seg))
+            md_html_chunks.append(_render_drawlib_markdown_figure_html(seg, for_pdf=for_pdf))
             continue
 
         _flush_md_html()
@@ -1025,9 +1107,45 @@ def render_notebook_body_html(
         prompt_num = str(cell_out.execution_count) if cell_out is not None else str(exec_counter)
 
         hl_code = pygments_highlight(cell_code, "python") or html.escape(cell_code)
+        code_line_count = cell_code.count("\n") + 1
+
+        fig_sources: list[str] = []
+        if cell_out is not None:
+            if for_pdf:
+                for png_bytes in cell_out.figures:
+                    b64_png = base64.b64encode(png_bytes).decode("ascii")
+                    fig_sources.append(f"data:image/png;base64,{b64_png}")
+            else:
+                fig_sources = list(cell_out.figure_rel_paths)
+
+        has_output = cell_out is not None and bool(
+            cell_out.stdout or cell_out.result_repr is not None or fig_sources
+        )
+        out_text_lines = 0
+        if has_output and cell_out is not None:
+            if cell_out.stdout:
+                out_text_lines += cell_out.stdout.count("\n") + 1
+            if cell_out.result_repr is not None:
+                out_text_lines += cell_out.result_repr.count("\n") + 1
+
+        is_input_compact = code_line_count <= 20
+        is_output_compact = has_output and (
+            (len(fig_sources) == 0 and out_text_lines <= 18)
+            or (len(fig_sources) == 1 and out_text_lines <= 6)
+        )
+        is_cell_compact = code_line_count <= 8 and (
+            not has_output
+            or (len(fig_sources) == 0 and out_text_lines <= 10)
+            or (len(fig_sources) == 1 and out_text_lines <= 4)
+        )
+
+        cell_cls = "nb-cell nb-code-cell nb-code-cell-compact" if is_cell_compact else "nb-cell nb-code-cell"
+        input_cls = "nb-input nb-input-compact" if is_input_compact else "nb-input"
+        output_cls = "nb-output nb-output-compact" if is_output_compact else "nb-output"
+
         cell_lines = [
-            '  <div class="nb-cell nb-code-cell">',
-            '    <div class="nb-input">',
+            f'  <div class="{cell_cls}">',
+            f'    <div class="{input_cls}">',
             f'      <div class="nb-prompt nb-in-prompt">In [{prompt_num}]:</div>',
             '      <div class="nb-code-area">',
             f'        <pre><code class="language-python">{hl_code}</code></pre>',
@@ -1035,8 +1153,8 @@ def render_notebook_body_html(
             "    </div>",
         ]
 
-        if cell_out is not None and (cell_out.stdout or cell_out.result_repr is not None or cell_out.figure_rel_paths):
-            cell_lines.append('    <div class="nb-output">')
+        if has_output and cell_out is not None:
+            cell_lines.append(f'    <div class="{output_cls}">')
             cell_lines.append(f'      <div class="nb-prompt nb-out-prompt">Out [{prompt_num}]:</div>')
             cell_lines.append('      <div class="nb-output-area">')
             if cell_out.stdout:
@@ -1045,8 +1163,8 @@ def render_notebook_body_html(
             if cell_out.result_repr is not None:
                 esc_repr = html.escape(cell_out.result_repr)
                 cell_lines.append(f'        <pre class="nb-execute-result">{esc_repr}</pre>')
-            for fig_rel in cell_out.figure_rel_paths:
-                esc_fig = html.escape(fig_rel, quote=True)
+            for fig_src in fig_sources:
+                esc_fig = html.escape(fig_src, quote=True)
                 cell_lines.append(
                     f'        <div class="nb-output-figure"><img src="{esc_fig}" alt="Output [{prompt_num}]"></div>'
                 )

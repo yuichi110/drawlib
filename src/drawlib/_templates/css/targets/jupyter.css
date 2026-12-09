@@ -296,3 +296,95 @@ details.drawlib-code-fold pre {
         margin-left: 0;
     }
 }
+
+/* Print & PDF Styles for Jupyter Notebooks */
+@media print {
+    .sidebar,
+    .top-bar,
+    .nb-toolbar,
+    details.drawlib-code-details,
+    details.drawlib-code-fold {
+        display: none !important;
+    }
+
+    .doc-layout {
+        display: block;
+        min-height: auto;
+    }
+
+    .content-wrapper {
+        display: block;
+    }
+
+    .main-content {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .jupyter-notebook {
+        display: block;
+        margin-bottom: 0;
+    }
+
+    .nb-cell {
+        display: block;
+        margin-bottom: 0.95rem;
+    }
+
+    .nb-code-cell,
+    .nb-cell-code {
+        overflow: visible !important;
+        box-shadow: none !important;
+    }
+
+    .nb-code-cell-compact,
+    .nb-input-compact,
+    .nb-output-compact {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .nb-prompt {
+        flex: 0 0 5.1rem;
+        padding: 0.65rem 0.5rem;
+        font-size: 0.7rem;
+        white-space: nowrap;
+    }
+
+    .nb-code-area pre,
+    .nb-source pre,
+    .nb-stream-stdout,
+    .nb-stream,
+    .nb-execute-result {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow: visible !important;
+    }
+
+    .drawlib-figure,
+    .nb-output-figure {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+    }
+
+    .nb-markdown-cell details:not(.drawlib-code-details):not(.drawlib-code-fold) {
+        margin: 0.85rem 0;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--rtd-border-color);
+        border-left: 3px solid var(--rtd-brand-color);
+        border-radius: 6px;
+        background-color: var(--rtd-surface-bg);
+        overflow: visible !important;
+    }
+
+    .nb-markdown-cell details:not(.drawlib-code-details):not(.drawlib-code-fold) > summary {
+        display: list-item !important;
+        font-weight: 600;
+        color: var(--rtd-heading-color);
+        margin-bottom: 0.45rem;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+}

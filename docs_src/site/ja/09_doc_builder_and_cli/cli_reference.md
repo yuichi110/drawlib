@@ -979,17 +979,18 @@ drawlib build markdown docs_src/ -o docs/ [OPTIONS]
 - **上書き保護**: ソースファイルのインプレース上書き（`src_abs == dest_abs`）は拒否されます。必ずソースとは別の出力ディレクトリ（例: `docs/` や `docs_markdown/`）を指定してください。
 
 ### 4.3 `drawlib build pdf`
-Playwright 経由のヘッドレス Chromium を使用し、複数の Markdown 章ディレクトリ、単一の Markdown ファイル、または 16:9 スライドデッキを高精細なベクター PDF へ結合・出力します（`chromium-headless-shell` は初回実行時に自動インストールされるほか、`drawlib cache download --browser` で事前ダウンロード可能です）。
+Playwright 経由のヘッドレス Chromium を使用し、Markdown 章ディレクトリ（`doc`）、16:9 スライドデッキ（`slide`）、Jupyter ノートブックレポート（`jupyter`：ASCII 昇順結合・1 ページ目自動目次・Markdown `<details>` 自動展開・`drawlib code=fold` 非展開）、または単一の Markdown ファイルを、高精細なベクター PDF へ結合・出力します（`chromium-headless-shell` は初回実行時に自動インストールされるほか、`drawlib cache download --browser` で事前ダウンロード可能です）。
 
 ```bash
 drawlib build pdf doc_src/ -o report.pdf --toc --page-break
+drawlib build pdf jupyter_src/ -o jupyter.pdf
 ```
 
 | オプション | 短縮形 | デフォルト値 | 説明 |
 |---|---|---|---|
-| `--output` | `-o` | `<base>_<lang>.pdf` | 出力先 PDF ファイルパス（`doc` / `slide` ディレクトリ指定時はロケール別に `<base>_<lang>.pdf` を出力）。 |
-| `--title` | | H1 見出しから自動抽出 | 表紙およびランニングヘッダーに表示されるドキュメント全体のタイトル。 |
-| `--generate-index` | `--toc` | `False` | 1 番目の章（`00_cover.md`）と 2 番目の章の間に自動生成された目次（TOC）を挿入します。 |
+| `--output` | `-o` | `<base>_<lang>.pdf` | 出力先 PDF ファイルパス（`doc` / `slide` / `jupyter` ディレクトリ指定時はロケール別に `<base>_<lang>.pdf` を出力）。 |
+| `--title` | | `[project].title` / H1 見出しから自動抽出 | 表紙およびランニングヘッダーに表示されるドキュメント全体のタイトル。 |
+| `--generate-index` / `--no-generate-index` | `--toc` | `jupyter` は `True`、`doc` は `False` | 自動生成された目次（TOC）を挿入します（`jupyter` は 1 ページ目に自動目次を生成、`doc` は 1 番目と 2 番目の章の間に挿入）。 |
 | `--page-break` / `--no-page-break` | | `True` | 各章の間に CSS 改ページ（`page-break-before: always`）を挿入します。 |
 | `--styles` / `--utils` | `-s` / `-u` | 自動解決 | `styles.py` および `utils.py` へのパス。 |
 | `--no-cache` | | `False` | `.drawlib/cache.db` をバイパスし、すべての図解を再レンダリングします。 |

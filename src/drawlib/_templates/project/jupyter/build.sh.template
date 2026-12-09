@@ -9,6 +9,9 @@ echo "=== Building Jupyter HTML Preview (with bundled .ipynb) ==="
 echo "=== Building Standalone Jupyter Notebooks (.ipynb only) ==="
 "$SCRIPT_DIR/build_jupyter.sh"
 
+echo "=== Building Jupyter PDF Report ==="
+"$SCRIPT_DIR/build_pdf.sh"
+
 echo "=== Extracting Diagram Images ==="
 "$SCRIPT_DIR/build_image.sh"
 

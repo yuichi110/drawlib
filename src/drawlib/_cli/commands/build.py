@@ -221,7 +221,7 @@ def cmd_build_html(
 
 
 def _format_multi_locale_build_summary(input_path: str, output: str | None, default_out: str, ext: str) -> str:
-    """Return comma-separated paths for all locales when building a doc or slide directory."""
+    """Return comma-separated paths for all locales when building a doc, slide, or jupyter directory."""
     import os  # noqa: PLC0415
 
     if not os.path.isdir(input_path):
@@ -231,7 +231,7 @@ def _format_multi_locale_build_summary(input_path: str, output: str | None, defa
 
     input_abs = os.path.abspath(input_path)
     manifest = load_project_manifest(input_abs)
-    if manifest is None or manifest.i18n is None or manifest.project.type not in {"doc", "slide"}:
+    if manifest is None or manifest.i18n is None or manifest.project.type not in {"doc", "slide", "jupyter"}:
         return default_out
 
     out_root, out_ext = os.path.splitext(default_out)
@@ -243,7 +243,12 @@ def _format_multi_locale_build_summary(input_path: str, output: str | None, defa
     dir_name = os.path.basename(input_abs.rstrip(os.sep))
     base_name = dir_name[:-4] if dir_name.endswith("_src") else dir_name
     if not base_name:
-        base_name = "slide" if manifest.project.type == "slide" else "document"
+        if manifest.project.type == "slide":
+            base_name = "slide"
+        elif manifest.project.type == "jupyter":
+            base_name = "jupyter"
+        else:
+            base_name = "document"
     default_parent = os.path.dirname(input_abs)
     paths = [resolve_multi_locale_dest(default_parent, base_name, output, lc, ext) for lc in manifest.i18n.langs]
     return ", ".join(paths)
@@ -255,7 +260,7 @@ def cmd_build_pdf(
         str,
         typer.Argument(
             metavar="INPUT",
-            help="Directory containing Markdown chapters, single Markdown file (.md), or slide presentation directory.",
+            help="Directory containing doc/slide/jupyter project, or a single Markdown (.md) / HTML file.",
         ),
     ],
     output: Annotated[
@@ -263,20 +268,23 @@ def cmd_build_pdf(
         typer.Option(
             "-o",
             "--output",
-            help="Output PDF file path (or base path/directory for doc/slide projects).",
+            help="Output PDF file path (or base path/directory for doc/slide/jupyter projects).",
         ),
     ] = None,
     page_break: Annotated[
         bool,
-        typer.Option("--page-break/--no-page-break", help="Insert CSS page breaks between merged chapters."),
+        typer.Option("--page-break/--no-page-break", help="Insert CSS page breaks between merged chapters/notebooks."),
     ] = True,
     generate_index: Annotated[
-        bool,
+        bool | None,
         typer.Option(
             "--generate-index/--no-generate-index",
-            help="Generate an index (Table of Contents) and insert it between the 1st and 2nd documents.",
+            help=(
+                "Generate a Table of Contents (doc: between 1st & 2nd chapters, default off; "
+                "jupyter: auto-generated on page 1 with [project].title, default on)."
+            ),
         ),
-    ] = False,
+    ] = None,
     title: Annotated[
         str | None,
         typer.Option("--title", help="Document title override for the merged PDF."),
@@ -309,7 +317,7 @@ def cmd_build_pdf(
         typer.Option("-w", "--workers", help=_WORKERS_HELP),
     ] = "auto",
 ) -> None:
-    """Compile Markdown chapters, single Markdown file, or slide deck into a print-ready vector PDF."""
+    """Compile a doc, slide, or jupyter project (or single Markdown/HTML file) into a print-ready vector PDF."""
     try:
         from drawlib._builder._common import parse_static_frame, resolve_build_workers  # noqa: PLC0415
         from drawlib._builder.doc_builder import build_pdf  # noqa: PLC0415

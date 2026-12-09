@@ -1,8 +1,8 @@
 # Jupyter・Colab ノートブックプロジェクトガイド (`drawlib init project jupyter`)
 
-`jupyter` スターターテンプレートは、Drawlib に **「コードとしての図解付き Jupyter Notebook & Google Colab（Illustrated Notebook as Code）」** をもたらします。Git diff が肥大化しやすい巨大な `.ipynb` JSON ファイルを直接手編集する代わりに、解説テキスト・アーキテクチャ図解（```` ```drawlib ````）・対話型 Python 演習セル（```` ```python ```` または ```` ```drawlib cell=code ````）をクリーンな Markdown（`jupyter_src/<lang>/**/*.md`）で記述し、単一の `drawlib.toml` と **インプロセス AI Dry-Run エンジン**による自動実行検証を経て、**単体 `.ipynb` ノートブック（`drawlib build jupyter` -> `jupyter_jupyter/`）**・**`.ipynb` 同梱の 2 カラム HTML プレビューサイト（`drawlib build html` -> `jupyter_html/`）**・**抽出図解画像（`drawlib build image` -> `jupyter_images/`）** の 3 ターゲットへ出力します。
+`jupyter` スターターテンプレートは、Drawlib に **「コードとしての図解付き Jupyter Notebook & Google Colab（Illustrated Notebook as Code）」** をもたらします。Git diff が肥大化しやすい巨大な `.ipynb` JSON ファイルを直接手編集する代わりに、解説テキスト・アーキテクチャ図解（```` ```drawlib ````）・対話型 Python 演習セル（```` ```python ```` または ```` ```drawlib cell=code ````）をクリーンな Markdown（`jupyter_src/<lang>/**/*.md`）で記述し、単一の `drawlib.toml` と **インプロセス AI Dry-Run エンジン**による自動実行検証を経て、**単体 `.ipynb` ノートブック（`drawlib build jupyter` -> `jupyter_jupyter/`）**・**`.ipynb` 同梱の 2 カラム HTML プレビューサイト（`drawlib build html` -> `jupyter_html/`）**・**顧客共有向けの結合レポート PDF（`drawlib build pdf` -> `jupyter_<lang>.pdf`）**・**抽出図解画像（`drawlib build image` -> `jupyter_images/`）** の 4 ターゲットへ出力します。
 
-```drawlib code=fold align=center file=project_jupyter_compilation_pipeline.png caption="Markdown ノートブックソースからインプロセス AI Dry-Run エンジンを経て単体 .ipynb・HTML プレビュー・抽出画像を生成するパイプライン"
+```drawlib code=fold align=center file=project_jupyter_compilation_pipeline.png caption="Markdown ノートブックソースからインプロセス AI Dry-Run エンジンを経て単体 .ipynb・HTML プレビュー・レポート PDF・抽出画像を生成するパイプライン"
 from drawlib.canvas import save, setup
 from drawlib.icons import phosphor
 from drawlib.lines import line
@@ -10,65 +10,62 @@ from drawlib.shapes import rectangle
 from drawlib.styles import Styles
 from drawlib.text import text
 
-setup(width=128, height=62)
+setup(width=132, height=66)
 
 # Left: Markdown Notebook Source
-rectangle((20.5, 31), width=33, height=52, style=Styles.Neutral.patch(shape_r=2.0))
-phosphor.file_code((10.0, 49.0), width=4.4, style=Styles.PrimaryBold)
-text((23.0, 49.0), "jupyter_src/<lang>/", style=Styles.DarkBold.patch(text_size=10.5))
+rectangle((20.5, 33), width=33, height=56, style=Styles.Neutral.patch(shape_r=2.0))
+phosphor.file_code((10.0, 52.0), width=4.4, style=Styles.PrimaryBold)
+text((23.0, 52.0), "jupyter_src/<lang>/", style=Styles.DarkBold.patch(text_size=10.5))
 text(
-    (20.5, 36.2),
+    (20.5, 38.0),
     "01_tutorial.md\n• Narrative + # H1 / ## H2\n• ```drawlib (diagram)\n• ```python (code cell)",
     style=Styles.Dark.patch(text_size=10.0),
 )
 rectangle(
-    (20.5, 13.5),
+    (20.5, 14.0),
     width=28.5,
-    height=8.2,
+    height=8.4,
     style=Styles.PrimaryNeutral.patch(shape_r=1.2),
     text="styles.py & drawlib.toml",
     text_style=Styles.DarkBold.patch(text_size=10.0),
 )
 
 # Middle: In-Process AI Dry-Run Engine
-line((37.0, 31), (43.5, 31), arrow_head="->", style=Styles.DarkBold)
-rectangle((61.0, 31), width=35, height=52, style=Styles.PrimaryFlat.patch(shape_r=2.0))
-phosphor.play_circle((49.0, 49.0), width=4.6, style=Styles.WhiteBold)
-text((63.5, 49.0), "AI Dry-Run Engine", style=Styles.WhiteBold.patch(text_size=10.6))
+line((37.0, 33), (43.5, 33), arrow_head="->", style=Styles.DarkBold)
+rectangle((61.0, 33), width=35, height=56, style=Styles.PrimaryFlat.patch(shape_r=2.0))
+phosphor.play_circle((49.0, 52.0), width=4.6, style=Styles.WhiteBold)
+text((63.5, 52.0), "AI Dry-Run Engine", style=Styles.WhiteBold.patch(text_size=10.6))
 text(
-    (61.0, 33.8),
-    "Sequential shared globals\n• Executes code cells\n• Captures stdout & expr\n• Captures show() / save()\n• Fails on Geometry Warn",
+    (61.0, 36.2),
+    "Sequential shared globals\n• Executes code cells\n• Captures stdout & expr\n• Captures show() / save()\n• Checks Geometry Warn",
     style=Styles.White.patch(text_size=10.0),
 )
 rectangle(
-    (61.0, 13.5),
+    (61.0, 14.0),
     width=29.5,
-    height=7.8,
+    height=8.4,
     style=Styles.White.patch(shape_r=1.2),
     text="--dry-run Verification",
     text_style=Styles.PrimaryBold.patch(text_size=10.0),
 )
 
-# Right: 3 Dedicated Build Targets
-line((78.5, 31), (82.5, 31), style=Styles.DarkBold)
-line((82.5, 13.0), (82.5, 49.0), style=Styles.DarkBold)
-for ty in (49.0, 31.0, 13.0):
-    line((82.5, ty), (87.0, ty), arrow_head="->", style=Styles.DarkBold)
+# Right: 4 Dedicated Build Targets
+line((78.5, 33), (83.0, 33), style=Styles.DarkBold)
+line((83.0, 11.2), (83.0, 54.8), style=Styles.DarkBold)
+for ty in (54.8, 40.3, 25.7, 11.2):
+    line((83.0, ty), (89.5, ty), arrow_head="->", style=Styles.DarkBold)
 
-rectangle((105.5, 49.0), width=37, height=15.0, style=Styles.PrimaryNeutral.patch(shape_r=1.6))
-phosphor.notebook((95.0, 52.2), width=3.8, style=Styles.PrimaryBold)
-text((108.5, 52.2), "build jupyter", style=Styles.DarkBold.patch(text_size=10.2))
-text((105.5, 45.2), "jupyter_jupyter/<lang>/*.ipynb\n.ipynb only (Drive + Colab)", style=Styles.Dark.patch(text_size=9.5))
-
-rectangle((105.5, 31.0), width=37, height=15.0, style=Styles.SecondaryNeutral.patch(shape_r=1.6))
-phosphor.globe((95.0, 34.2), width=3.8, style=Styles.PrimaryBold)
-text((108.5, 34.2), "build html", style=Styles.DarkBold.patch(text_size=10.2))
-text((105.5, 27.2), "jupyter_html/<lang>/*.html\nIn[n]/Out[n] + bundled .ipynb", style=Styles.Dark.patch(text_size=9.5))
-
-rectangle((105.5, 13.0), width=37, height=15.0, style=Styles.Neutral.patch(shape_r=1.6))
-phosphor.images((95.0, 16.2), width=3.8, style=Styles.PrimaryBold)
-text((108.5, 16.2), "build image", style=Styles.DarkBold.patch(text_size=10.2))
-text((105.5, 9.2), "jupyter_images/<stem>/*.png\nExtracted diagram assets", style=Styles.Dark.patch(text_size=9.5))
+targets = [
+    (54.8, "build jupyter", "jupyter_jupyter/<lang>/*.ipynb", Styles.PrimaryNeutral, phosphor.notebook),
+    (40.3, "build html", "jupyter_html/ (HTML + .ipynb)", Styles.SecondaryNeutral, phosphor.globe),
+    (25.7, "build pdf", "jupyter_<lang>.pdf (Client PDF)", Styles.PrimaryNeutral, phosphor.file_pdf),
+    (11.2, "build image", "jupyter_images/<stem>/*.png", Styles.Neutral, phosphor.images),
+]
+for ty, label, desc, box_style, icon_fn in targets:
+    rectangle((109.0, ty), width=39.0, height=12.4, style=box_style.patch(shape_r=1.6))
+    icon_fn((95.0, ty + 2.4), width=3.6, style=Styles.PrimaryBold)
+    text((99.0, ty + 2.4), label, style=Styles.DarkBold.patch(text_size=10.2, halign="left"))
+    text((109.0, ty - 2.6), desc, style=Styles.Dark.patch(text_size=9.5))
 
 save()
 ```
@@ -83,7 +80,7 @@ save()
 | :--- | :--- |
 | **Git Diff の肥大化**: Base64 画像データや実行カウンタの差分で PR レビューが困難になる。 | **クリーンな Markdown ソース (`jupyter_src/<lang>/*.md`)**: プレーンテキストの Markdown と ```` ```drawlib ```` / ```` ```python ```` ブロックで記述し、`.ipynb` と HTML は決定論的なビルド成果物として生成。 |
 | **セルの実行順序バグと古い出力**: 手動でセルを順不同に実行したままコミットすると、最初から実行した際にエラーになる。 | **インプロセス AI Dry-Run (`execute = true` / `--dry-run`)**: ビルド時に各ノートブックを先頭セルから順番に共有 `globals` 名前空間で自動実行し、例外や `[Geometry Warning]` があれば即座に検出。 |
-| **Web ドキュメントとノートブックの二重管理**: ブラウザ閲覧用の記事と Colab 用の `.ipynb` を別々に保守する手間が発生する。 | **単一 `drawlib.toml` からのマルチターゲット出力**: Google Drive / Colab 配布向けの単体 `.ipynb`（`drawlib build jupyter` -> `jupyter_jupyter/`）、`.ipynb` 同梱の 2 カラム HTML プレビュー（`drawlib build html` -> `jupyter_html/`）、抽出図解 PNG（`drawlib build image` -> `jupyter_images/`）を自在に出し分け可能。 |
+| **Web ドキュメント・ノートブック・レポートの多重管理**: ブラウザ記事・Colab ノート・顧客共有用 PDF を別々に保守する手間が発生する。 | **単一 `drawlib.toml` からのマルチターゲット出力**: Google Drive / Colab 配布向けの単体 `.ipynb`（`drawlib build jupyter` -> `jupyter_jupyter/`）、`.ipynb` 同梱の 2 カラム HTML プレビュー（`drawlib build html` -> `jupyter_html/`）、顧客共有向けの結合レポート PDF（`drawlib build pdf` -> `jupyter_<lang>.pdf`）、抽出図解 PNG（`drawlib build image` -> `jupyter_images/`）を自在に出し分け可能。 |
 | **多言語化の煩雑さ**: 日英などの複数言語で `.ipynb` ファイルを個別に同期・保守するのが難しい。 | **ネイティブ `[i18n]` 対応 (`-l en,ja`)**: 統一された `<src_dir>/<lang>/` 構造により、言語スイッチャー付き HTML とロケール別 `.ipynb` を一括生成。 |
 
 > **ライブショーケース & クローズド共有ガイド:** `type = "jupyter"` で構築された全 6 章の日英バイリンガル対話型ハンズオン教材を [`https://www.drawlib.com/jupyter/`](https://www.drawlib.com/jupyter/ja/) で実際に体験できます。また、Google Drive 経由で共有されている実例として [FastAPI 入門ハンズオン (Google Drive / Colab)](https://drive.google.com/drive/folders/1dPZ0bikr9EY2VXQX2OCHhL3He9jxX2kH?usp=drive_link) も公開されています。公開 GitHub リポジトリを使えない顧客共有・社内チーム配布向けに `.ipynb` のみを Google Drive へ同期し Google Colab で実行したい場合は、**[Google Drive + Colab 共有ガイド (`rclone`)](./jupyter_google_drive.md)** を参照してください。
@@ -104,12 +101,13 @@ uv run drawlib init project jupyter tutorials -l en,ja -s google
 # 高速 AI Dry-Run 検証 (全セルを順次実行し [Geometry Warning] を検査、ファイル出力なし):
 uv run drawlib build jupyter jupyter_src/ --dry-run
 
-# 全ターゲットを一括ビルド (jupyter_html/, jupyter_jupyter/, jupyter_images/):
+# 全ターゲットを一括ビルド (jupyter_html/, jupyter_jupyter/, jupyter_<lang>.pdf, jupyter_images/):
 ./jupyter_src/build.sh
 
 # 用途別に個別ビルド:
 ./jupyter_src/build_jupyter.sh   # -> jupyter_jupyter/<lang>/*.ipynb (単体 .ipynb のみ)
 ./jupyter_src/build_html.sh      # -> jupyter_html/ (2カラム HTML プレビュー + 同梱 .ipynb)
+./jupyter_src/build_pdf.sh       # -> jupyter_<lang>.pdf (顧客共有向けの結合 A4 レポート PDF)
 ./jupyter_src/build_image.sh     # -> jupyter_images/ (抽出図解 PNG)
 
 # 出力された HTML とバンドル済み .ipynb のリンク・アセット整合性をヘッドレス検証:
@@ -129,9 +127,10 @@ jupyter_src/
 ├── en/                        # ロケール別ノートブックソース (01_, 02_, ... の自然順でソート)
 │   ├── 01_sample_notebook.md  # ノートブック 1: Markdown 解説 + drawlib 図解 + python コードセル
 │   └── README.md              # 執筆ガイド (ノートブックのコンパイル対象からは自動除外)
-├── build.sh                   # マスタービルドスクリプト (build_html.sh, build_jupyter.sh, build_image.sh を実行)
+├── build.sh                   # マスタービルドスクリプト (build_html.sh, build_jupyter.sh, build_pdf.sh, build_image.sh を実行)
 ├── build_html.sh              # 2カラム HTML プレビュー + 同梱 .ipynb のビルド -> jupyter_html/
 ├── build_jupyter.sh           # 単体 .ipynb ノートブックのみのビルド -> jupyter_jupyter/
+├── build_pdf.sh               # 顧客共有向けの結合 A4 レポート PDF のビルド -> jupyter_<lang>.pdf
 ├── build_image.sh             # 埋め込み図解画像の抽出 -> jupyter_images/
 └── serve.sh                   # ローカル HTTP プレビューサーバー (drawlib serve jupyter_html/)
 ```
@@ -151,6 +150,8 @@ jupyter_html/                  # `drawlib build html` — 独自ドメインや�
 │   └── 01_sample_notebook.ipynb # 同一フォルダにバンドルされた実行可能 .ipynb (HTML から相対リンク)
 ├── images/                    # ロケール間で共有される図解画像アセット
 └── _assets/                   # 静的アセットおよび favicon
+
+jupyter_en.pdf                 # `drawlib build pdf` — 1ページ目自動目次＋章間改ページ付きの結合 A4 レポート PDF
 
 jupyter_images/                # `drawlib build image` — 抽出された図解画像
 └── 01_sample_notebook/
@@ -346,7 +347,7 @@ show()  # Jupyter / Colab 上でインライン表示され、drawlib build jupy
 
 ## 6. CLI ビルドターゲットとインプロセス AI Dry-Run 検証
 
-配信用途に応じて `drawlib build jupyter`・`drawlib build html`・`drawlib build image` を使い分けます。
+配信用途に応じて `drawlib build jupyter`・`drawlib build html`・`drawlib build pdf`・`drawlib build image` を使い分けます。
 
 ```bash
 # 1. 高速インプロセス AI Dry-Run (全セルを実行し [Geometry Warning] を検査、ファイル書き出しなし):
@@ -358,7 +359,12 @@ uv run drawlib build jupyter jupyter_src/ -o jupyter_jupyter/
 # 3. 2カラム HTML プレビュー + 同梱 .ipynb -> jupyter_html/ (Web サイト公開・ローカル確認向け):
 uv run drawlib build html jupyter_src/ -o jupyter_html/
 
-# 4. 埋め込み図解 PNG のみ抽出 -> jupyter_images/:
+# 4. 顧客共有向けの結合 A4 レポート PDF -> jupyter_<lang>.pdf:
+#    (1ページ目に [project].title と自動目次、ASCII 昇順のノート間改ページ、
+#     Markdown 内の <details> 自動展開、drawlib code=fold は非展開)
+uv run drawlib build pdf jupyter_src/ -o jupyter.pdf
+
+# 5. 埋め込み図解 PNG のみ抽出 -> jupyter_images/:
 uv run drawlib build image jupyter_src/ -o jupyter_images/
 ```
 

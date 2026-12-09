@@ -114,7 +114,7 @@ drawlib build COMMAND [ARGS]...
 | [`drawlib build image`](#drawlib-build-image) | `.py` 描画スクリプトから生成される単体 `.png`・`.webp`・`.gif`・`.jpg`・`.pdf` 画像。 |
 | [`drawlib build jupyter`](#drawlib-build-jupyter) | インプロセス AI ドライラン実行付きのインタラクティブ Jupyter Notebook（`.ipynb`）。 |
 | [`drawlib build markdown`](#drawlib-build-markdown) | `drawlib` コードフェンスを画像リンクへ置換したレンダリング済み Markdown ファイル群。 |
-| [`drawlib build pdf`](#drawlib-build-pdf) | Headless Chromium で組版される印刷対応ベクター PDF（`doc`・`.md`・`slide`）。 |
+| [`drawlib build pdf`](#drawlib-build-pdf) | Headless Chromium で組版される印刷対応ベクター PDF（`doc`・`slide`・`jupyter`・`.md`）。 |
 | [`drawlib build pptx`](#drawlib-build-pptx) | 編集可能な Microsoft PowerPoint（`.pptx`）ワイドスクリーン資料（`960×540 pt` 16:9）。 |
 | [`drawlib build slide`](#drawlib-build-slide) | スピーカーノートとアニメーションを備えたインタラクティブ 16:9 HTML スライドデッキ。 |
 
@@ -252,7 +252,7 @@ uv run drawlib build markdown doc_src -o doc_markdown -f png
 
 ## `cmd` drawlib build pdf
 
-Markdown チャプターディレクトリ（`doc` プロジェクト）、単一 Markdown ファイル、または 16:9 スライドディレクトリ（`slide` プロジェクト）を Playwright Headless Chromium で組版し、印刷対応のベクター PDF を生成します。`drawlib.toml` で `[project].type = "slide"` が検出された場合は自動的に 16:9 横向きスライド PDF モードで出力します。
+`doc`・`slide`・`jupyter` プロジェクトディレクトリ、または単一 Markdown／HTML ファイルを Playwright Headless Chromium で組版し、印刷対応のベクター PDF を生成します。`drawlib.toml` の `[project].type` に応じて、`"slide"` では 16:9 横向きスライド PDF、`"jupyter"` では結合レポート PDF（1 ページ目に `[project].title` と自動目次、ASCII 昇順のノートブック間改ページ、Markdown `<details>` 展開、`drawlib code=fold` 非展開）へ自動的に切り替わります。
 
 ```bash
 drawlib build pdf [OPTIONS] INPUT
@@ -262,14 +262,17 @@ uv run drawlib build pdf doc_src -o specification.pdf --generate-index
 
 # slide プロジェクトから 16:9 配布資料 PDF をビルド
 uv run drawlib build pdf slide_src -o presentation.pdf
+
+# jupyter プロジェクトから結合レポート PDF をビルド（1 ページ目自動目次＋章間改ページ）
+uv run drawlib build pdf jupyter_src -o report.pdf
 ```
 
 | 引数 / オプション | 型 | デフォルト | 説明 |
 | :--- | :--- | :--- | :--- |
-| `INPUT` | `str` *(必須)* | — | Markdown チャプターディレクトリ、単一 `.md` ファイル、または `slide` プロジェクトディレクトリ。 |
-| `-o, --output` | `str \| None` | `None` | 出力 PDF ファイルパス（多言語 `doc` / `slide` プロジェクトではベースパスまたはディレクトリ）。 |
-| `--page-break / --no-page-break` | `bool` | `True` | 結合される Markdown チャプター間に CSS 改ページを挿入します（`doc` モード）。 |
-| `--generate-index / --no-generate-index` | `bool` | `False` | 目次を生成して第 1 ドキュメントと第 2 ドキュメントの間に挿入します（`doc` モード）。 |
+| `INPUT` | `str` *(必須)* | — | `doc`・`slide`・`jupyter` プロジェクトディレクトリ、または単一 `.md`／`.html` ファイル。 |
+| `-o, --output` | `str \| None` | `None` | 出力 PDF ファイルパス（多言語 `doc` / `slide` / `jupyter` プロジェクトではベースパスまたはディレクトリ）。 |
+| `--page-break / --no-page-break` | `bool` | `True` | 結合される Markdown チャプター・ノートブック間に CSS 改ページを挿入します（`doc`・`jupyter`）。 |
+| `--generate-index / --no-generate-index` | `bool \| None` | `None` | 目次を生成します（`doc` 既定: `False`、第 1・2 章間に挿入／`jupyter` 既定: `True`、1 ページ目に `[project].title` と目次を自動生成）。 |
 | `--title` | `str \| None` | `None` | PDF メタデータに埋め込む文書タイトルを上書きします。 |
 | `-s, --styles` | `str \| None` | `None` | Python `styles.py` スクリプトのパス。 |
 | `-u, --utils` | `str \| None` | `None` | Python `utils.py` スクリプトのパス。 |

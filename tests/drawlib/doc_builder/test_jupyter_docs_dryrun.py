@@ -13,10 +13,11 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
-from drawlib.tools import build_html, build_jupyter
+from drawlib.tools import build_html, build_jupyter, build_pdf
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 JUPYTER_SRC_DIR = PROJECT_ROOT / "docs_src" / "jupyter"
@@ -82,3 +83,29 @@ def test_official_jupyter_docs_build_outputs(tmp_path: Path) -> None:
             assert html_path.is_file()
             html_text = html_path.read_text(encoding="utf-8")
             assert "nb-output-figure" in html_text, f"{html_path.name} missing rendered output figure in HTML"
+
+    # 3. Merged PDF report via build_pdf() (verify Page 1 Agenda + 6 chapters in ASCII order per locale)
+    captured_pdfs: dict[str, str] = {}
+
+    def _fake_pdf(html_content: str, output_path: str, timestamp: bool = False) -> None:
+        _ = timestamp
+        captured_pdfs[output_path] = html_content
+        Path(output_path).write_bytes(b"%PDF-1.4\n%mock\n")
+
+    with patch("drawlib._builder.doc_builder.compiler.jupyter.export_html_to_pdf", side_effect=_fake_pdf):
+        pdf_en = build_pdf(str(JUPYTER_SRC_DIR), str(tmp_path / "official_jupyter.pdf"), workers=1)
+
+    assert Path(pdf_en) == tmp_path / "official_jupyter_en.pdf"
+    pdf_ja = str(tmp_path / "official_jupyter_ja.pdf")
+    assert set(captured_pdfs.keys()) == {pdf_en, pdf_ja}
+    for lang, path_str, toc_heading in (
+        ("en", pdf_en, "<h2>Table of Contents</h2>"),
+        ("ja", pdf_ja, "<h2>目次</h2>"),
+    ):
+        html_body = captured_pdfs[path_str].split("<body", 1)[1]
+        assert "Drawlib Interactive Notebooks" in html_body, f"Missing project title in {lang} PDF"
+        assert toc_heading in html_body
+        assert html_body.count('class="pdf-chapter jupyter-pdf-chapter"') == 6
+        assert "drawlib-code-fold" not in html_body
+        assert 'loading="lazy"' not in html_body
+        assert "nb-toolbar" not in html_body

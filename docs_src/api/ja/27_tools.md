@@ -287,7 +287,7 @@ build_markdown(
 
 ## `def` build_pdf(input_path=None, output_file=None, *, ...)
 
-`doc` プロジェクトディレクトリ、`slide` プロジェクトディレクトリ、または単一 Markdown／HTML ファイルをヘッドレス Chromium（`playwright`）経由で印刷品質のベクター PDF へコンパイルします（プロジェクトビルド時はロケールごとに `<base>_<lang>.pdf` を出力）。
+`doc`・`slide`・`jupyter` プロジェクトディレクトリ、または単一 Markdown／HTML ファイルをヘッドレス Chromium（`playwright`）経由で印刷品質のベクター PDF へコンパイルします（プロジェクトビルド時はロケールごとに `<base>_<lang>.pdf` を出力）。
 
 ```python
 from drawlib.tools import build_pdf
@@ -299,7 +299,7 @@ build_pdf(
     input_dir: str | None = None,
     title: str | None = None,
     page_break: bool = True,
-    generate_index: bool = False,
+    generate_index: bool | None = None,
     styles_path: str | None = None,
     utils_path: str | None = None,
     no_cache: bool = False,
@@ -311,12 +311,12 @@ build_pdf(
 
 | パラメータ | 型 | デフォルト | 説明 |
 | :--- | :--- | :--- | :--- |
-| `input_path` | `str \| None` | `None` | `doc`／`slide` プロジェクトディレクトリ、または単一 `.md`／`.html` ファイルパス。 |
+| `input_path` | `str \| None` | `None` | `doc`・`slide`・`jupyter` プロジェクトディレクトリ、または単一 `.md`／`.html` ファイルパス。 |
 | `output_file` | `str \| None` | `None` | 出力 PDF パス（プロジェクトビルド時はベースパスまたは出力ディレクトリ）。 |
 | `input_dir` | `str \| None` | `None` | `input_path` のキーワードエイリアス。 |
-| `title` | `str \| None` | `None` | 文書またはプレゼンテーションタイトルの上書き指定。 |
-| `page_break` | `bool` | `True` | マージされた `doc` 章間に CSS 改ページを挿入します。 |
-| `generate_index` | `bool` | `False` | `doc` の第 1 章と第 2 章の間に目次（Table of Contents）を自動挿入します。 |
+| `title` | `str \| None` | `None` | 文書・プレゼンテーション・ノートブックレポートのタイトル上書き指定。 |
+| `page_break` | `bool` | `True` | マージされた `doc` 章間または `jupyter` ノートブック間に CSS 改ページを挿入します。 |
+| `generate_index` | `bool \| None` | `None` | 目次（Table of Contents）を生成します（`doc`・単一ファイル既定: `False`、第 1 章と第 2 章の間に挿入／`jupyter` ディレクトリ既定: `True`、1 ページ目に `[project].title` と目次を自動生成）。 |
 | `styles_path` | `str \| None` | `None` | カスタム `styles.py` スクリプトへのパス。 |
 | `utils_path` | `str \| None` | `None` | カスタム `utils.py` スクリプトへのパス。 |
 | `no_cache` | `bool` | `False` | SQLite 画像ビルドキャッシュを無効化します。 |
