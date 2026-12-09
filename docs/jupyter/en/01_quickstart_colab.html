@@ -59,6 +59,33 @@
     
 </head>
 <body>
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                Interactive Jupyter &amp; Colab Tutorials (<code>type = "jupyter"</code>) built with Drawlib
+            </span>
+            <span class="demo-banner-links">
+                <a href="../../index.html">User Guide</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../api/index.html">API Reference</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../quickstart/en/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <strong>Jupyter / Colab</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -203,8 +230,8 @@
 </code></pre>
 </details>
   </div>
-  <div class="nb-cell nb-code-cell">
-    <div class="nb-input">
+  <div class="nb-cell nb-code-cell nb-code-cell-compact">
+    <div class="nb-input nb-input-compact">
       <div class="nb-prompt nb-in-prompt">In [1]:</div>
       <div class="nb-code-area">
         <pre><code class="language-python"><span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">drawlib</span>
@@ -218,8 +245,8 @@
 <p>In standalone <code>.py</code> scripts, Drawlib resolves relative file paths (<code>save()</code>, <code>image()</code>, <code>Dimage()</code>) relative to the script's directory. Inside <strong>JupyterLab</strong>, <strong>Google Colab</strong>, or <strong>in-process dry-runs</strong>, there is no physical <code>.py</code> file on disk—so pass <code>cwd=True</code> to <code>setup()</code> to anchor all relative paths deterministically to <code>os.getcwd()</code>:</p>
 
   </div>
-  <div class="nb-cell nb-code-cell">
-    <div class="nb-input">
+  <div class="nb-cell nb-code-cell nb-code-cell-compact">
+    <div class="nb-input nb-input-compact">
       <div class="nb-prompt nb-in-prompt">In [2]:</div>
       <div class="nb-code-area">
         <pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -231,7 +258,7 @@
 </code></pre>
       </div>
     </div>
-    <div class="nb-output">
+    <div class="nb-output nb-output-compact">
       <div class="nb-prompt nb-out-prompt">Out [2]:</div>
       <div class="nb-output-area">
         <pre class="nb-stream-stdout">Canvas initialized in working directory: jupyter
@@ -245,8 +272,8 @@
 <p>Variables defined in one code cell persist across subsequent cells in the notebook. Let's define service metrics in Python and render our first live diagram inline using <code>show()</code>:</p>
 
   </div>
-  <div class="nb-cell nb-code-cell">
-    <div class="nb-input">
+  <div class="nb-cell nb-code-cell nb-code-cell-compact">
+    <div class="nb-input nb-input-compact">
       <div class="nb-prompt nb-in-prompt">In [3]:</div>
       <div class="nb-code-area">
         <pre><code class="language-python"><span class="n">services</span> <span class="o">=</span> <span class="p">[</span>
@@ -259,7 +286,7 @@
 </code></pre>
       </div>
     </div>
-    <div class="nb-output">
+    <div class="nb-output nb-output-compact">
       <div class="nb-prompt nb-out-prompt">Out [3]:</div>
       <div class="nb-output-area">
         <pre class="nb-stream-stdout">Loaded 3 architecture nodes for inline rendering.
@@ -300,7 +327,7 @@
 </code></pre>
       </div>
     </div>
-    <div class="nb-output">
+    <div class="nb-output nb-output-compact">
       <div class="nb-prompt nb-out-prompt">Out [4]:</div>
       <div class="nb-output-area">
         <div class="nb-output-figure"><img src="../images/01_quickstart_colab/01_live_service_chain.png" alt="Output [4]"></div>

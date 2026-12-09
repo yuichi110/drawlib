@@ -48,19 +48,19 @@
     
     
     
-    <meta name="description" content="リリース日: 2026/12/05">
+    <meta name="description" content="リリース日: 2026/12/09">
     <link rel="canonical" href="https://www.drawlib.com/ja/01_getting_started/release_notes.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Drawlib ドキュメント">
     <meta property="og:title" content="リリースノートと移行ガイド — Drawlib ドキュメント">
-    <meta property="og:description" content="リリース日: 2026/12/05">
+    <meta property="og:description" content="リリース日: 2026/12/09">
     <meta property="og:url" content="https://www.drawlib.com/ja/01_getting_started/release_notes.html">
     <meta property="og:image" content="https://www.drawlib.com/_assets/ogp.png">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="リリースノートと移行ガイド — Drawlib ドキュメント">
-    <meta name="twitter:description" content="リリース日: 2026/12/05">
+    <meta name="twitter:description" content="リリース日: 2026/12/09">
     <meta name="twitter:image" content="https://www.drawlib.com/_assets/ogp.png">
     
     
@@ -72,6 +72,33 @@
     
 </head>
 <body>
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                Drawlib で構築された公式ユーザーガイド（<code>type = "site"</code>）
+            </span>
+            <span class="demo-banner-links">
+                <strong>User Guide</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../api/ja/index.html">API Reference</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../quickstart/ja/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -97,7 +124,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.16</span>
+                    <span class="sidebar-version-text">v0.3.17</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -700,6 +727,24 @@
             </header>
             <main class="main-content">
                 <h1>リリースノートと移行ガイド</h1>
+<h2>バージョン 0.3.17</h2>
+<p><em>リリース日: 2026/12/09</em></p>
+<p>バージョン 0.3.17 では、<strong><code>jupyter</code> プロジェクト向けの顧客共有レポート PDF 出力機能（<code>drawlib build pdf</code>）</strong> を新搭載しました。ロケールごとに全ノートブックを ASCII 昇順で 1 冊の A4 ベクター PDF へ結合し、1 ページ目のプロジェクトタイトル＋自動目次（Agenda）、マークダウン間の改ページ、Markdown <code>&lt;details&gt;</code> の自動展開と <code>drawlib code=fold</code> の非展開、コードセル・実行結果の全出力、およびオフライン KaTeX 数式レンダリングに対応します。</p>
+<hr />
+<h3>ハイライトと新機能</h3>
+<h4>1. <code>jupyter</code> プロジェクトの結合 A4 レポート PDF 出力（<code>compiler/jupyter.py</code>, <code>compiler/pdf.py</code>, <code>exporter_jupyter.py</code>, <code>_cli/</code>）</h4>
+<ul>
+<li><strong>1 プロジェクト 1 冊の結合 PDF（<code>&lt;base&gt;_&lt;lang&gt;.pdf</code>）</strong>: <code>drawlib build pdf jupyter_src/ -o jupyter.pdf</code>（および <code>build_pdf(&quot;jupyter_src/&quot;, &quot;jupyter.pdf&quot;)</code>）により、各 <code>&lt;src_dir&gt;/&lt;lang&gt;/</code> 配下の Markdown ノートブックを ASCII 昇順で結合した A4 ベクター PDF をロケール別に出力します。マークダウンファイル間にはデフォルトで改ページ（<code>--no-page-break</code> で抑止可）を挿入し、ノートブック間の相対リンク（<code>.md</code> / <code>.html</code> / <code>.ipynb</code>）を PDF 内チャプターアンカーへ自動変換します。<code>jupyter</code> プロジェクト内の単一 <code>.md</code> ファイル指定にも対応しています。</li>
+<li><strong>1 ページ目の自動タイトル &amp; 多言語目次（Agenda TOC）</strong>: <code>jupyter</code> ディレクトリビルド時はデフォルトで <code>generate_index=True</code>（<code>--no-generate-index</code> で抑止可）となり、<code>[project].title</code>（<code>--title</code> で上書き可）・ロケール別説明文・多言語対応の目次（<code>目次</code> / <code>Table of Contents</code>、インラインコード整形対応）を 1 ページ目に自動生成します。</li>
+<li><strong>コードセル全表示 &amp; 選択的な折りたたみ展開</strong>: すべての <code>In [n]:</code> コードセルと <code>Out [n]:</code> 出力（標準出力・末尾式・<code>show()</code> / <code>save()</code> 図解、<code>[jupyter].execute = false</code> 時は安全に実行スキップ）をカットせず出力し、Web UI 部品を非表示化・図解とローカル画像を Base64 埋め込みします。本文中の Markdown <code>&lt;details&gt;</code> 折りたたみは PDF 閲覧者向けに自動展開（<code>open</code>）する一方、<code>drawlib</code> の <code>code=fold</code> ソースブロックは展開せず PDF から除外します（<code>code=show</code> は表示を維持）。</li>
+<li><strong>印刷・ページ分割レイアウト改善（<code>targets/jupyter.css</code>）</strong>: <code>@media print</code> および PDF 専用スタイルを整備し、<code>Out [n]:</code> プロンプトの 1 行固定表示と短いコード・出力セルの中途半端なページ跨ぎ抑止（長大セルは自動分割を維持）、ならびにオフライン同梱 KaTeX 数式描画に対応しました。</li>
+</ul>
+<h4>2. スターターテンプレート・公式ノートブック・ドキュメント更新（<code>_templates/</code>, <code>docs_src/</code>, <code>_rules/</code>）</h4>
+<ul>
+<li><strong><code>build_pdf.sh</code> スクリプトの標準スキャフォールド</strong>: <code>drawlib init project jupyter</code> が <code>build_pdf.sh</code> を自動生成し、<code>build.sh</code> から呼び出すよう更新しました（<code>doc</code> / <code>slide</code> プロジェクトと統一）。</li>
+<li><strong>公式バイリンガル PDF レポートとガイド整備</strong>: <code>docs_src/jupyter/build_pdf.sh</code> を追加して <code>docs/jupyter/jupyter_{en,ja}.pdf</code> を生成するとともに、<code>project_jupyter.md</code> の 4 ターゲット構成 Hero 図解・<code>jupyter_google_drive.md</code>・CLI / API リファレンスおよび組み込み AI ルール（<code>project-jupyter</code>, <code>project-overview</code>, <code>cli</code>, <code>lib-tools</code>）を更新しました。</li>
+</ul>
+<hr />
 <h2>バージョン 0.3.16</h2>
 <p><em>リリース日: 2026/12/05</em></p>
 <p>バージョン 0.3.16 では、<strong>HTML・PDF ドキュメント向けのオフライン同梱 KaTeX 数式レンダリング</strong> をサポートし、<strong><code>drawlib.text.text_latex()</code> の新設と通常テキストでのリテラル <code>$</code> 記号保護（<code>parse_math=False</code>）</strong> を行いました。あわせて <strong>図解カード CSS・スターター <code>_assets/</code> の整理</strong> および <strong>Google Drive（<code>rclone</code>）＋ Colab ガイド・AI エージェントルールの強化</strong> を実施しています。</p>

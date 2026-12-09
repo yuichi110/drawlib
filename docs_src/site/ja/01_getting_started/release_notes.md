@@ -1,5 +1,27 @@
 # リリースノートと移行ガイド
 
+## バージョン 0.3.17
+
+*リリース日: 2026/12/09*
+
+バージョン 0.3.17 では、**`jupyter` プロジェクト向けの顧客共有レポート PDF 出力機能（`drawlib build pdf`）** を新搭載しました。ロケールごとに全ノートブックを ASCII 昇順で 1 冊の A4 ベクター PDF へ結合し、1 ページ目のプロジェクトタイトル＋自動目次（Agenda）、マークダウン間の改ページ、Markdown `<details>` の自動展開と `drawlib code=fold` の非展開、コードセル・実行結果の全出力、およびオフライン KaTeX 数式レンダリングに対応します。
+
+---
+
+### ハイライトと新機能
+
+#### 1. `jupyter` プロジェクトの結合 A4 レポート PDF 出力（`compiler/jupyter.py`, `compiler/pdf.py`, `exporter_jupyter.py`, `_cli/`）
+- **1 プロジェクト 1 冊の結合 PDF（`<base>_<lang>.pdf`）**: `drawlib build pdf jupyter_src/ -o jupyter.pdf`（および `build_pdf("jupyter_src/", "jupyter.pdf")`）により、各 `<src_dir>/<lang>/` 配下の Markdown ノートブックを ASCII 昇順で結合した A4 ベクター PDF をロケール別に出力します。マークダウンファイル間にはデフォルトで改ページ（`--no-page-break` で抑止可）を挿入し、ノートブック間の相対リンク（`.md` / `.html` / `.ipynb`）を PDF 内チャプターアンカーへ自動変換します。`jupyter` プロジェクト内の単一 `.md` ファイル指定にも対応しています。
+- **1 ページ目の自動タイトル & 多言語目次（Agenda TOC）**: `jupyter` ディレクトリビルド時はデフォルトで `generate_index=True`（`--no-generate-index` で抑止可）となり、`[project].title`（`--title` で上書き可）・ロケール別説明文・多言語対応の目次（`目次` / `Table of Contents`、インラインコード整形対応）を 1 ページ目に自動生成します。
+- **コードセル全表示 & 選択的な折りたたみ展開**: すべての `In [n]:` コードセルと `Out [n]:` 出力（標準出力・末尾式・`show()` / `save()` 図解、`[jupyter].execute = false` 時は安全に実行スキップ）をカットせず出力し、Web UI 部品を非表示化・図解とローカル画像を Base64 埋め込みします。本文中の Markdown `<details>` 折りたたみは PDF 閲覧者向けに自動展開（`open`）する一方、`drawlib` の `code=fold` ソースブロックは展開せず PDF から除外します（`code=show` は表示を維持）。
+- **印刷・ページ分割レイアウト改善（`targets/jupyter.css`）**: `@media print` および PDF 専用スタイルを整備し、`Out [n]:` プロンプトの 1 行固定表示と短いコード・出力セルの中途半端なページ跨ぎ抑止（長大セルは自動分割を維持）、ならびにオフライン同梱 KaTeX 数式描画に対応しました。
+
+#### 2. スターターテンプレート・公式ノートブック・ドキュメント更新（`_templates/`, `docs_src/`, `_rules/`）
+- **`build_pdf.sh` スクリプトの標準スキャフォールド**: `drawlib init project jupyter` が `build_pdf.sh` を自動生成し、`build.sh` から呼び出すよう更新しました（`doc` / `slide` プロジェクトと統一）。
+- **公式バイリンガル PDF レポートとガイド整備**: `docs_src/jupyter/build_pdf.sh` を追加して `docs/jupyter/jupyter_{en,ja}.pdf` を生成するとともに、`project_jupyter.md` の 4 ターゲット構成 Hero 図解・`jupyter_google_drive.md`・CLI / API リファレンスおよび組み込み AI ルール（`project-jupyter`, `project-overview`, `cli`, `lib-tools`）を更新しました。
+
+---
+
 ## バージョン 0.3.16
 
 *リリース日: 2026/12/05*

@@ -65,6 +65,33 @@
     
 </head>
 <body>
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                Drawlib で構築された公式 API・CLI リファレンス（<code>type = "catalog"</code>）
+            </span>
+            <span class="demo-banner-links">
+                <a href="../../ja/index.html">User Guide</a>
+                <span class="demo-banner-sep">·</span>
+                <strong>API Reference</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../quickstart/ja/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
     
     <div class="doc-layout">
         <aside class="sidebar" id="catalog-sidebar">
@@ -92,7 +119,7 @@
                 
                 <a href="index.html" class="sidebar-version-badge">
                     <span class="sidebar-version-dot"></span>
-                    <span>API リファレンス · v0.3.16</span>
+                    <span>API リファレンス · v0.3.17</span>
                 </a>
                 
                 
@@ -5060,7 +5087,7 @@
 <li><strong>戻り値（<code>str</code>）</strong>: 生成された Markdown 出力ディレクトリの絶対パス。</li>
 </ul>
 <h2 id="build-pdf" class="catalog-symbol-heading"><span class="catalog-badge catalog-badge-def">def</span><code class="catalog-sig"><span class="catalog-sig-name">build_pdf</span><span class="catalog-sig-params">(input_path=None, output_file=None, *, ...)</span></code><a class="header-anchor" href="#build-pdf" aria-label="Permalink to build_pdf()">#</a></h2>
-<p><code>doc</code> プロジェクトディレクトリ、<code>slide</code> プロジェクトディレクトリ、または単一 Markdown／HTML ファイルをヘッドレス Chromium（<code>playwright</code>）経由で印刷品質のベクター PDF へコンパイルします（プロジェクトビルド時はロケールごとに <code>&lt;base&gt;_&lt;lang&gt;.pdf</code> を出力）。</p>
+<p><code>doc</code>・<code>slide</code>・<code>jupyter</code> プロジェクトディレクトリ、または単一 Markdown／HTML ファイルをヘッドレス Chromium（<code>playwright</code>）経由で印刷品質のベクター PDF へコンパイルします（プロジェクトビルド時はロケールごとに <code>&lt;base&gt;_&lt;lang&gt;.pdf</code> を出力）。</p>
 <pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_pdf</span>
 
 <span class="n">build_pdf</span><span class="p">(</span>
@@ -5070,7 +5097,7 @@
     <span class="n">input_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">page_break</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">generate_index</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">generate_index</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">styles_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">utils_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">no_cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -5093,7 +5120,7 @@
 <td style="text-align:left"><code>input_path</code></td>
 <td style="text-align:left"><code>str | None</code></td>
 <td style="text-align:left"><code>None</code></td>
-<td style="text-align:left"><code>doc</code>／<code>slide</code> プロジェクトディレクトリ、または単一 <code>.md</code>／<code>.html</code> ファイルパス。</td>
+<td style="text-align:left"><code>doc</code>・<code>slide</code>・<code>jupyter</code> プロジェクトディレクトリ、または単一 <code>.md</code>／<code>.html</code> ファイルパス。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>output_file</code></td>
@@ -5111,19 +5138,19 @@
 <td style="text-align:left"><code>title</code></td>
 <td style="text-align:left"><code>str | None</code></td>
 <td style="text-align:left"><code>None</code></td>
-<td style="text-align:left">文書またはプレゼンテーションタイトルの上書き指定。</td>
+<td style="text-align:left">文書・プレゼンテーション・ノートブックレポートのタイトル上書き指定。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>page_break</code></td>
 <td style="text-align:left"><code>bool</code></td>
 <td style="text-align:left"><code>True</code></td>
-<td style="text-align:left">マージされた <code>doc</code> 章間に CSS 改ページを挿入します。</td>
+<td style="text-align:left">マージされた <code>doc</code> 章間または <code>jupyter</code> ノートブック間に CSS 改ページを挿入します。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>generate_index</code></td>
-<td style="text-align:left"><code>bool</code></td>
-<td style="text-align:left"><code>False</code></td>
-<td style="text-align:left"><code>doc</code> の第 1 章と第 2 章の間に目次（Table of Contents）を自動挿入します。</td>
+<td style="text-align:left"><code>bool | None</code></td>
+<td style="text-align:left"><code>None</code></td>
+<td style="text-align:left">目次（Table of Contents）を生成します（<code>doc</code>・単一ファイル既定: <code>False</code>、第 1 章と第 2 章の間に挿入／<code>jupyter</code> ディレクトリ既定: <code>True</code>、1 ページ目に <code>[project].title</code> と目次を自動生成）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>styles_path</code></td>

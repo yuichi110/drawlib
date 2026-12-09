@@ -1,5 +1,27 @@
 # Release Notes & Migration Guide
 
+## Version 0.3.17
+
+*Release Date: 2026/12/09*
+
+Version 0.3.17 adds **client-shareable merged A4 PDF report export (`drawlib build pdf`) to `jupyter` projects**—compiling all notebooks per locale in ASCII ascending order with an auto-generated Page 1 Title & Agenda TOC, clean page breaks, automatic Markdown `<details>` expansion while keeping `drawlib code=fold` hidden, full code cell and execution output preservation, and offline KaTeX math support.
+
+---
+
+### Highlights & New Features
+
+#### 1. Merged A4 PDF Report Export for `jupyter` Projects (`compiler/jupyter.py`, `compiler/pdf.py`, `exporter_jupyter.py`, `_cli/`)
+- **One Merged PDF per Locale (`<base>_<lang>.pdf`)**: Running `drawlib build pdf jupyter_src/ -o jupyter.pdf` (or `build_pdf("jupyter_src/", "jupyter.pdf")`) now compiles all Markdown notebooks under each `<src_dir>/<lang>/` directory in ASCII ascending order into a single A4 vector PDF per locale, inserting CSS page breaks between notebooks (`--no-page-break` to disable) and rewriting cross-notebook relative links (`.md`/`.html`/`.ipynb`) to internal PDF chapter anchors. Single `.md` files inside a `jupyter` project also route through the Jupyter PDF pipeline.
+- **Auto-Generated Page 1 Title & Localized Agenda TOC**: Directory builds default to `generate_index=True` for `jupyter` projects (suppressible via `--no-generate-index`), generating a dedicated Page 1 cover with `[project].title` (overridable via `--title`), localized project description, and an auto-generated localized Agenda TOC (`Table of Contents` / `目次`) with formatted inline code spans.
+- **Full Code Cells, Execution Outputs & Selective Collapsible Expansion**: Preserves all `In [n]:` Python code cells and `Out [n]:` outputs (`stdout`, trailing expression values, and inline `show()`/`save()` figures, honoring `[jupyter].execute = false` when Colab-only APIs are present) while hiding Web UI chrome (sidebar, top bar, toolbar) and Base64-inlining diagrams and local images. Markdown prose `<details>` foldables are expanded automatically (`open`) for static readers, whereas `drawlib` `code=fold` diagram source panels remain collapsed/omitted in PDF (`code=show` stays visible).
+- **Print Typography & Pagination Polish (`targets/jupyter.css`)**: Added `@media print` and PDF rules keeping `Out [n]:` prompts single-line (`white-space: nowrap`), preventing mid-cell splits on compact code/output cells while keeping tall cells breakable across pages, and integrating seamlessly with offline bundled KaTeX math rendering.
+
+#### 2. Updated `jupyter` Starter Templates, Official Notebooks & Documentation (`_templates/`, `docs_src/`, `_rules/`)
+- **New `build_pdf.sh` Starter Script**: `drawlib init project jupyter` now scaffolds `build_pdf.sh` and invokes it from `build.sh` (consistent with `doc` and `slide` projects), alongside `build_html.sh`, `build_jupyter.sh`, and `build_image.sh`.
+- **Official Bilingual PDF Reports & Updated Guides**: Added `docs_src/jupyter/build_pdf.sh` generating `docs/jupyter/jupyter_{en,ja}.pdf`, updated the 4-target pipeline Hero diagram and prose in `project_jupyter.md` and `jupyter_google_drive.md`, and synchronized CLI/API references and embedded AI rules (`project-jupyter`, `project-overview`, `cli`, `lib-tools`).
+
+---
+
 ## Version 0.3.16
 
 *Release Date: 2026/12/05*

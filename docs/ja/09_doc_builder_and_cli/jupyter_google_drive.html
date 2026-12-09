@@ -72,6 +72,33 @@
     
 </head>
 <body>
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                Drawlib で構築された公式ユーザーガイド（<code>type = "site"</code>）
+            </span>
+            <span class="demo-banner-links">
+                <strong>User Guide</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../api/ja/index.html">API Reference</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../quickstart/ja/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -97,7 +124,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.16</span>
+                    <span class="sidebar-version-text">v0.3.17</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -808,7 +835,7 @@
 </blockquote>
 <p>顧客向けの分析プレイブック・社内研修教材・検証手順書などを配布する際、機密保持やセキュリティポリシーの都合で GitHub の公開リポジトリを利用できないケースは多くあります。環境依存の FUSE マウントではなく、OS・CI を問わず動作する <strong><code>rclone</code></strong> と Drawlib の <code>jupyter</code> プロジェクトを組み合わせることで、安全かつ再現性の高いクローズド配布フローを実現できます。</p>
 <ul>
-<li><strong><code>.ipynb</code> のみのクリーンな出力（<code>drawlib build jupyter</code>）</strong>: Drawlib は単一の <code>drawlib.toml</code> から、<code>drawlib build jupyter</code>（<strong><code>.ipynb</code> のみ</strong>を <code>jupyter_jupyter/&lt;lang&gt;/**/*.ipynb</code> に出力、HTML/CSS/外部画像なし）、<code>drawlib build html</code>（2 カラム HTML プレビュー＋同梱 <code>.ipynb</code> を <code>jupyter_html/</code> に出力）、<code>drawlib build image</code>（図解 PNG を <code>jupyter_images/</code> に抽出）を明確に使い分けられます。Google Drive 共有時は <code>build_jupyter.sh</code> を使うだけで <code>.ipynb</code> のみのクリーンな出力フォルダが得られます。</li>
+<li><strong><code>.ipynb</code> のみのクリーンな出力（<code>drawlib build jupyter</code>）＋顧客向けレポート PDF（<code>drawlib build pdf</code>）</strong>: Drawlib は単一の <code>drawlib.toml</code> から、<code>drawlib build jupyter</code>（<strong><code>.ipynb</code> のみ</strong>を <code>jupyter_jupyter/&lt;lang&gt;/**/*.ipynb</code> に出力、HTML/CSS/外部画像なし）、<code>drawlib build html</code>（2 カラム HTML プレビュー＋同梱 <code>.ipynb</code> を <code>jupyter_html/</code> に出力）、<code>drawlib build pdf</code>（1 ページ目自動目次＋章間改ページ付きの結合 A4 レポート PDF <code>jupyter_&lt;lang&gt;.pdf</code> を出力）、<code>drawlib build image</code>（図解 PNG を <code>jupyter_images/</code> に抽出）を明確に使い分けられます。Google Drive 共有時は <code>build_jupyter.sh</code> で <code>.ipynb</code> のみのクリーンなフォルダを同期しつつ、Colab を開かずに閲覧したい非エンジニア顧客向けに <code>build_pdf.sh</code> のレポート PDF を併せて共有することもできます。</li>
 <li><strong><code>.ipynb</code> 単体で 100% 自己完結</strong>: <code>cell=markdown</code> の <code>```drawlib</code> 図解およびローカル Markdown 画像（<code>_assets/...</code>）はすべて <strong>Base64 Data URI</strong>（<code>&lt;img src=&quot;data:image/...;base64,...&quot; /&gt;</code>）として <code>.ipynb</code> 内に自動埋め込みされるため、外部画像サーバー不要で Google Colab 上にそのまま表示されます。</li>
 <li><strong>利用者の実行セルを Drawlib 非依存にできる</strong>: <code>drawlib_cell_mode = &quot;markdown&quot;</code>（既定）により、アーキテクチャ解説図の生成にのみ Drawlib を使い、利用者が Colab 上で実行する Python セルは標準ライブラリ・Pandas・クラウド SDK 等だけで完結させられます（利用者側での <code>pip install drawlib</code> は不要）。</li>
 <li><strong>共有リンクを壊さずに最新化（<code>rclone copy</code>）</strong>: <code>rclone copy</code> による上書き更新では Google Drive 上の <strong>File ID が維持</strong> されるため、顧客やチームへ共有済みのリンク URL を変更することなく継続的に最新化できます。</li>

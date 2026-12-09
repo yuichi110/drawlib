@@ -72,6 +72,33 @@
     
 </head>
 <body>
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                Drawlib で構築された公式ユーザーガイド（<code>type = "site"</code>）
+            </span>
+            <span class="demo-banner-links">
+                <strong>User Guide</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../api/ja/index.html">API Reference</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../quickstart/ja/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -97,7 +124,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.16</span>
+                    <span class="sidebar-version-text">v0.3.17</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -700,10 +727,10 @@
             </header>
             <main class="main-content">
                 <h1>Jupyter・Colab ノートブックプロジェクトガイド (<code>drawlib init project jupyter</code>)</h1>
-<p><code>jupyter</code> スターターテンプレートは、Drawlib に <strong>「コードとしての図解付き Jupyter Notebook &amp; Google Colab（Illustrated Notebook as Code）」</strong> をもたらします。Git diff が肥大化しやすい巨大な <code>.ipynb</code> JSON ファイルを直接手編集する代わりに、解説テキスト・アーキテクチャ図解（<code>```drawlib</code>）・対話型 Python 演習セル（<code>```python</code> または <code>```drawlib cell=code</code>）をクリーンな Markdown（<code>jupyter_src/&lt;lang&gt;/**/*.md</code>）で記述し、単一の <code>drawlib.toml</code> と <strong>インプロセス AI Dry-Run エンジン</strong>による自動実行検証を経て、<strong>単体 <code>.ipynb</code> ノートブック（<code>drawlib build jupyter</code> -&gt; <code>jupyter_jupyter/</code>）</strong>・<strong><code>.ipynb</code> 同梱の 2 カラム HTML プレビューサイト（<code>drawlib build html</code> -&gt; <code>jupyter_html/</code>）</strong>・<strong>抽出図解画像（<code>drawlib build image</code> -&gt; <code>jupyter_images/</code>）</strong> の 3 ターゲットへ出力します。</p>
+<p><code>jupyter</code> スターターテンプレートは、Drawlib に <strong>「コードとしての図解付き Jupyter Notebook &amp; Google Colab（Illustrated Notebook as Code）」</strong> をもたらします。Git diff が肥大化しやすい巨大な <code>.ipynb</code> JSON ファイルを直接手編集する代わりに、解説テキスト・アーキテクチャ図解（<code>```drawlib</code>）・対話型 Python 演習セル（<code>```python</code> または <code>```drawlib cell=code</code>）をクリーンな Markdown（<code>jupyter_src/&lt;lang&gt;/**/*.md</code>）で記述し、単一の <code>drawlib.toml</code> と <strong>インプロセス AI Dry-Run エンジン</strong>による自動実行検証を経て、<strong>単体 <code>.ipynb</code> ノートブック（<code>drawlib build jupyter</code> -&gt; <code>jupyter_jupyter/</code>）</strong>・<strong><code>.ipynb</code> 同梱の 2 カラム HTML プレビューサイト（<code>drawlib build html</code> -&gt; <code>jupyter_html/</code>）</strong>・<strong>顧客共有向けの結合レポート PDF（<code>drawlib build pdf</code> -&gt; <code>jupyter_&lt;lang&gt;.pdf</code>）</strong>・<strong>抽出図解画像（<code>drawlib build image</code> -&gt; <code>jupyter_images/</code>）</strong> の 4 ターゲットへ出力します。</p>
 <figure class="drawlib-image" style="text-align: center;">
   <img src="../../images/09_doc_builder_and_cli/project_jupyter/project_jupyter_compilation_pipeline.png" alt="project_jupyter_1" />
-  <figcaption class="drawlib-caption">Markdown ノートブックソースからインプロセス AI Dry-Run エンジンを経て単体 .ipynb・HTML プレビュー・抽出画像を生成するパイプライン</figcaption>
+  <figcaption class="drawlib-caption">Markdown ノートブックソースからインプロセス AI Dry-Run エンジンを経て単体 .ipynb・HTML プレビュー・レポート PDF・抽出画像を生成するパイプライン</figcaption>
 </figure>
 <details class="drawlib-code-details">
 <summary>Source Code</summary>
@@ -714,65 +741,62 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.styles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Styles</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drawlib.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">text</span>
 
-<span class="n">setup</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">62</span><span class="p">)</span>
+<span class="n">setup</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">132</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">66</span><span class="p">)</span>
 
 <span class="c1"># Left: Markdown Notebook Source</span>
-<span class="n">rectangle</span><span class="p">((</span><span class="mf">20.5</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">33</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">52</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">2.0</span><span class="p">))</span>
-<span class="n">phosphor</span><span class="o">.</span><span class="n">file_code</span><span class="p">((</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">49.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.4</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="p">)</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">23.0</span><span class="p">,</span> <span class="mf">49.0</span><span class="p">),</span> <span class="s2">"jupyter_src/&lt;lang&gt;/"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.5</span><span class="p">))</span>
+<span class="n">rectangle</span><span class="p">((</span><span class="mf">20.5</span><span class="p">,</span> <span class="mi">33</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">33</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">56</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">2.0</span><span class="p">))</span>
+<span class="n">phosphor</span><span class="o">.</span><span class="n">file_code</span><span class="p">((</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">52.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.4</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="p">)</span>
+<span class="n">text</span><span class="p">((</span><span class="mf">23.0</span><span class="p">,</span> <span class="mf">52.0</span><span class="p">),</span> <span class="s2">"jupyter_src/&lt;lang&gt;/"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.5</span><span class="p">))</span>
 <span class="n">text</span><span class="p">(</span>
-    <span class="p">(</span><span class="mf">20.5</span><span class="p">,</span> <span class="mf">36.2</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">20.5</span><span class="p">,</span> <span class="mf">38.0</span><span class="p">),</span>
     <span class="s2">"01_tutorial.md</span><span class="se">\n</span><span class="s2">• Narrative + # H1 / ## H2</span><span class="se">\n</span><span class="s2">• ```drawlib (diagram)</span><span class="se">\n</span><span class="s2">• ```python (code cell)"</span><span class="p">,</span>
     <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.0</span><span class="p">),</span>
 <span class="p">)</span>
 <span class="n">rectangle</span><span class="p">(</span>
-    <span class="p">(</span><span class="mf">20.5</span><span class="p">,</span> <span class="mf">13.5</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">20.5</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">),</span>
     <span class="n">width</span><span class="o">=</span><span class="mf">28.5</span><span class="p">,</span>
-    <span class="n">height</span><span class="o">=</span><span class="mf">8.2</span><span class="p">,</span>
+    <span class="n">height</span><span class="o">=</span><span class="mf">8.4</span><span class="p">,</span>
     <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryNeutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.2</span><span class="p">),</span>
     <span class="n">text</span><span class="o">=</span><span class="s2">"styles.py &amp; drawlib.toml"</span><span class="p">,</span>
     <span class="n">text_style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.0</span><span class="p">),</span>
 <span class="p">)</span>
 
 <span class="c1"># Middle: In-Process AI Dry-Run Engine</span>
-<span class="n">line</span><span class="p">((</span><span class="mf">37.0</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span> <span class="p">(</span><span class="mf">43.5</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
-<span class="n">rectangle</span><span class="p">((</span><span class="mf">61.0</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">52</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryFlat</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">2.0</span><span class="p">))</span>
-<span class="n">phosphor</span><span class="o">.</span><span class="n">play_circle</span><span class="p">((</span><span class="mf">49.0</span><span class="p">,</span> <span class="mf">49.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.6</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">WhiteBold</span><span class="p">)</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">63.5</span><span class="p">,</span> <span class="mf">49.0</span><span class="p">),</span> <span class="s2">"AI Dry-Run Engine"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">WhiteBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.6</span><span class="p">))</span>
+<span class="n">line</span><span class="p">((</span><span class="mf">37.0</span><span class="p">,</span> <span class="mi">33</span><span class="p">),</span> <span class="p">(</span><span class="mf">43.5</span><span class="p">,</span> <span class="mi">33</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
+<span class="n">rectangle</span><span class="p">((</span><span class="mf">61.0</span><span class="p">,</span> <span class="mi">33</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">56</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryFlat</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">2.0</span><span class="p">))</span>
+<span class="n">phosphor</span><span class="o">.</span><span class="n">play_circle</span><span class="p">((</span><span class="mf">49.0</span><span class="p">,</span> <span class="mf">52.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.6</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">WhiteBold</span><span class="p">)</span>
+<span class="n">text</span><span class="p">((</span><span class="mf">63.5</span><span class="p">,</span> <span class="mf">52.0</span><span class="p">),</span> <span class="s2">"AI Dry-Run Engine"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">WhiteBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.6</span><span class="p">))</span>
 <span class="n">text</span><span class="p">(</span>
-    <span class="p">(</span><span class="mf">61.0</span><span class="p">,</span> <span class="mf">33.8</span><span class="p">),</span>
-    <span class="s2">"Sequential shared globals</span><span class="se">\n</span><span class="s2">• Executes code cells</span><span class="se">\n</span><span class="s2">• Captures stdout &amp; expr</span><span class="se">\n</span><span class="s2">• Captures show() / save()</span><span class="se">\n</span><span class="s2">• Fails on Geometry Warn"</span><span class="p">,</span>
+    <span class="p">(</span><span class="mf">61.0</span><span class="p">,</span> <span class="mf">36.2</span><span class="p">),</span>
+    <span class="s2">"Sequential shared globals</span><span class="se">\n</span><span class="s2">• Executes code cells</span><span class="se">\n</span><span class="s2">• Captures stdout &amp; expr</span><span class="se">\n</span><span class="s2">• Captures show() / save()</span><span class="se">\n</span><span class="s2">• Checks Geometry Warn"</span><span class="p">,</span>
     <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">White</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.0</span><span class="p">),</span>
 <span class="p">)</span>
 <span class="n">rectangle</span><span class="p">(</span>
-    <span class="p">(</span><span class="mf">61.0</span><span class="p">,</span> <span class="mf">13.5</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">61.0</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">),</span>
     <span class="n">width</span><span class="o">=</span><span class="mf">29.5</span><span class="p">,</span>
-    <span class="n">height</span><span class="o">=</span><span class="mf">7.8</span><span class="p">,</span>
+    <span class="n">height</span><span class="o">=</span><span class="mf">8.4</span><span class="p">,</span>
     <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">White</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.2</span><span class="p">),</span>
     <span class="n">text</span><span class="o">=</span><span class="s2">"--dry-run Verification"</span><span class="p">,</span>
     <span class="n">text_style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.0</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="c1"># Right: 3 Dedicated Build Targets</span>
-<span class="n">line</span><span class="p">((</span><span class="mf">78.5</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span> <span class="p">(</span><span class="mf">82.5</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
-<span class="n">line</span><span class="p">((</span><span class="mf">82.5</span><span class="p">,</span> <span class="mf">13.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">82.5</span><span class="p">,</span> <span class="mf">49.0</span><span class="p">),</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">ty</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">49.0</span><span class="p">,</span> <span class="mf">31.0</span><span class="p">,</span> <span class="mf">13.0</span><span class="p">):</span>
-    <span class="n">line</span><span class="p">((</span><span class="mf">82.5</span><span class="p">,</span> <span class="n">ty</span><span class="p">),</span> <span class="p">(</span><span class="mf">87.0</span><span class="p">,</span> <span class="n">ty</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
+<span class="c1"># Right: 4 Dedicated Build Targets</span>
+<span class="n">line</span><span class="p">((</span><span class="mf">78.5</span><span class="p">,</span> <span class="mi">33</span><span class="p">),</span> <span class="p">(</span><span class="mf">83.0</span><span class="p">,</span> <span class="mi">33</span><span class="p">),</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
+<span class="n">line</span><span class="p">((</span><span class="mf">83.0</span><span class="p">,</span> <span class="mf">11.2</span><span class="p">),</span> <span class="p">(</span><span class="mf">83.0</span><span class="p">,</span> <span class="mf">54.8</span><span class="p">),</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ty</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">54.8</span><span class="p">,</span> <span class="mf">40.3</span><span class="p">,</span> <span class="mf">25.7</span><span class="p">,</span> <span class="mf">11.2</span><span class="p">):</span>
+    <span class="n">line</span><span class="p">((</span><span class="mf">83.0</span><span class="p">,</span> <span class="n">ty</span><span class="p">),</span> <span class="p">(</span><span class="mf">89.5</span><span class="p">,</span> <span class="n">ty</span><span class="p">),</span> <span class="n">arrow_head</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="p">)</span>
 
-<span class="n">rectangle</span><span class="p">((</span><span class="mf">105.5</span><span class="p">,</span> <span class="mf">49.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">37</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryNeutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.6</span><span class="p">))</span>
-<span class="n">phosphor</span><span class="o">.</span><span class="n">notebook</span><span class="p">((</span><span class="mf">95.0</span><span class="p">,</span> <span class="mf">52.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">3.8</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="p">)</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">108.5</span><span class="p">,</span> <span class="mf">52.2</span><span class="p">),</span> <span class="s2">"build jupyter"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.2</span><span class="p">))</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">105.5</span><span class="p">,</span> <span class="mf">45.2</span><span class="p">),</span> <span class="s2">"jupyter_jupyter/&lt;lang&gt;/*.ipynb</span><span class="se">\n</span><span class="s2">.ipynb only (Drive + Colab)"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">9.5</span><span class="p">))</span>
-
-<span class="n">rectangle</span><span class="p">((</span><span class="mf">105.5</span><span class="p">,</span> <span class="mf">31.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">37</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">SecondaryNeutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.6</span><span class="p">))</span>
-<span class="n">phosphor</span><span class="o">.</span><span class="n">globe</span><span class="p">((</span><span class="mf">95.0</span><span class="p">,</span> <span class="mf">34.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">3.8</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="p">)</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">108.5</span><span class="p">,</span> <span class="mf">34.2</span><span class="p">),</span> <span class="s2">"build html"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.2</span><span class="p">))</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">105.5</span><span class="p">,</span> <span class="mf">27.2</span><span class="p">),</span> <span class="s2">"jupyter_html/&lt;lang&gt;/*.html</span><span class="se">\n</span><span class="s2">In[n]/Out[n] + bundled .ipynb"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">9.5</span><span class="p">))</span>
-
-<span class="n">rectangle</span><span class="p">((</span><span class="mf">105.5</span><span class="p">,</span> <span class="mf">13.0</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">37</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.6</span><span class="p">))</span>
-<span class="n">phosphor</span><span class="o">.</span><span class="n">images</span><span class="p">((</span><span class="mf">95.0</span><span class="p">,</span> <span class="mf">16.2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">3.8</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="p">)</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">108.5</span><span class="p">,</span> <span class="mf">16.2</span><span class="p">),</span> <span class="s2">"build image"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.2</span><span class="p">))</span>
-<span class="n">text</span><span class="p">((</span><span class="mf">105.5</span><span class="p">,</span> <span class="mf">9.2</span><span class="p">),</span> <span class="s2">"jupyter_images/&lt;stem&gt;/*.png</span><span class="se">\n</span><span class="s2">Extracted diagram assets"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">9.5</span><span class="p">))</span>
+<span class="n">targets</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="mf">54.8</span><span class="p">,</span> <span class="s2">"build jupyter"</span><span class="p">,</span> <span class="s2">"jupyter_jupyter/&lt;lang&gt;/*.ipynb"</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryNeutral</span><span class="p">,</span> <span class="n">phosphor</span><span class="o">.</span><span class="n">notebook</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">40.3</span><span class="p">,</span> <span class="s2">"build html"</span><span class="p">,</span> <span class="s2">"jupyter_html/ (HTML + .ipynb)"</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">SecondaryNeutral</span><span class="p">,</span> <span class="n">phosphor</span><span class="o">.</span><span class="n">globe</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">25.7</span><span class="p">,</span> <span class="s2">"build pdf"</span><span class="p">,</span> <span class="s2">"jupyter_&lt;lang&gt;.pdf (Client PDF)"</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryNeutral</span><span class="p">,</span> <span class="n">phosphor</span><span class="o">.</span><span class="n">file_pdf</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">11.2</span><span class="p">,</span> <span class="s2">"build image"</span><span class="p">,</span> <span class="s2">"jupyter_images/&lt;stem&gt;/*.png"</span><span class="p">,</span> <span class="n">Styles</span><span class="o">.</span><span class="n">Neutral</span><span class="p">,</span> <span class="n">phosphor</span><span class="o">.</span><span class="n">images</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">ty</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">desc</span><span class="p">,</span> <span class="n">box_style</span><span class="p">,</span> <span class="n">icon_fn</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+    <span class="n">rectangle</span><span class="p">((</span><span class="mf">109.0</span><span class="p">,</span> <span class="n">ty</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">39.0</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">12.4</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">box_style</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">shape_r</span><span class="o">=</span><span class="mf">1.6</span><span class="p">))</span>
+    <span class="n">icon_fn</span><span class="p">((</span><span class="mf">95.0</span><span class="p">,</span> <span class="n">ty</span> <span class="o">+</span> <span class="mf">2.4</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mf">3.6</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">PrimaryBold</span><span class="p">)</span>
+    <span class="n">text</span><span class="p">((</span><span class="mf">99.0</span><span class="p">,</span> <span class="n">ty</span> <span class="o">+</span> <span class="mf">2.4</span><span class="p">),</span> <span class="n">label</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">DarkBold</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">10.2</span><span class="p">,</span> <span class="n">halign</span><span class="o">=</span><span class="s2">"left"</span><span class="p">))</span>
+    <span class="n">text</span><span class="p">((</span><span class="mf">109.0</span><span class="p">,</span> <span class="n">ty</span> <span class="o">-</span> <span class="mf">2.6</span><span class="p">),</span> <span class="n">desc</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">Styles</span><span class="o">.</span><span class="n">Dark</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="n">text_size</span><span class="o">=</span><span class="mf">9.5</span><span class="p">))</span>
 
 <span class="n">save</span><span class="p">()</span>
 </code></pre>
@@ -797,8 +821,8 @@
 <td style="text-align:left"><strong>インプロセス AI Dry-Run (<code>execute = true</code> / <code>--dry-run</code>)</strong>: ビルド時に各ノートブックを先頭セルから順番に共有 <code>globals</code> 名前空間で自動実行し、例外や <code>[Geometry Warning]</code> があれば即座に検出。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Web ドキュメントとノートブックの二重管理</strong>: ブラウザ閲覧用の記事と Colab 用の <code>.ipynb</code> を別々に保守する手間が発生する。</td>
-<td style="text-align:left"><strong>単一 <code>drawlib.toml</code> からのマルチターゲット出力</strong>: Google Drive / Colab 配布向けの単体 <code>.ipynb</code>（<code>drawlib build jupyter</code> -&gt; <code>jupyter_jupyter/</code>）、<code>.ipynb</code> 同梱の 2 カラム HTML プレビュー（<code>drawlib build html</code> -&gt; <code>jupyter_html/</code>）、抽出図解 PNG（<code>drawlib build image</code> -&gt; <code>jupyter_images/</code>）を自在に出し分け可能。</td>
+<td style="text-align:left"><strong>Web ドキュメント・ノートブック・レポートの多重管理</strong>: ブラウザ記事・Colab ノート・顧客共有用 PDF を別々に保守する手間が発生する。</td>
+<td style="text-align:left"><strong>単一 <code>drawlib.toml</code> からのマルチターゲット出力</strong>: Google Drive / Colab 配布向けの単体 <code>.ipynb</code>（<code>drawlib build jupyter</code> -&gt; <code>jupyter_jupyter/</code>）、<code>.ipynb</code> 同梱の 2 カラム HTML プレビュー（<code>drawlib build html</code> -&gt; <code>jupyter_html/</code>）、顧客共有向けの結合レポート PDF（<code>drawlib build pdf</code> -&gt; <code>jupyter_&lt;lang&gt;.pdf</code>）、抽出図解 PNG（<code>drawlib build image</code> -&gt; <code>jupyter_images/</code>）を自在に出し分け可能。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>多言語化の煩雑さ</strong>: 日英などの複数言語で <code>.ipynb</code> ファイルを個別に同期・保守するのが難しい。</td>
@@ -821,12 +845,13 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 <span class="c1"># 高速 AI Dry-Run 検証 (全セルを順次実行し [Geometry Warning] を検査、ファイル出力なし):</span>
 uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </span>build<span class="w"> </span>jupyter<span class="w"> </span>jupyter_src/<span class="w"> </span>--dry-run
 
-<span class="c1"># 全ターゲットを一括ビルド (jupyter_html/, jupyter_jupyter/, jupyter_images/):</span>
+<span class="c1"># 全ターゲットを一括ビルド (jupyter_html/, jupyter_jupyter/, jupyter_&lt;lang&gt;.pdf, jupyter_images/):</span>
 ./jupyter_src/build.sh
 
 <span class="c1"># 用途別に個別ビルド:</span>
 ./jupyter_src/build_jupyter.sh<span class="w">   </span><span class="c1"># -&gt; jupyter_jupyter/&lt;lang&gt;/*.ipynb (単体 .ipynb のみ)</span>
 ./jupyter_src/build_html.sh<span class="w">      </span><span class="c1"># -&gt; jupyter_html/ (2カラム HTML プレビュー + 同梱 .ipynb)</span>
+./jupyter_src/build_pdf.sh<span class="w">       </span><span class="c1"># -&gt; jupyter_&lt;lang&gt;.pdf (顧客共有向けの結合 A4 レポート PDF)</span>
 ./jupyter_src/build_image.sh<span class="w">     </span><span class="c1"># -&gt; jupyter_images/ (抽出図解 PNG)</span>
 
 <span class="c1"># 出力された HTML とバンドル済み .ipynb のリンク・アセット整合性をヘッドレス検証:</span>
@@ -843,9 +868,10 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 ├── en/                        # ロケール別ノートブックソース (01_, 02_, ... の自然順でソート)
 │   ├── 01_sample_notebook.md  # ノートブック 1: Markdown 解説 + drawlib 図解 + python コードセル
 │   └── README.md              # 執筆ガイド (ノートブックのコンパイル対象からは自動除外)
-├── build.sh                   # マスタービルドスクリプト (build_html.sh, build_jupyter.sh, build_image.sh を実行)
+├── build.sh                   # マスタービルドスクリプト (build_html.sh, build_jupyter.sh, build_pdf.sh, build_image.sh を実行)
 ├── build_html.sh              # 2カラム HTML プレビュー + 同梱 .ipynb のビルド -&gt; jupyter_html/
 ├── build_jupyter.sh           # 単体 .ipynb ノートブックのみのビルド -&gt; jupyter_jupyter/
+├── build_pdf.sh               # 顧客共有向けの結合 A4 レポート PDF のビルド -&gt; jupyter_&lt;lang&gt;.pdf
 ├── build_image.sh             # 埋め込み図解画像の抽出 -&gt; jupyter_images/
 └── serve.sh                   # ローカル HTTP プレビューサーバー (drawlib serve jupyter_html/)
 </code></pre>
@@ -862,6 +888,8 @@ jupyter_html/                  # `drawlib build html` — 独自ドメインや�
 │   └── 01_sample_notebook.ipynb # 同一フォルダにバンドルされた実行可能 .ipynb (HTML から相対リンク)
 ├── images/                    # ロケール間で共有される図解画像アセット
 └── _assets/                   # 静的アセットおよび favicon
+
+jupyter_en.pdf                 # `drawlib build pdf` — 1ページ目自動目次＋章間改ページ付きの結合 A4 レポート PDF
 
 jupyter_images/                # `drawlib build image` — 抽出された図解画像
 └── 01_sample_notebook/
@@ -1101,7 +1129,7 @@ jupyter_images/                # `drawlib build image` — 抽出された図解
 </ul>
 <hr />
 <h2>6. CLI ビルドターゲットとインプロセス AI Dry-Run 検証</h2>
-<p>配信用途に応じて <code>drawlib build jupyter</code>・<code>drawlib build html</code>・<code>drawlib build image</code> を使い分けます。</p>
+<p>配信用途に応じて <code>drawlib build jupyter</code>・<code>drawlib build html</code>・<code>drawlib build pdf</code>・<code>drawlib build image</code> を使い分けます。</p>
 <pre><code class="language-bash"><span class="c1"># 1. 高速インプロセス AI Dry-Run (全セルを実行し [Geometry Warning] を検査、ファイル書き出しなし):</span>
 uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </span>build<span class="w"> </span>jupyter<span class="w"> </span>jupyter_src/<span class="w"> </span>--dry-run
 
@@ -1111,7 +1139,12 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 <span class="c1"># 3. 2カラム HTML プレビュー + 同梱 .ipynb -&gt; jupyter_html/ (Web サイト公開・ローカル確認向け):</span>
 uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </span>build<span class="w"> </span>html<span class="w"> </span>jupyter_src/<span class="w"> </span>-o<span class="w"> </span>jupyter_html/
 
-<span class="c1"># 4. 埋め込み図解 PNG のみ抽出 -&gt; jupyter_images/:</span>
+<span class="c1"># 4. 顧客共有向けの結合 A4 レポート PDF -&gt; jupyter_&lt;lang&gt;.pdf:</span>
+<span class="c1">#    (1ページ目に [project].title と自動目次、ASCII 昇順のノート間改ページ、</span>
+<span class="c1">#     Markdown 内の &lt;details&gt; 自動展開、drawlib code=fold は非展開)</span>
+uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </span>build<span class="w"> </span>pdf<span class="w"> </span>jupyter_src/<span class="w"> </span>-o<span class="w"> </span>jupyter.pdf
+
+<span class="c1"># 5. 埋め込み図解 PNG のみ抽出 -&gt; jupyter_images/:</span>
 uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </span>build<span class="w"> </span>image<span class="w"> </span>jupyter_src/<span class="w"> </span>-o<span class="w"> </span>jupyter_images/
 </code></pre>
 <table>

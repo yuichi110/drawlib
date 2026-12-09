@@ -63,6 +63,33 @@
     
 </head>
 <body>
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                Official API &amp; CLI Specification (<code>type = "catalog"</code>) built with Drawlib
+            </span>
+            <span class="demo-banner-links">
+                <a href="../../index.html">User Guide</a>
+                <span class="demo-banner-sep">·</span>
+                <strong>API Reference</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../quickstart/en/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../jupyter/en/index.html">Jupyter / Colab</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
     
     <div class="doc-layout">
         <aside class="sidebar" id="catalog-sidebar">
@@ -90,7 +117,7 @@
                 
                 <a href="index.html" class="sidebar-version-badge">
                     <span class="sidebar-version-dot"></span>
-                    <span>API Reference · v0.3.16</span>
+                    <span>API Reference · v0.3.17</span>
                 </a>
                 
                 
@@ -4612,7 +4639,7 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 </tr>
 <tr>
 <td style="text-align:left"><a href="#drawlib-build-pdf"><code>drawlib build pdf</code></a></td>
-<td style="text-align:left">Print-ready vector PDF compiled via Headless Chromium (<code>doc</code>, <code>.md</code>, or <code>slide</code>).</td>
+<td style="text-align:left">Print-ready vector PDF compiled via Headless Chromium (<code>doc</code>, <code>slide</code>, <code>jupyter</code>, or <code>.md</code>).</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="#drawlib-build-pptx"><code>drawlib build pptx</code></a></td>
@@ -5001,7 +5028,7 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 </table>
 <hr />
 <h2 id="drawlib-build-pdf" class="catalog-symbol-heading"><span class="catalog-badge catalog-badge-cmd">cmd</span><code class="catalog-sig"><span class="catalog-sig-name">drawlib build pdf</span></code><a class="header-anchor" href="#drawlib-build-pdf" aria-label="Permalink to drawlib build pdf">#</a></h2>
-<p>Compile a directory of Markdown chapters (<code>doc</code> project), a single Markdown file, or a 16:9 slide presentation directory (<code>slide</code> project) into a print-ready vector PDF via Playwright Headless Chromium. Automatically switches to slide PDF rendering when <code>[project].type = &quot;slide&quot;</code> is detected in <code>drawlib.toml</code>.</p>
+<p>Compile a <code>doc</code>, <code>slide</code>, or <code>jupyter</code> project directory, or a single Markdown/HTML file, into a print-ready vector PDF via Playwright Headless Chromium. Automatically switches to 16:9 slide PDF mode for <code>[project].type = &quot;slide&quot;</code> and merged client-report notebook PDF mode for <code>[project].type = &quot;jupyter&quot;</code> (auto-generating Page 1 with <code>[project].title</code> and Agenda TOC, page breaks between ASCII-sorted notebooks, expanded Markdown <code>&lt;details&gt;</code>, and omitted <code>drawlib code=fold</code> blocks).</p>
 <pre><code class="language-bash">drawlib<span class="w"> </span>build<span class="w"> </span>pdf<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>INPUT
 
 <span class="c1"># Build an A4 document PDF with a generated Table of Contents</span>
@@ -5009,6 +5036,9 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 
 <span class="c1"># Build a 16:9 landscape PDF handout from a slide project</span>
 uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </span>build<span class="w"> </span>pdf<span class="w"> </span>slide_src<span class="w"> </span>-o<span class="w"> </span>presentation.pdf
+
+<span class="c1"># Build a merged A4 report PDF from a jupyter project (auto Page 1 Agenda + page breaks)</span>
+uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </span>build<span class="w"> </span>pdf<span class="w"> </span>jupyter_src<span class="w"> </span>-o<span class="w"> </span>report.pdf
 </code></pre>
 <table>
 <thead>
@@ -5024,25 +5054,25 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 <td style="text-align:left"><code>INPUT</code></td>
 <td style="text-align:left"><code>str</code> <em>(required)</em></td>
 <td style="text-align:left">—</td>
-<td style="text-align:left">Markdown chapter directory, single <code>.md</code> file, or <code>slide</code> presentation directory.</td>
+<td style="text-align:left"><code>doc</code>, <code>slide</code>, or <code>jupyter</code> project directory, or single <code>.md</code>/<code>.html</code> file.</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>-o, --output</code></td>
 <td style="text-align:left"><code>str | None</code></td>
 <td style="text-align:left"><code>None</code></td>
-<td style="text-align:left">Output PDF file path (or base path/directory for multi-locale <code>doc</code> / <code>slide</code> projects).</td>
+<td style="text-align:left">Output PDF file path (or base path/directory for multi-locale <code>doc</code> / <code>slide</code> / <code>jupyter</code> projects).</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>--page-break / --no-page-break</code></td>
 <td style="text-align:left"><code>bool</code></td>
 <td style="text-align:left"><code>True</code></td>
-<td style="text-align:left">Insert CSS page breaks between merged Markdown chapters (<code>doc</code> mode).</td>
+<td style="text-align:left">Insert CSS page breaks between merged Markdown chapters/notebooks (<code>doc</code>, <code>jupyter</code>).</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>--generate-index / --no-generate-index</code></td>
-<td style="text-align:left"><code>bool</code></td>
-<td style="text-align:left"><code>False</code></td>
-<td style="text-align:left">Generate a Table of Contents and insert it between the 1st and 2nd documents (<code>doc</code> mode).</td>
+<td style="text-align:left"><code>bool | None</code></td>
+<td style="text-align:left"><code>None</code></td>
+<td style="text-align:left">Generate a Table of Contents (<code>doc</code> default: <code>False</code>, between 1st &amp; 2nd chapters; <code>jupyter</code> default: <code>True</code>, Page 1 title &amp; Agenda).</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>--title</code></td>

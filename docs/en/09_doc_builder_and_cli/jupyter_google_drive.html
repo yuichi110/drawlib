@@ -72,6 +72,33 @@
     
 </head>
 <body>
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                Official User Guide (<code>type = "site"</code>) built with Drawlib
+            </span>
+            <span class="demo-banner-links">
+                <strong>User Guide</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../api/index.html">API Reference</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../quickstart/en/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../jupyter/en/index.html">Jupyter / Colab</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -97,7 +124,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.16</span>
+                    <span class="sidebar-version-text">v0.3.17</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -808,7 +835,7 @@
 </blockquote>
 <p>In enterprise consulting, customer workshops, and internal engineering onboarding, publishing <code>.ipynb</code> notebooks to a public GitHub repository is often impossible due to confidentiality or network policies. Pairing Drawlib's <code>jupyter</code> project with <code>rclone</code> and Google Drive solves this cleanly across macOS, Linux, Windows, and CI/CD pipelines—without brittle OS-dependent FUSE mounts.</p>
 <ul>
-<li><strong>Clean <code>.ipynb</code>-Only Output (<code>drawlib build jupyter</code>)</strong>: Drawlib separates <code>drawlib build jupyter</code> (outputs <strong>only</strong> <code>jupyter_jupyter/&lt;lang&gt;/**/*.ipynb</code> with zero HTML, CSS, or external <code>images/</code> files) from <code>drawlib build html</code> (outputs the 2-column HTML preview bundled with <code>.ipynb</code> in <code>jupyter_html/</code>) and <code>drawlib build image</code> (extracts standalone PNGs into <code>jupyter_images/</code>). For Google Drive sharing, run <code>build_jupyter.sh</code> so the build directory itself stays 100% <code>.ipynb</code>-only.</li>
+<li><strong>Clean <code>.ipynb</code>-Only Output (<code>drawlib build jupyter</code>) + Client Report PDF (<code>drawlib build pdf</code>)</strong>: Drawlib separates <code>drawlib build jupyter</code> (outputs <strong>only</strong> <code>jupyter_jupyter/&lt;lang&gt;/**/*.ipynb</code> with zero HTML, CSS, or external <code>images/</code> files) from <code>drawlib build html</code> (2-column HTML preview bundled with <code>.ipynb</code> in <code>jupyter_html/</code>), <code>drawlib build pdf</code> (merged A4 client-shareable report PDF <code>jupyter_&lt;lang&gt;.pdf</code> with auto Page 1 Agenda and page breaks), and <code>drawlib build image</code> (extracts standalone PNGs into <code>jupyter_images/</code>). For Google Drive sharing, run <code>build_jupyter.sh</code> so the notebook sync folder stays 100% <code>.ipynb</code>-only—and optionally attach <code>build_pdf.sh</code>'s <code>jupyter_&lt;lang&gt;.pdf</code> for non-technical stakeholders who want to read the report without opening Colab.</li>
 <li><strong>100% Self-Contained Single-File Notebooks</strong>: Every <code>cell=markdown</code> <code>```drawlib</code> diagram and local Markdown image (<code>_assets/...</code>) is embedded directly into the <code>.ipynb</code> JSON as an inline <strong>Base64 Data URI</strong> (<code>&lt;img src=&quot;data:image/...;base64,...&quot; /&gt;</code>), so diagrams display immediately in Google Colab with zero external hosting or broken image links.</li>
 <li><strong>Zero Drawlib Runtime Dependency for Recipients</strong>: With <code>drawlib_cell_mode = &quot;markdown&quot;</code> (the default), Drawlib is used strictly at authoring/build time to render architectural diagrams, while the executable Python cells recipients run in Colab can use pure Python, Pandas, PyTorch, or cloud SDKs with no <code>pip install drawlib</code> required.</li>
 <li><strong>Stable Google Drive Share Links (<code>rclone copy</code>)</strong>: Overwriting an existing <code>.ipynb</code> with <code>rclone copy</code> updates the file contents in place while <strong>preserving its Google Drive File ID</strong>, so bookmarks and shared URLs sent to clients never break when you publish updates.</li>

@@ -59,6 +59,33 @@
     
 </head>
 <body>
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                Interactive Jupyter &amp; Colab Tutorials (<code>type = "jupyter"</code>) built with Drawlib
+            </span>
+            <span class="demo-banner-links">
+                <a href="../../index.html">User Guide</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../api/index.html">API Reference</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../quickstart/en/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <strong>Jupyter / Colab</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -253,8 +280,8 @@
 </code></pre>
 </details>
   </div>
-  <div class="nb-cell nb-code-cell">
-    <div class="nb-input">
+  <div class="nb-cell nb-code-cell nb-code-cell-compact">
+    <div class="nb-input nb-input-compact">
       <div class="nb-prompt nb-in-prompt">In [1]:</div>
       <div class="nb-code-area">
         <pre><code class="language-python"><span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">drawlib</span>
@@ -268,8 +295,8 @@
 <p>Let's define service nodes and connection labels in Python before rendering a live <code>FlowDiagram</code>:</p>
 
   </div>
-  <div class="nb-cell nb-code-cell">
-    <div class="nb-input">
+  <div class="nb-cell nb-code-cell nb-code-cell-compact">
+    <div class="nb-input nb-input-compact">
       <div class="nb-prompt nb-in-prompt">In [2]:</div>
       <div class="nb-code-area">
         <pre><code class="language-python"><span class="n">flow_steps</span> <span class="o">=</span> <span class="p">[</span>
@@ -282,7 +309,7 @@
 </code></pre>
       </div>
     </div>
-    <div class="nb-output">
+    <div class="nb-output nb-output-compact">
       <div class="nb-prompt nb-out-prompt">Out [2]:</div>
       <div class="nb-output-area">
         <pre class="nb-stream-stdout">Flow steps: [&#x27;req&#x27;, &#x27;auth&#x27;, &#x27;allow&#x27;, &#x27;deny&#x27;]
@@ -356,7 +383,7 @@
 </code></pre>
       </div>
     </div>
-    <div class="nb-output">
+    <div class="nb-output nb-output-compact">
       <div class="nb-prompt nb-out-prompt">Out [3]:</div>
       <div class="nb-output-area">
         <div class="nb-output-figure"><img src="../images/05_architecture_and_flows/05_live_flow_diagram.png" alt="Output [3]"></div>

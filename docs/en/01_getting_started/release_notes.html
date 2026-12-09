@@ -48,19 +48,19 @@
     
     
     
-    <meta name="description" content="Release Date: 2026/12/05">
+    <meta name="description" content="Release Date: 2026/12/09">
     <link rel="canonical" href="https://www.drawlib.com/en/01_getting_started/release_notes.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Drawlib Documentation">
     <meta property="og:title" content="Release Notes &amp; Migration Guide — Drawlib Documentation">
-    <meta property="og:description" content="Release Date: 2026/12/05">
+    <meta property="og:description" content="Release Date: 2026/12/09">
     <meta property="og:url" content="https://www.drawlib.com/en/01_getting_started/release_notes.html">
     <meta property="og:image" content="https://www.drawlib.com/_assets/ogp.png">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ja_JP">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Release Notes &amp; Migration Guide — Drawlib Documentation">
-    <meta name="twitter:description" content="Release Date: 2026/12/05">
+    <meta name="twitter:description" content="Release Date: 2026/12/09">
     <meta name="twitter:image" content="https://www.drawlib.com/_assets/ogp.png">
     
     
@@ -72,6 +72,33 @@
     
 </head>
 <body>
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                Official User Guide (<code>type = "site"</code>) built with Drawlib
+            </span>
+            <span class="demo-banner-links">
+                <strong>User Guide</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../api/index.html">API Reference</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../quickstart/en/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../about-drawlib/en/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../jupyter/en/index.html">Jupyter / Colab</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../reports/pni-full-audit/en/index.html">PNI501 Audit</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
     
     <div class="doc-layout">
         <aside class="sidebar">
@@ -97,7 +124,7 @@
                 
                 <a href="../01_getting_started/release_notes.html" class="sidebar-version-badge" title="View Release Notes">
                     <span class="sidebar-version-dot" aria-hidden="true"></span>
-                    <span class="sidebar-version-text">v0.3.16</span>
+                    <span class="sidebar-version-text">v0.3.17</span>
                 </a>
                 <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer" class="sidebar-github-link" aria-label="GitHub Repository" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -700,6 +727,24 @@
             </header>
             <main class="main-content">
                 <h1>Release Notes &amp; Migration Guide</h1>
+<h2>Version 0.3.17</h2>
+<p><em>Release Date: 2026/12/09</em></p>
+<p>Version 0.3.17 adds <strong>client-shareable merged A4 PDF report export (<code>drawlib build pdf</code>) to <code>jupyter</code> projects</strong>—compiling all notebooks per locale in ASCII ascending order with an auto-generated Page 1 Title &amp; Agenda TOC, clean page breaks, automatic Markdown <code>&lt;details&gt;</code> expansion while keeping <code>drawlib code=fold</code> hidden, full code cell and execution output preservation, and offline KaTeX math support.</p>
+<hr />
+<h3>Highlights &amp; New Features</h3>
+<h4>1. Merged A4 PDF Report Export for <code>jupyter</code> Projects (<code>compiler/jupyter.py</code>, <code>compiler/pdf.py</code>, <code>exporter_jupyter.py</code>, <code>_cli/</code>)</h4>
+<ul>
+<li><strong>One Merged PDF per Locale (<code>&lt;base&gt;_&lt;lang&gt;.pdf</code>)</strong>: Running <code>drawlib build pdf jupyter_src/ -o jupyter.pdf</code> (or <code>build_pdf(&quot;jupyter_src/&quot;, &quot;jupyter.pdf&quot;)</code>) now compiles all Markdown notebooks under each <code>&lt;src_dir&gt;/&lt;lang&gt;/</code> directory in ASCII ascending order into a single A4 vector PDF per locale, inserting CSS page breaks between notebooks (<code>--no-page-break</code> to disable) and rewriting cross-notebook relative links (<code>.md</code>/<code>.html</code>/<code>.ipynb</code>) to internal PDF chapter anchors. Single <code>.md</code> files inside a <code>jupyter</code> project also route through the Jupyter PDF pipeline.</li>
+<li><strong>Auto-Generated Page 1 Title &amp; Localized Agenda TOC</strong>: Directory builds default to <code>generate_index=True</code> for <code>jupyter</code> projects (suppressible via <code>--no-generate-index</code>), generating a dedicated Page 1 cover with <code>[project].title</code> (overridable via <code>--title</code>), localized project description, and an auto-generated localized Agenda TOC (<code>Table of Contents</code> / <code>目次</code>) with formatted inline code spans.</li>
+<li><strong>Full Code Cells, Execution Outputs &amp; Selective Collapsible Expansion</strong>: Preserves all <code>In [n]:</code> Python code cells and <code>Out [n]:</code> outputs (<code>stdout</code>, trailing expression values, and inline <code>show()</code>/<code>save()</code> figures, honoring <code>[jupyter].execute = false</code> when Colab-only APIs are present) while hiding Web UI chrome (sidebar, top bar, toolbar) and Base64-inlining diagrams and local images. Markdown prose <code>&lt;details&gt;</code> foldables are expanded automatically (<code>open</code>) for static readers, whereas <code>drawlib</code> <code>code=fold</code> diagram source panels remain collapsed/omitted in PDF (<code>code=show</code> stays visible).</li>
+<li><strong>Print Typography &amp; Pagination Polish (<code>targets/jupyter.css</code>)</strong>: Added <code>@media print</code> and PDF rules keeping <code>Out [n]:</code> prompts single-line (<code>white-space: nowrap</code>), preventing mid-cell splits on compact code/output cells while keeping tall cells breakable across pages, and integrating seamlessly with offline bundled KaTeX math rendering.</li>
+</ul>
+<h4>2. Updated <code>jupyter</code> Starter Templates, Official Notebooks &amp; Documentation (<code>_templates/</code>, <code>docs_src/</code>, <code>_rules/</code>)</h4>
+<ul>
+<li><strong>New <code>build_pdf.sh</code> Starter Script</strong>: <code>drawlib init project jupyter</code> now scaffolds <code>build_pdf.sh</code> and invokes it from <code>build.sh</code> (consistent with <code>doc</code> and <code>slide</code> projects), alongside <code>build_html.sh</code>, <code>build_jupyter.sh</code>, and <code>build_image.sh</code>.</li>
+<li><strong>Official Bilingual PDF Reports &amp; Updated Guides</strong>: Added <code>docs_src/jupyter/build_pdf.sh</code> generating <code>docs/jupyter/jupyter_{en,ja}.pdf</code>, updated the 4-target pipeline Hero diagram and prose in <code>project_jupyter.md</code> and <code>jupyter_google_drive.md</code>, and synchronized CLI/API references and embedded AI rules (<code>project-jupyter</code>, <code>project-overview</code>, <code>cli</code>, <code>lib-tools</code>).</li>
+</ul>
+<hr />
 <h2>Version 0.3.16</h2>
 <p><em>Release Date: 2026/12/05</em></p>
 <p>Version 0.3.16 adds <strong>offline bundled KaTeX math rendering across HTML and PDF documents</strong>, introduces <strong><code>drawlib.text.text_latex()</code> while enforcing literal <code>$</code> safety (<code>parse_math=False</code>) on standard text primitives</strong>, <strong>refines figure card styling and starter <code>_assets/</code></strong>, and strengthens <strong>Google Drive (<code>rclone</code>) + Colab guides and AI agent rules</strong>.</p>

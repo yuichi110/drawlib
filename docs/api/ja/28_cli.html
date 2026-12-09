@@ -65,6 +65,33 @@
     
 </head>
 <body>
+    <div class="demo-banner" role="region" aria-label="Portal Navigation">
+        <div class="demo-banner-inner">
+            <span class="demo-banner-badge">DRAWLIB OFFICIAL</span>
+            <span class="demo-banner-text">
+                Drawlib で構築された公式 API・CLI リファレンス（<code>type = "catalog"</code>）
+            </span>
+            <span class="demo-banner-links">
+                <a href="../../ja/index.html">User Guide</a>
+                <span class="demo-banner-sep">·</span>
+                <strong>API Reference</strong>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../architecture/index.html">Architecture</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../quickstart/ja/index.html">Quickstart</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../about-drawlib/ja/index.html">Slide Deck</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../jupyter/ja/index.html">Jupyter / Colab</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="../../reports/pni-full-audit/ja/index.html">PNI501 Audit</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://examples.drawlib.com/" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+                <span class="demo-banner-sep">·</span>
+                <a href="https://github.com/yuichi110/drawlib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </span>
+        </div>
+    </div>
     
     <div class="doc-layout">
         <aside class="sidebar" id="catalog-sidebar">
@@ -92,7 +119,7 @@
                 
                 <a href="index.html" class="sidebar-version-badge">
                     <span class="sidebar-version-dot"></span>
-                    <span>API リファレンス · v0.3.16</span>
+                    <span>API リファレンス · v0.3.17</span>
                 </a>
                 
                 
@@ -4614,7 +4641,7 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 </tr>
 <tr>
 <td style="text-align:left"><a href="#drawlib-build-pdf"><code>drawlib build pdf</code></a></td>
-<td style="text-align:left">Headless Chromium で組版される印刷対応ベクター PDF（<code>doc</code>・<code>.md</code>・<code>slide</code>）。</td>
+<td style="text-align:left">Headless Chromium で組版される印刷対応ベクター PDF（<code>doc</code>・<code>slide</code>・<code>jupyter</code>・<code>.md</code>）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="#drawlib-build-pptx"><code>drawlib build pptx</code></a></td>
@@ -5003,7 +5030,7 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 </table>
 <hr />
 <h2 id="drawlib-build-pdf" class="catalog-symbol-heading"><span class="catalog-badge catalog-badge-cmd">cmd</span><code class="catalog-sig"><span class="catalog-sig-name">drawlib build pdf</span></code><a class="header-anchor" href="#drawlib-build-pdf" aria-label="Permalink to drawlib build pdf">#</a></h2>
-<p>Markdown チャプターディレクトリ（<code>doc</code> プロジェクト）、単一 Markdown ファイル、または 16:9 スライドディレクトリ（<code>slide</code> プロジェクト）を Playwright Headless Chromium で組版し、印刷対応のベクター PDF を生成します。<code>drawlib.toml</code> で <code>[project].type = &quot;slide&quot;</code> が検出された場合は自動的に 16:9 横向きスライド PDF モードで出力します。</p>
+<p><code>doc</code>・<code>slide</code>・<code>jupyter</code> プロジェクトディレクトリ、または単一 Markdown／HTML ファイルを Playwright Headless Chromium で組版し、印刷対応のベクター PDF を生成します。<code>drawlib.toml</code> の <code>[project].type</code> に応じて、<code>&quot;slide&quot;</code> では 16:9 横向きスライド PDF、<code>&quot;jupyter&quot;</code> では結合レポート PDF（1 ページ目に <code>[project].title</code> と自動目次、ASCII 昇順のノートブック間改ページ、Markdown <code>&lt;details&gt;</code> 展開、<code>drawlib code=fold</code> 非展開）へ自動的に切り替わります。</p>
 <pre><code class="language-bash">drawlib<span class="w"> </span>build<span class="w"> </span>pdf<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>INPUT
 
 <span class="c1"># 自動目次付きの A4 技術仕様書 PDF をビルド</span>
@@ -5011,6 +5038,9 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 
 <span class="c1"># slide プロジェクトから 16:9 配布資料 PDF をビルド</span>
 uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </span>build<span class="w"> </span>pdf<span class="w"> </span>slide_src<span class="w"> </span>-o<span class="w"> </span>presentation.pdf
+
+<span class="c1"># jupyter プロジェクトから結合レポート PDF をビルド（1 ページ目自動目次＋章間改ページ）</span>
+uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </span>build<span class="w"> </span>pdf<span class="w"> </span>jupyter_src<span class="w"> </span>-o<span class="w"> </span>report.pdf
 </code></pre>
 <table>
 <thead>
@@ -5026,25 +5056,25 @@ uv<span class="w"> </span>run<span class="w"> </span>drawlib<span class="w"> </s
 <td style="text-align:left"><code>INPUT</code></td>
 <td style="text-align:left"><code>str</code> <em>(必須)</em></td>
 <td style="text-align:left">—</td>
-<td style="text-align:left">Markdown チャプターディレクトリ、単一 <code>.md</code> ファイル、または <code>slide</code> プロジェクトディレクトリ。</td>
+<td style="text-align:left"><code>doc</code>・<code>slide</code>・<code>jupyter</code> プロジェクトディレクトリ、または単一 <code>.md</code>／<code>.html</code> ファイル。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>-o, --output</code></td>
 <td style="text-align:left"><code>str | None</code></td>
 <td style="text-align:left"><code>None</code></td>
-<td style="text-align:left">出力 PDF ファイルパス（多言語 <code>doc</code> / <code>slide</code> プロジェクトではベースパスまたはディレクトリ）。</td>
+<td style="text-align:left">出力 PDF ファイルパス（多言語 <code>doc</code> / <code>slide</code> / <code>jupyter</code> プロジェクトではベースパスまたはディレクトリ）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>--page-break / --no-page-break</code></td>
 <td style="text-align:left"><code>bool</code></td>
 <td style="text-align:left"><code>True</code></td>
-<td style="text-align:left">結合される Markdown チャプター間に CSS 改ページを挿入します（<code>doc</code> モード）。</td>
+<td style="text-align:left">結合される Markdown チャプター・ノートブック間に CSS 改ページを挿入します（<code>doc</code>・<code>jupyter</code>）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>--generate-index / --no-generate-index</code></td>
-<td style="text-align:left"><code>bool</code></td>
-<td style="text-align:left"><code>False</code></td>
-<td style="text-align:left">目次を生成して第 1 ドキュメントと第 2 ドキュメントの間に挿入します（<code>doc</code> モード）。</td>
+<td style="text-align:left"><code>bool | None</code></td>
+<td style="text-align:left"><code>None</code></td>
+<td style="text-align:left">目次を生成します（<code>doc</code> 既定: <code>False</code>、第 1・2 章間に挿入／<code>jupyter</code> 既定: <code>True</code>、1 ページ目に <code>[project].title</code> と目次を自動生成）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>--title</code></td>
